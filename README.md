@@ -37,7 +37,7 @@ reference, moxml-rs, moxml-ts, ...) must pass.
 
 ## Tooling
 
-Generation lives in the reference implementation (lutaml/moxml):
+Generation lives in the reference implementation (moxml/moxml-ruby):
 `rake conformance:export` distills the case tables into the dataset.
 Data changes land here via PR, regenerated from the reference - never
 hand-edited without regeneration parity:
@@ -54,7 +54,7 @@ The corpus validates itself without the moxml gem:
     rake all                 # both
 
 CI (`.github/workflows/validate.yml`) runs the structure gate on every
-push/PR with plain ruby, and the identity gate against lutaml/moxml@main.
+push/PR with plain ruby, and the identity gate against moxml/moxml-ruby@main.
 
 Status: SCHEMA VALIDATION PASS (177 rows, 7 families); IDENTITY PASS
 (177 cases match the moxml reference export).
