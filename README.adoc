@@ -4,7 +4,7 @@ image:https://img.shields.io/gem/v/moxml-testsuite.svg["Gem Version", link="http
 
 The moxml conformance test suite: certify any XML engine against the moxml model.
 
-The moxml processing model (https://github.com/lutaml/moxml — `docs/_references/processing-model.adoc`) is a set of committed answers: one object model, one document order, one serialization shape, one canonicalization, one validation verdict — for every question an XML program can ask. The moxml conformance dataset (schema 5, 177 cases across seven families) IS those answers as data, and this gem is the runner that drives any engine through them.
+The moxml processing model (https://github.com/moxml/moxml-ruby — `docs/_references/processing-model.adoc`) is a set of committed answers: one object model, one document order, one serialization shape, one canonicalization, one validation verdict — for every question an XML program can ask. The moxml conformance dataset (schema 5, 177 cases across seven families) IS those answers as data, and this gem is the runner that drives any engine through them.
 
 == The seven families
 
@@ -68,7 +68,7 @@ The model's degradation is one-directional: an engine that cannot evaluate a con
 
 == Provenance
 
-The dataset is generated from the moxml suite (`rake conformance:export` in lutaml/moxml) and consumed by the cross-language runners: moxml-rs (Rust) and moxml-ts (TypeScript). schema 5 is the row-shape version; `generator` names the producing moxml release.
+The dataset is generated from the moxml suite (`rake conformance:export` in moxml/moxml-ruby) and consumed by the cross-language runners: moxml-rs (Rust) and moxml-ts (TypeScript). schema 5 is the row-shape version; `generator` names the producing moxml release.
 
 == Development
 
