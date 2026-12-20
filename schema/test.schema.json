@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/lutaml/moxml-testsuite/tests/case-1.0.0.json",
+  "$id": "https://github.com/moxml/moxml-testsuite/tests/case-1.0.0.json",
   "title": "moxml-testsuite conformance row",
   "description": "One row of the language-neutral, engine-neutral conformance dataset every moxml implementation must pass. Rows carry committed model answers, never implementation class names or engine identifiers.",
   "oneOf": [

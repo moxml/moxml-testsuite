@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/lutaml/moxml-testsuite/tests/data-plane-rows-1.0.0.json",
+  "$id": "https://github.com/moxml/moxml-testsuite/tests/data-plane-rows-1.0.0.json",
   "title": "moxml-testsuite data-plane rows case",
   "description": "One case of the element-rows contract (processing-model § The data plane): the canonical XML and the exact row tuples. Rows: [ordinal, parent, depth, qualified_name, namespace_uri, attribute_pairs, text].",
   "type": "object",
