@@ -32,6 +32,8 @@ jobs:
       gated: ${{ inputs.gated == true }}
     # v0.1.0 was pushed directly; the OIDC trusted publisher for the
     # moxml-testsuite gem name must be registered on rubygems.org before
-    # this workflow can publish. pat_token covers the version bump push.
+    # this workflow can publish. pat_token is the org's moxml-ci
+    # account: the account that opens the release PR is what makes the
+    # PR's own CI run (GITHUB_TOKEN-opened PRs trigger no workflow runs).
     secrets:
-      pat_token: ${{ secrets.GITHUB_TOKEN }}
+      pat_token: ${{ secrets.MOXML_CI_PAT_TOKEN }}
