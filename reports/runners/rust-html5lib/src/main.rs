@@ -1,0 +1,321 @@
+//! Runs html5lib tree-construction tests against the moxml-rs HTML face.
+//!
+//! Usage: rust-html5lib <manifest.json> <out.json>
+//!
+//! The harness parses the `.dat` files and writes each test's input,
+//! normalized expected tree and fragment context. This runner parses
+//! the input with `Document::parse_html` (or the fragment constructor),
+//! serializes the resulting tree in html5lib's tree-dump format, and
+//! compares exact strings.
+
+use std::fs;
+
+use moxml::document::{Child, Document, HtmlFragment, NodeId, NodeKind};
+use serde::{Deserialize, Serialize};
+
+const IMPLEMENTATION_VERSION: &str = "0.1.19";
+
+#[derive(Deserialize)]
+struct Manifest {
+    tests: Vec<ManifestTest>,
+}
+
+#[derive(Deserialize)]
+struct ManifestTest {
+    id: String,
+    data: String,
+    expected: String,
+    fragment: Option<String>,
+    #[serde(default)]
+    script_on: bool,
+}
+
+#[derive(Serialize)]
+struct Output {
+    implementation: Implementation,
+    results: Vec<ResultRow>,
+}
+
+#[derive(Serialize)]
+struct Implementation {
+    name: &'static str,
+    version: &'static str,
+}
+
+#[derive(Serialize)]
+struct ResultRow {
+    id: String,
+    status: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    reason: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    first_diff: Option<String>,
+}
+
+fn truncate(text: &str, max: usize) -> String {
+    if text.chars().count() <= max {
+        return text.to_string();
+    }
+    let prefix: String = text.chars().take(max).collect();
+    format!("{prefix}...")
+}
+
+fn namespace_prefix(ns: Option<&str>) -> Option<&'static str> {
+    match ns {
+        Some("http://www.w3.org/1999/xhtml") => Some("html"),
+        Some("http://www.w3.org/2000/svg") => Some("svg"),
+        Some("http://www.w3.org/1998/Math/MathML") => Some("math"),
+        Some("http://www.w3.org/1999/xlink") => Some("xlink"),
+        Some("http://www.w3.org/XML/1998/namespace") => Some("xml"),
+        Some("http://www.w3.org/2000/xmlns/") => Some("xmlns"),
+        _ => None,
+    }
+}
+
+fn indent(width: usize) -> String {
+    " ".repeat(width)
+}
+
+fn serialize_element(doc: &Document, id: NodeId, level: usize, out: &mut Vec<String>) {
+    let name = doc.name(id).expect("element name");
+    let tag = match namespace_prefix(name.namespace.as_deref()) {
+        Some(prefix) => format!("{prefix} {}", name.local),
+        None => name.local.clone(),
+    };
+    out.push(format!("{}<{tag}>", indent(level)));
+
+    let mut attributes: Vec<(String, String)> = doc
+        .attributes(id)
+        .map(|attrs| {
+            attrs
+                .iter()
+                .map(|attr| {
+                    let attr_name = match namespace_prefix(attr.name.namespace.as_deref()) {
+                        Some(prefix) => format!("{prefix} {}", attr.name.local),
+                        None => attr.name.qualified(),
+                    };
+                    (attr_name, attr.value.clone())
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    attributes.sort();
+    for (attr_name, value) in attributes {
+        out.push(format!("{}{attr_name}=\"{value}\"", indent(level + 2)));
+    }
+
+    if let Ok(children) = doc.children(id) {
+        for child in children {
+            match child {
+                Child::Element(child_id) => {
+                    serialize_element(doc, child_id, level + 2, out);
+                }
+                Child::Text(text) => {
+                    out.push(format!("{}\"{text}\"", indent(level + 2)));
+                }
+                Child::CData(text) => {
+                    out.push(format!("{}\"{text}\"", indent(level + 2)));
+                }
+                Child::Comment(text) => {
+                    out.push(format!("{}<!-- {text} -->", indent(level + 2)));
+                }
+                Child::ProcessingInstruction { target, data } => {
+                    out.push(format!(
+                        "{}<!-- ?{target} {data}? -->",
+                        indent(level + 2)
+                    ));
+                }
+                Child::EntityReference(name) => {
+                    out.push(format!("{}\"{name}\"", indent(level + 2)));
+                }
+            }
+        }
+    }
+}
+
+fn serialize_node(doc: &Document, id: NodeId, level: usize, out: &mut Vec<String>) {
+    match doc.node_kind(id) {
+        Ok(NodeKind::Element) => serialize_element(doc, id, level, out),
+        Ok(NodeKind::Comment) => {
+            let text = doc.content(id).unwrap_or_default();
+            out.push(format!("{}<!-- {text} -->", indent(level)));
+        }
+        Ok(NodeKind::Text) | Ok(NodeKind::CData) => {
+            let text = doc.content(id).unwrap_or_default();
+            out.push(format!("{}\"{text}\"", indent(level)));
+        }
+        Ok(NodeKind::ProcessingInstruction) => {
+            let text = doc.content(id).unwrap_or_default();
+            out.push(format!("{}<!-- {text} -->", indent(level)));
+        }
+        Ok(NodeKind::EntityReference) => {
+            let text = doc.content(id).unwrap_or_default();
+            out.push(format!("{}\"{text}\"", indent(level)));
+        }
+        Err(_) => {}
+    }
+}
+
+fn doctype_line(doc: &Document) -> Option<String> {
+    let dt = doc.doctype()?;
+    if dt.external_id.is_some() || dt.system_id.is_some() {
+        Some(format!(
+            "<!DOCTYPE {} \"{}\" \"{}\">",
+            dt.name,
+            dt.external_id.as_deref().unwrap_or(""),
+            dt.system_id.as_deref().unwrap_or("")
+        ))
+    } else {
+        Some(format!("<!DOCTYPE {}>", dt.name))
+    }
+}
+
+fn serialize_document(doc: &Document) -> String {
+    let mut out = Vec::new();
+    for id in doc.prolog() {
+        serialize_node(doc, *id, 0, &mut out);
+    }
+    if let Some(line) = doctype_line(doc) {
+        out.push(line);
+    }
+    serialize_element(doc, doc.root(), 0, &mut out);
+    for id in doc.epilog() {
+        serialize_node(doc, *id, 0, &mut out);
+    }
+    out.join("\n")
+}
+
+fn serialize_fragment(fragment: &HtmlFragment) -> String {
+    let doc = fragment.document();
+    let mut out = Vec::new();
+    for id in fragment.children() {
+        serialize_node(doc, *id, 0, &mut out);
+    }
+    out.join("\n")
+}
+
+fn first_diff(expected: &str, actual: &str) -> String {
+    let expected_lines: Vec<&str> = expected.split('\n').collect();
+    let actual_lines: Vec<&str> = actual.split('\n').collect();
+    let count = expected_lines.len().max(actual_lines.len());
+    for index in 0..count {
+        let want = expected_lines.get(index).copied();
+        let got = actual_lines.get(index).copied();
+        if want != got {
+            return truncate(
+                &format!(
+                    "line {}: expected {:?}, got {:?}",
+                    index + 1,
+                    want,
+                    got
+                ),
+                300,
+            );
+        }
+    }
+    "trees differ in trailing whitespace".to_string()
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    if args.len() != 3 {
+        eprintln!("usage: rust-html5lib <manifest.json> <out.json>");
+        std::process::exit(2);
+    }
+
+    let manifest_text = fs::read_to_string(&args[1]).expect("read manifest");
+    let manifest: Manifest = serde_json::from_str(&manifest_text).expect("parse manifest");
+
+    let mut results = Vec::with_capacity(manifest.tests.len());
+    for test in manifest.tests {
+        if test.script_on {
+            results.push(ResultRow {
+                id: test.id,
+                status: "unsupported",
+                reason: Some("script-on (the HTML face exposes no scripting flag)".into()),
+                first_diff: None,
+            });
+            continue;
+        }
+        if let Some(context) = test.fragment.as_deref() {
+            if context.contains(char::is_whitespace) {
+                results.push(ResultRow {
+                    id: test.id,
+                    status: "unsupported",
+                    reason: Some(format!(
+                        "foreign fragment context {context:?} (fragment API takes one tag name)"
+                    )),
+                    first_diff: None,
+                });
+                continue;
+            }
+            match Document::parse_html_fragment_with(test.data.as_bytes(), context) {
+                Ok(fragment) => {
+                    let actual = serialize_fragment(&fragment);
+                    if actual == test.expected {
+                        results.push(ResultRow {
+                            id: test.id,
+                            status: "pass",
+                            reason: None,
+                            first_diff: None,
+                        });
+                    } else {
+                        results.push(ResultRow {
+                            id: test.id,
+                            status: "fail",
+                            reason: None,
+                            first_diff: Some(first_diff(&test.expected, &actual)),
+                        });
+                    }
+                }
+                Err(err) => {
+                    results.push(ResultRow {
+                        id: test.id,
+                        status: "fail",
+                        reason: Some(truncate(&format!("fragment parse error: {err}"), 240)),
+                        first_diff: None,
+                    });
+                }
+            }
+            continue;
+        }
+        match Document::parse_html(test.data.as_bytes()) {
+            Ok(doc) => {
+                let actual = serialize_document(&doc);
+                if actual == test.expected {
+                    results.push(ResultRow {
+                        id: test.id,
+                        status: "pass",
+                        reason: None,
+                        first_diff: None,
+                    });
+                } else {
+                    results.push(ResultRow {
+                        id: test.id,
+                        status: "fail",
+                        reason: None,
+                        first_diff: Some(first_diff(&test.expected, &actual)),
+                    });
+                }
+            }
+            Err(err) => {
+                results.push(ResultRow {
+                    id: test.id,
+                    status: "fail",
+                    reason: Some(truncate(&format!("parse error: {err}"), 240)),
+                    first_diff: None,
+                });
+            }
+        }
+    }
+
+    let output = Output {
+        implementation: Implementation {
+            name: "moxml-rs",
+            version: IMPLEMENTATION_VERSION,
+        },
+        results,
+    };
+    let json = serde_json::to_string_pretty(&output).expect("serialize output");
+    fs::write(&args[2], format!("{json}\n")).expect("write output");
+}

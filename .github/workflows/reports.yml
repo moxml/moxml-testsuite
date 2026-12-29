@@ -1,0 +1,68 @@
+name: reports
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  external-reports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - name: Install the moxml reference gem (pinned)
+        run: gem install moxml -v 0.6.88 --no-document
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache pinned suites
+        uses: actions/cache@v4
+        with:
+          path: reports/.cache
+          key: suites-${{ runner.os }}-${{ hashFiles('reports/suites.json') }}
+
+      - name: Cache Rust runner build
+        uses: actions/cache@v4
+        with:
+          path: reports/runners/target
+          key: cargo-${{ runner.os }}-${{ hashFiles('reports/runners/Cargo.lock') }}
+
+      - name: Run external conformance reports
+        run: |
+          ruby reports/harness.rb \
+            --out reports/latest.json \
+            --summary reports/README.md \
+            --full-out reports/.cache/run/latest-full.json
+
+      - name: Regression gate
+        run: ruby reports/regression_gate.rb reports/latest.json reports/baseline.json
+
+      - name: Publish summary to the job page
+        if: always()
+        run: |
+          if [ -f reports/README.md ]; then
+            cat reports/README.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload conformance report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: conformance-reports
+          path: |
+            reports/latest.json
+            reports/README.md
+            reports/.cache/run/latest-full.json
+          if-no-files-found: ignore
+          retention-days: 90
