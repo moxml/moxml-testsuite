@@ -113,8 +113,7 @@ that accepts `IDENTITY_CORPUS` (path override) and `IDENTITY_RESULTS`
 
 - Ruby (moxml-ruby): `bundle exec rspec spec/consistency/identity_corpus_spec.rb`
 - Rust (moxml-rs): `cargo test --test identity`
-- Python (moxml-py): `pytest tests/test_identity.py` (the xpath family
-  is recorded as `unsupported`: the Python tier has no XPath face yet)
+- Python (moxml-py): `pytest tests/test_identity.py`
 - TypeScript (moxml-ts): `npx vitest run test/identity.test.ts`
 
 ### Certification and the reusable workflow
@@ -169,12 +168,9 @@ and are recorded here rather than silently weakened:
   probing their prefix/namespace traps the wasm heap), so attribute
   node-set rows cannot be asserted in TypeScript. The corpus asserts
   attribute behaviour through scalar XPath results instead. Comments,
-  PIs, text and CDATA node-sets are asserted on all XPath-capable
-  runtimes.
-- **Python XPath:** moxml-py exposes no XPath API; the `xpath` family is
-  reported `unsupported` and recorded in the capability matrix (the
-  certifier still requires at least one runtime to support every
-  family).
+  PIs, text and CDATA node-sets are asserted on all four runtimes
+  (moxml-py's XPath face arrived in moxml-py#9 and its runner computes
+  the canonical node paths from node handles, parents and children).
 - **Ruby attribute qualified names:** `Attribute#qualified_name`
   returns `prefix:local` on the leptris adapter but the bare local name
   on nokogiri/rexml/libxml. The corpus pins the bare local attribute
