@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/moxml/moxml-testsuite/tests/attack-corpus-1.0.0.json",
+  "title": "moxml-testsuite untrusted-document attack corpus",
+  "description": "Language-neutral attack corpus for the untrusted-document profile (processing-model §Security: the untrusted-document profile). Each case is a small XML input, optional policy overrides and the required decision: reject with a stable reason code, or allow within documented bounds.",
+  "type": "object",
+  "required": ["schema", "description", "profile", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "moxml-attack-corpus/1" },
+    "description": { "type": "string" },
+    "profile": {
+      "type": "object",
+      "required": ["name", "allow_doctype", "max_entity_expansion", "max_depth"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "const": "untrusted" },
+        "allow_doctype": { "type": "boolean" },
+        "max_entity_expansion": { "type": "integer" },
+        "max_depth": { "type": "integer" }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/case" }
+    }
+  },
+  "$defs": {
+    "case": {
+      "type": "object",
+      "required": ["id", "kind", "decision", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "kind": { "type": "string", "pattern": "^[a-z_]+$" },
+        "input": { "type": "string" },
+        "input_hex": { "type": "string", "pattern": "^([0-9a-fA-F]{2})+$" },
+        "input_encoding": { "type": "string" },
+        "policy": { "$ref": "#/$defs/policy_overrides" },
+        "decision": { "type": "string", "enum": ["reject", "allow"] },
+        "reason": { "type": ["string", "null"] },
+        "expect": { "$ref": "#/$defs/expect" },
+        "notes": { "type": "string" }
+      },
+      "oneOf": [
+        {
+          "required": ["input"],
+          "properties": { "input": { "type": "string" } }
+        },
+        {
+          "required": ["input_hex"],
+          "properties": {
+            "input_hex": { "type": "string", "pattern": "^([0-9a-fA-F]{2})+$" }
+          }
+        }
+      ]
+    },
+    "policy_overrides": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allow_doctype": { "type": "boolean" },
+        "max_entity_expansion": { "type": "integer" },
+        "max_depth": { "type": "integer" }
+      }
+    },
+    "expect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "root_name": { "type": "string" },
+        "element_count": { "type": "integer" },
+        "attribute_count": { "type": "integer" },
+        "text_length": { "type": "integer" }
+      }
+    }
+  }
+}
