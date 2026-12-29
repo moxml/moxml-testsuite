@@ -16,8 +16,13 @@ task :schema do
   sh "ruby #{File.join(__dir__, 'tools', 'validate_schema.rb')}"
 end
 
+desc "Validate the identity corpus (schema + invariants)"
+task :identity do
+  sh "ruby #{File.join(__dir__, 'tools', 'validate_identity.rb')}"
+end
+
 desc "All validations (identity + schema)"
-task all: %i[validate schema]
+task all: %i[validate schema identity]
 
 namespace :corpus do
   desc "Regenerate tests/ from the moxml reference checkout (MOXML_PATH)"
@@ -36,6 +41,16 @@ namespace :corpus do
        "cargo run --quiet --bin export_rows -- " \
        "#{File.join(__dir__, 'tests', 'data-plane-rows.json').shellescape}"
     puts "corpus: regenerated tests/data-plane-rows.json from #{MOXML_RS_DIR}"
+  end
+
+  desc "Regenerate tests/identity-corpus.json " \
+       "from the moxml reference checkout (MOXML_PATH)"
+  task :regen_identity do
+    sh "cd #{MOXML_DIR.shellescape} && " \
+       "bundle exec rake identity:export >/dev/null"
+    cp File.join(MOXML_DIR, "conformance", "identity-corpus.json"),
+       File.join(__dir__, "tests", "identity-corpus.json")
+    puts "corpus: regenerated tests/identity-corpus.json from #{MOXML_DIR}"
   end
 
   desc "Fail if the dataset drifts from the reference (same as validate)"

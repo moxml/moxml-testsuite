@@ -91,3 +91,16 @@ The dataset is generated from the moxml suite (`rake conformance:export` in moxm
 bundle install
 bundle exec rake
 ----
+
+== The cross-runtime identity corpus
+
+`tests/identity-corpus.json` (schema 1, 142 rows, five families:
+`roundtrip`, `xpath`, `c14n`, `error_taxonomy`, `entity_namespace`) is
+the shared language-neutral model corpus asserted by the Ruby, Rust,
+Python and TypeScript runtimes. `tools/validate_identity.rb` validates
+it against `schema/identity-corpus.schema.json` without loading the
+moxml gem, `tools/certify.rb` turns per-runtime results JSON into a
+PASS/FAIL verdict plus the capability matrix, and
+`.github/workflows/identity.yml` is the reusable workflow the runtime
+repositories call at `main`. See `README.md` for the row shapes,
+canonical node paths and the recorded runtime divergences.
