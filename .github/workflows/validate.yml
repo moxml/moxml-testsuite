@@ -17,6 +17,8 @@ jobs:
       # plain ruby, before bundle install.
       - name: Dataset structure (validate_schema.rb; fail-closed schema subset)
         run: ruby tools/validate_schema.rb
+      - name: Identity corpus structure (validate_identity.rb; fail-closed schema subset)
+        run: ruby tools/validate_identity.rb
       - name: Tool-guard spec suite
         run: |
           bundle install

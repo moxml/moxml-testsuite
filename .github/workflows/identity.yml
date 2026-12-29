@@ -1,0 +1,267 @@
+name: identity
+
+# The cross-runtime identity gate (moxml/moxml-ruby#878): one shared,
+# language-neutral model corpus asserted by the Ruby, Rust, Python and
+# TypeScript runtimes, followed by certification (PASS/FAIL plus the
+# capability matrix). Reusable from every runtime's CI:
+#
+#   identity:
+#     uses: moxml/moxml-testsuite/.github/workflows/identity.yml@main
+#     with:
+#       moxml_ruby_ref: ${{ github.sha }}
+#
+# Every runtime runner defaults to its vendored corpus, but this gate
+# points all four at the canonical testsuite corpus (IDENTITY_CORPUS),
+# so one corpus revision is asserted everywhere and each runner emits
+# the per-family verdict JSON the certifier consumes.
+
+on:
+  workflow_call:
+    inputs:
+      testsuite_ref:
+        description: "moxml/moxml-testsuite ref carrying the canonical corpus"
+        required: false
+        type: string
+        default: main
+      moxml_ruby_ref:
+        description: "moxml/moxml-ruby ref to run the reference identity suite"
+        required: false
+        type: string
+        default: main
+      moxml_rs_ref:
+        description: "moxml/moxml-rs ref to run the Rust identity test"
+        required: false
+        type: string
+        default: main
+      moxml_py_ref:
+        description: "moxml/moxml-py ref to run the Python identity tests"
+        required: false
+        type: string
+        default: main
+      moxml_ts_ref:
+        description: "moxml/moxml-ts ref to run the TypeScript identity tests"
+        required: false
+        type: string
+        default: main
+  workflow_dispatch:
+    inputs:
+      testsuite_ref:
+        description: "moxml/moxml-testsuite ref carrying the canonical corpus"
+        required: false
+        default: main
+      moxml_ruby_ref:
+        description: "moxml/moxml-ruby ref to run"
+        required: false
+        default: main
+      moxml_rs_ref:
+        description: "moxml/moxml-rs ref to run"
+        required: false
+        default: main
+      moxml_py_ref:
+        description: "moxml/moxml-py ref to run"
+        required: false
+        default: main
+      moxml_ts_ref:
+        description: "moxml/moxml-ts ref to run"
+        required: false
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  structure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the canonical corpus
+        uses: actions/checkout@v4
+        with:
+          repository: moxml/moxml-testsuite
+          ref: ${{ inputs.testsuite_ref }}
+          path: testsuite
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      # Gem-free: the corpus structure gate must pass with plain ruby.
+      - name: Identity corpus structure (validate_identity.rb)
+        working-directory: testsuite
+        run: ruby tools/validate_identity.rb
+
+  ruby:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the canonical corpus
+        uses: actions/checkout@v4
+        with:
+          repository: moxml/moxml-testsuite
+          ref: ${{ inputs.testsuite_ref }}
+          path: testsuite
+      - uses: actions/checkout@v4
+        with:
+          repository: moxml/moxml-ruby
+          ref: ${{ inputs.moxml_ruby_ref }}
+          path: moxml-ruby
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - name: Bundle the reference implementation
+        working-directory: moxml-ruby
+        run: bundle install --jobs 4
+      - name: Ruby identity suite
+        working-directory: moxml-ruby
+        env:
+          IDENTITY_CORPUS: ${{ github.workspace }}/testsuite/tests/identity-corpus.json
+          IDENTITY_RESULTS: ${{ github.workspace }}/results/ruby.json
+        run: |
+          mkdir -p "$(dirname "$IDENTITY_RESULTS")"
+          bundle exec rspec spec/consistency/identity_corpus_spec.rb
+      - name: Upload Ruby results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: identity-results-ruby
+          path: results/ruby.json
+          if-no-files-found: warn
+
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the canonical corpus
+        uses: actions/checkout@v4
+        with:
+          repository: moxml/moxml-testsuite
+          ref: ${{ inputs.testsuite_ref }}
+          path: testsuite
+      - uses: actions/checkout@v4
+        with:
+          repository: moxml/moxml-rs
+          ref: ${{ inputs.moxml_rs_ref }}
+          path: moxml-rs
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Rust identity test
+        working-directory: moxml-rs
+        env:
+          IDENTITY_CORPUS: ${{ github.workspace }}/testsuite/tests/identity-corpus.json
+          IDENTITY_RESULTS: ${{ github.workspace }}/results/rust.json
+        run: |
+          mkdir -p "$(dirname "$IDENTITY_RESULTS")"
+          cargo test --test identity
+      - name: Upload Rust results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: identity-results-rust
+          path: results/rust.json
+          if-no-files-found: warn
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the canonical corpus
+        uses: actions/checkout@v4
+        with:
+          repository: moxml/moxml-testsuite
+          ref: ${{ inputs.testsuite_ref }}
+          path: testsuite
+      - uses: actions/checkout@v4
+        with:
+          repository: moxml/moxml-py
+          ref: ${{ inputs.moxml_py_ref }}
+          path: moxml-py
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and install the Python extension
+        working-directory: moxml-py
+        run: |
+          pip install maturin pytest
+          maturin build --release --out dist
+          pip install dist/*.whl
+      - name: Python identity tests
+        working-directory: moxml-py
+        env:
+          IDENTITY_CORPUS: ${{ github.workspace }}/testsuite/tests/identity-corpus.json
+          IDENTITY_RESULTS: ${{ github.workspace }}/results/python.json
+        run: |
+          mkdir -p "$(dirname "$IDENTITY_RESULTS")"
+          pytest tests/test_identity.py
+      - name: Upload Python results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: identity-results-python
+          path: results/python.json
+          if-no-files-found: warn
+
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the canonical corpus
+        uses: actions/checkout@v4
+        with:
+          repository: moxml/moxml-testsuite
+          ref: ${{ inputs.testsuite_ref }}
+          path: testsuite
+      - uses: actions/checkout@v4
+        with:
+          repository: moxml/moxml-ts
+          ref: ${{ inputs.moxml_ts_ref }}
+          path: moxml-ts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the pinned wasm bundles and package
+        working-directory: moxml-ts
+        run: |
+          bash scripts/fetch-wasm.sh
+          npm ci
+      - name: TypeScript identity tests
+        working-directory: moxml-ts
+        env:
+          IDENTITY_CORPUS: ${{ github.workspace }}/testsuite/tests/identity-corpus.json
+          IDENTITY_RESULTS: ${{ github.workspace }}/results/typescript.json
+        run: |
+          mkdir -p "$(dirname "$IDENTITY_RESULTS")"
+          npx vitest run test/identity.test.ts
+      - name: Upload TypeScript results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: identity-results-typescript
+          path: results/typescript.json
+          if-no-files-found: warn
+
+  certify:
+    needs: [structure, ruby, rust, python, typescript]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the canonical corpus and tools
+        uses: actions/checkout@v4
+        with:
+          repository: moxml/moxml-testsuite
+          ref: ${{ inputs.testsuite_ref }}
+          path: testsuite
+      - name: Download runtime results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: identity-results-*
+          path: results
+          merge-multiple: true
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - name: Certify the identity gate
+        run: |
+          ruby testsuite/tools/certify.rb \
+            --corpus testsuite/tests/identity-corpus.json \
+            --out identity-matrix.json \
+            results/*.json
+      - name: Upload the capability matrix
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: identity-capability-matrix
+          path: identity-matrix.json
+          if-no-files-found: warn

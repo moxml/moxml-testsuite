@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/moxml/moxml-testsuite/tests/identity-corpus-1.0.0.json",
+  "title": "moxml-testsuite identity corpus row",
+  "description": "One row of the language-neutral, engine-neutral identity corpus asserted by the Ruby, Rust, Python and TypeScript runtimes. Rows carry committed model answers only: no implementation class names or engine identifiers. Node paths are canonical corpus paths: root element /qname, descendant elements /parent/qname[n] (1-based among same-qname siblings), text/CDATA text()[n], comments comment()[n], processing instructions processing-instruction()[n].",
+  "oneOf": [
+    { "$ref": "#/$defs/roundtrip" },
+    { "$ref": "#/$defs/xpath" },
+    { "$ref": "#/$defs/c14n" },
+    { "$ref": "#/$defs/error_taxonomy" },
+    { "$ref": "#/$defs/entity_namespace" }
+  ],
+  "$defs": {
+    "roundtrip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "input", "output"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "input": { "type": "string" },
+        "output": { "type": "string" }
+      }
+    },
+    "xpath": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "xml", "expression", "result"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "xml": { "type": "string" },
+        "expression": { "type": "string" },
+        "result": {
+          "oneOf": [
+            { "$ref": "#/$defs/xpath_nodeset" },
+            { "$ref": "#/$defs/xpath_boolean" },
+            { "$ref": "#/$defs/xpath_number" },
+            { "$ref": "#/$defs/xpath_string" }
+          ]
+        }
+      }
+    },
+    "xpath_nodeset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "nodes"],
+      "properties": {
+        "type": { "const": "nodeset" },
+        "nodes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/node_row" }
+        }
+      }
+    },
+    "node_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "kind", "value"],
+      "properties": {
+        "path": { "type": "string", "pattern": "^/" },
+        "kind": {
+          "enum": ["element", "text", "comment", "processing_instruction"]
+        },
+        "value": { "type": "string" }
+      }
+    },
+    "xpath_boolean": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "value"],
+      "properties": {
+        "type": { "const": "boolean" },
+        "value": { "type": "boolean" }
+      }
+    },
+    "xpath_number": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "value"],
+      "properties": {
+        "type": { "const": "number" },
+        "value": { "type": "number" }
+      }
+    },
+    "xpath_string": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "value"],
+      "properties": {
+        "type": { "const": "string" },
+        "value": { "type": "string" }
+      }
+    },
+    "c14n": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "input", "with_comments", "canonical", "digest"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "input": { "type": "string" },
+        "with_comments": { "type": "boolean" },
+        "canonical": { "type": "string" },
+        "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "error_taxonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "input", "code"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "input": { "type": "string" },
+        "code": {
+          "enum": [
+            "malformed",
+            "empty_document",
+            "mismatched_tag",
+            "unbound_prefix",
+            "duplicate_attribute",
+            "undefined_entity",
+            "doctype_forbidden",
+            "invalid_name",
+            "invalid_encoding",
+            "depth_limit",
+            "entity_limit",
+            "external_entity"
+          ]
+        }
+      }
+    },
+    "entity_namespace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "xml", "elements", "attributes"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "xml": { "type": "string" },
+        "elements": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/element_row" }
+        },
+        "attributes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/attribute_row" }
+        }
+      }
+    },
+    "element_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "name", "namespace", "text"],
+      "properties": {
+        "path": { "type": "string", "pattern": "^/" },
+        "name": { "type": "string" },
+        "namespace": { "type": ["string", "null"] },
+        "text": { "type": "string" }
+      }
+    },
+    "attribute_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "name", "namespace", "value"],
+      "properties": {
+        "owner": { "type": "string", "pattern": "^/" },
+        "name": { "type": "string" },
+        "namespace": { "type": ["string", "null"] },
+        "value": { "type": "string" }
+      }
+    }
+  }
+}
