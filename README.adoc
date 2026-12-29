@@ -70,6 +70,21 @@ The model's degradation is one-directional: an engine that cannot evaluate a con
 
 The dataset is generated from the moxml suite (`rake conformance:export` in moxml/moxml-ruby) and consumed by the cross-language runners: moxml-rs (Rust) and moxml-ts (TypeScript). schema 5 is the row-shape version; `generator` names the producing moxml release.
 
+== Supply chain
+
+* Releases publish the gem through the RubyGems OIDC trusted publisher
+  (`.github/workflows/release.yml`, via
+  `metanorma/ci/.github/workflows/rubygems-release.yml`; no API key).
+* `.github/workflows/sbom.yml` generates a CycloneDX SBOM (`sbom.cdx.json`,
+  Syft) weekly, on demand and on releases, uploads it as the `sbom-cyclonedx`
+  artifact and attaches it to GitHub releases.
+* `.github/workflows/scorecard.yml` runs OpenSSF Scorecard weekly and on
+  default-branch pushes, publishes results to
+  https://scorecard.dev/viewer/?uri=github.com/moxml/moxml-testsuite[api.scorecard.dev]
+  and uploads SARIF to GitHub code scanning.
+* The full supply-chain story and reporting policy are in
+  link:https://github.com/moxml/moxml-ruby/blob/main/SECURITY.md[moxml/moxml-ruby SECURITY.md].
+
 == Development
 
 ----
