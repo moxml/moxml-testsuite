@@ -43,28 +43,6 @@ on:
         required: false
         type: string
         default: main
-  workflow_dispatch:
-    inputs:
-      testsuite_ref:
-        description: "moxml/moxml-testsuite ref carrying the canonical corpus"
-        required: false
-        default: main
-      moxml_ruby_ref:
-        description: "moxml/moxml-ruby ref to run"
-        required: false
-        default: main
-      moxml_rs_ref:
-        description: "moxml/moxml-rs ref to run"
-        required: false
-        default: main
-      moxml_py_ref:
-        description: "moxml/moxml-py ref to run"
-        required: false
-        default: main
-      moxml_ts_ref:
-        description: "moxml/moxml-ts ref to run"
-        required: false
-        default: main
 
 permissions:
   contents: read
@@ -76,6 +54,7 @@ jobs:
       - name: Checkout the canonical corpus
         uses: actions/checkout@v4
         with:
+          persist-credentials: false
           repository: moxml/moxml-testsuite
           ref: ${{ inputs.testsuite_ref }}
           path: testsuite
@@ -93,11 +72,13 @@ jobs:
       - name: Checkout the canonical corpus
         uses: actions/checkout@v4
         with:
+          persist-credentials: false
           repository: moxml/moxml-testsuite
           ref: ${{ inputs.testsuite_ref }}
           path: testsuite
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
           repository: moxml/moxml-ruby
           ref: ${{ inputs.moxml_ruby_ref }}
           path: moxml-ruby
@@ -129,11 +110,13 @@ jobs:
       - name: Checkout the canonical corpus
         uses: actions/checkout@v4
         with:
+          persist-credentials: false
           repository: moxml/moxml-testsuite
           ref: ${{ inputs.testsuite_ref }}
           path: testsuite
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
           repository: moxml/moxml-rs
           ref: ${{ inputs.moxml_rs_ref }}
           path: moxml-rs
@@ -160,11 +143,13 @@ jobs:
       - name: Checkout the canonical corpus
         uses: actions/checkout@v4
         with:
+          persist-credentials: false
           repository: moxml/moxml-testsuite
           ref: ${{ inputs.testsuite_ref }}
           path: testsuite
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
           repository: moxml/moxml-py
           ref: ${{ inputs.moxml_py_ref }}
           path: moxml-py
@@ -200,11 +185,13 @@ jobs:
       - name: Checkout the canonical corpus
         uses: actions/checkout@v4
         with:
+          persist-credentials: false
           repository: moxml/moxml-testsuite
           ref: ${{ inputs.testsuite_ref }}
           path: testsuite
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
           repository: moxml/moxml-ts
           ref: ${{ inputs.moxml_ts_ref }}
           path: moxml-ts
@@ -240,6 +227,7 @@ jobs:
       - name: Checkout the canonical corpus and tools
         uses: actions/checkout@v4
         with:
+          persist-credentials: false
           repository: moxml/moxml-testsuite
           ref: ${{ inputs.testsuite_ref }}
           path: testsuite
