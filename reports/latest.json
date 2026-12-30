@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T01:23:20Z",
-  "commit": "113fa6e",
+  "generated_at": "2026-12-30T09:01:48Z",
+  "commit": "fba5451",
   "environment": {
     "ruby": "4.1.0",
-    "cargo": "cargo 1.94.0 (85eff7c80 2026-01-15)",
-    "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+    "cargo": "cargo 1.98.0 (797e8a9bc 2026-08-05) (Homebrew)",
+    "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18) (Homebrew)",
     "platform": "darwin23"
   },
   "suites": {
@@ -99,6 +99,97 @@
         "wgMeta/substitution-groups.testSet:sg-abstract-edc"
       ],
       "missing_files": 0
+    },
+    "toml": {
+      "title": "TOML 1.0 conformance test suite (toml-test)",
+      "version": "toml-test@v2.2.0",
+      "source_url": "https://github.com/toml-lang/toml-test/archive/refs/tags/v2.2.0.tar.gz",
+      "sha256": "fdab2779b3902eb08030f389a5d53e95c5b49404149ac6f2eda5227a5363c232",
+      "status": "wired",
+      "total": 679,
+      "categories": {
+        "valid": 205,
+        "invalid": 474
+      },
+      "missing": 0
+    },
+    "yaml": {
+      "title": "YAML 1.2 test suite (yaml-test-suite data variant)",
+      "version": "yaml-test-suite@data-2022-01-17",
+      "source_url": "https://github.com/yaml/yaml-test-suite/archive/refs/tags/data-2022-01-17.tar.gz",
+      "sha256": "ccae49c1d010d27c20d315969a97752f95b14642fc1e73755db4eb2df4bb0256",
+      "status": "wired",
+      "total": 402,
+      "categories": {
+        "valid": 308,
+        "invalid": 94
+      },
+      "with_expected": 282,
+      "missing": 0
+    },
+    "json": {
+      "title": "JSONTestSuite parsing tests (RFC 8259)",
+      "version": "JSONTestSuite@1ef36fa01286573e846ac449e8683f8833c5b26a",
+      "source_url": "https://github.com/nst/JSONTestSuite",
+      "sha256": "44ab5ae6bd7e6edd2f3d1e2b38ab415a309dddf36fab9aa7f6c0e5ec54bfbd3e",
+      "status": "wired",
+      "total": 318,
+      "categories": {
+        "accept": 95,
+        "reject": 188,
+        "undefined": 35
+      },
+      "missing": 0,
+      "commit": "1ef36fa01286573e846ac449e8683f8833c5b26a"
+    },
+    "json-jcs": {
+      "title": "RFC 8785 JSON Canonicalization Scheme test vectors",
+      "version": "json-canonicalization@32a48195b9b20fe67b1795e39e4509f14d860b45",
+      "source_url": "https://github.com/cyberphone/json-canonicalization/archive/32a48195b9b20fe67b1795e39e4509f14d860b45.tar.gz",
+      "sha256": "982408646d93a71c7d142fd8746c4ac5e6020de65586150e0a0bc5a629452cae",
+      "status": "wired",
+      "total": 6,
+      "vectors": [
+        "arrays",
+        "french",
+        "structures",
+        "unicode",
+        "values",
+        "weird"
+      ],
+      "missing": 0
+    },
+    "c14n": {
+      "title": "W3C XML C14N / Exc-C14N / C14N 1.1 known-answer vectors",
+      "version": "libxml2@83ef3a465137a5cbddd9a41a3f426ffb105d6510",
+      "source_url": "https://github.com/GNOME/libxml2/archive/83ef3a465137a5cbddd9a41a3f426ffb105d6510.tar.gz",
+      "sha256": "51e136be877cce20790d79692441a566c0710ad8a48c0a27f4c3b40be4341040",
+      "status": "wired",
+      "total": 76,
+      "variants": {
+        "without-comments": 20,
+        "with-comments": 7,
+        "exc-without-comments": 21,
+        "1-1-without-comments": 28
+      },
+      "subset": 58,
+      "inclusive_namespace": 10,
+      "missing": 0
+    },
+    "relaxng": {
+      "title": "RELAX NG validation test suite",
+      "version": "libxml2@83ef3a465137a5cbddd9a41a3f426ffb105d6510",
+      "source_url": "https://github.com/GNOME/libxml2/archive/83ef3a465137a5cbddd9a41a3f426ffb105d6510.tar.gz",
+      "sha256": "51e136be877cce20790d79692441a566c0710ad8a48c0a27f4c3b40be4341040",
+      "status": "wired",
+      "total": 159,
+      "schemas": 85,
+      "categories": {
+        "valid": 112,
+        "invalid": 42,
+        "schema_error": 5
+      },
+      "missing": 0
     }
   },
   "implementations": {
@@ -1104,15 +1195,796 @@
               }
             ]
           }
+        },
+        "toml": {
+          "metrics": {
+            "total": 679,
+            "scored": 679,
+            "passed": 679,
+            "failed": 0,
+            "pass_rate": 1.0,
+            "failure_buckets": {},
+            "breakdown": {
+              "invalid": {
+                "total": 474,
+                "scored": 474,
+                "passed": 474,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "valid": {
+                "total": 205,
+                "scored": 205,
+                "passed": 205,
+                "failed": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "parsed value equality + validity",
+              "notes": "valid documents are compared semantically against the toml-test typed-JSON wire value (numeric floats, datetime instants, integer/string/bool exact); invalid documents must be rejected. The toml-test files-toml-1.0.0 list selects the TOML 1.0 cases."
+            }
+          },
+          "known_failures": {
+            "count": 0,
+            "sample": []
+          }
+        },
+        "yaml": {
+          "metrics": {
+            "total": 402,
+            "scored": 402,
+            "passed": 399,
+            "failed": 3,
+            "pass_rate": 0.992537,
+            "failure_buckets": {
+              "tree mismatch": 1,
+              "valid rejected": 2
+            },
+            "breakdown": {
+              "valid": {
+                "total": 308,
+                "scored": 308,
+                "passed": 305,
+                "failed": 3,
+                "pass_rate": 0.99026
+              },
+              "tree": {
+                "total": 282,
+                "scored": 282,
+                "passed": 279,
+                "failed": 3,
+                "pass_rate": 0.989362
+              },
+              "invalid": {
+                "total": 94,
+                "scored": 94,
+                "passed": 94,
+                "failed": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "parse validity + data-model (tree) equality",
+              "notes": "valid documents must parse under the YAML 1.2 core schema and, where the data variant carries in.json, their data model must equal the expected JSON documents (numbers compared by value); invalid documents (empty error file) must be rejected. The 'tree' breakdown covers the valid documents that carry in.json."
+            }
+          },
+          "known_failures": {
+            "count": 3,
+            "sample": [
+              {
+                "id": "JEF9/02",
+                "kind": "valid",
+                "bucket": "tree mismatch",
+                "reason": "document 1 differs from in.json"
+              },
+              {
+                "id": "MUS6/03",
+                "kind": "valid",
+                "bucket": "valid rejected",
+                "reason": "Yeptris::ParseError: parse failed: invalid or unsupported directive at line 1, column 2"
+              },
+              {
+                "id": "MUS6/06",
+                "kind": "valid",
+                "bucket": "valid rejected",
+                "reason": "Yeptris::ParseError: parse failed: invalid or unsupported directive at line 1, column 2"
+              }
+            ]
+          }
+        },
+        "json": {
+          "metrics": {
+            "total": 318,
+            "scored": 283,
+            "passed": 281,
+            "failed": 2,
+            "not_scored": 35,
+            "pass_rate": 0.992933,
+            "failure_buckets": {
+              "valid rejected": 2
+            },
+            "breakdown": {
+              "undefined": {
+                "total": 35,
+                "scored": 0,
+                "passed": 0,
+                "failed": 0,
+                "not_scored": 35,
+                "pass_rate": 0.0
+              },
+              "reject": {
+                "total": 188,
+                "scored": 188,
+                "passed": 188,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "accept": {
+                "total": 95,
+                "scored": 95,
+                "passed": 93,
+                "failed": 2,
+                "pass_rate": 0.978947
+              }
+            },
+            "scoring": {
+              "method": "RFC 8259 acceptance/rejection agreement",
+              "notes": "y_* documents must be accepted, n_* documents must be rejected; i_* documents are implementation-defined and reported as not scored. Input must be valid UTF-8."
+            }
+          },
+          "known_failures": {
+            "count": 2,
+            "sample": [
+              {
+                "id": "y_object_duplicated_key.json",
+                "kind": "accept",
+                "bucket": "valid rejected",
+                "reason": "Yeptris::JSON::ParseError: duplicate key \"a\" in JSON object"
+              },
+              {
+                "id": "y_object_duplicated_key_and_value.json",
+                "kind": "accept",
+                "bucket": "valid rejected",
+                "reason": "Yeptris::JSON::ParseError: duplicate key \"a\" in JSON object"
+              }
+            ]
+          }
+        },
+        "json-jcs": {
+          "metrics": {
+            "total": 6,
+            "scored": 6,
+            "passed": 6,
+            "failed": 0,
+            "pass_rate": 1.0,
+            "failure_buckets": {},
+            "breakdown": {
+              "vectors": {
+                "total": 6,
+                "scored": 6,
+                "passed": 6,
+                "failed": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "RFC 8785 canonical form equality",
+              "notes": "each vector input is canonicalized and the canonical bytes are compared with the published expected output."
+            }
+          },
+          "known_failures": {
+            "count": 0,
+            "sample": []
+          }
+        },
+        "c14n": {
+          "metrics": {
+            "total": 76,
+            "scored": 76,
+            "passed": 19,
+            "failed": 57,
+            "pass_rate": 0.25,
+            "failure_buckets": {
+              "canonical form mismatch": 51,
+              "subset evaluation error": 6
+            },
+            "breakdown": {
+              "1-1-without-comments": {
+                "total": 28,
+                "scored": 28,
+                "passed": 3,
+                "failed": 25,
+                "pass_rate": 0.107143
+              },
+              "full": {
+                "total": 18,
+                "scored": 18,
+                "passed": 8,
+                "failed": 10,
+                "pass_rate": 0.444444
+              },
+              "subset": {
+                "total": 58,
+                "scored": 58,
+                "passed": 11,
+                "failed": 47,
+                "pass_rate": 0.189655
+              },
+              "exc-without-comments": {
+                "total": 21,
+                "scored": 21,
+                "passed": 8,
+                "failed": 13,
+                "pass_rate": 0.380952
+              },
+              "with-comments": {
+                "total": 7,
+                "scored": 7,
+                "passed": 3,
+                "failed": 4,
+                "pass_rate": 0.428571
+              },
+              "without-comments": {
+                "total": 20,
+                "scored": 20,
+                "passed": 5,
+                "failed": 15,
+                "pass_rate": 0.25
+              }
+            },
+            "scoring": {
+              "method": "canonical form equality",
+              "notes": "each vector's canonical form is compared byte-for-byte with the expected output. Variant directories select the algorithm and comment handling; .xpath vectors compare an XPath-selected node-set subset and .ns vectors carry the Exclusive C14N InclusiveNamespaces prefix list."
+            }
+          },
+          "known_failures": {
+            "count": 57,
+            "sample": [
+              {
+                "id": "1-1-without-comments/example-3",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 268: expected \":a=\\\"http://www.w3.org\\\">\\n       <e7 xmlns\", got \"=\\\"\\\" xmlns:a=\\\"http://www.w3.org\\\">\\n       \""
+              },
+              {
+                "id": "1-1-without-comments/example-7",
+                "kind": "1-1-without-comments",
+                "bucket": "subset evaluation error",
+                "reason": "NoMethodError: undefined method 'type' for nil"
+              },
+              {
+                "id": "1-1-without-comments/example-4",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 340: expected \"' &#xD;&#xA;&#x9; '\\\"></normId>\\n</doc>\", got \" '    &#xD;&#xA;&#x9;   ' \\\"></normId>\\n</\""
+              },
+              {
+                "id": "1-1-without-comments/example-8",
+                "kind": "1-1-without-comments",
+                "bucket": "subset evaluation error",
+                "reason": "NoMethodError: undefined method 'type' for nil"
+              },
+              {
+                "id": "1-1-without-comments/example-5",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 29: expected \"Hello, world!\\n</doc>\", got \", !\\n</doc>\""
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-c14n11spec-102",
+                "kind": "1-1-without-comments",
+                "bucket": "subset evaluation error",
+                "reason": "NoMethodError: undefined method 'type' for nil"
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-c14n11spec3-102",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 58 byte(s), got 0 byte(s); expected \"<a xml:base=\\\"foo/bar\\\"><d xml:base=\\\"../..\", got \"\""
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-c14n11spec2-102",
+                "kind": "1-1-without-comments",
+                "bucket": "subset evaluation error",
+                "reason": "NoMethodError: undefined method 'type' for nil"
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-prop-1",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 493 byte(s), got 0 byte(s); expected \"<ietf:c14n11XmlBaseDoc1 xmlns:ietf=\\\"http\", got \"\""
+              },
+              {
+                "id": "with-comments/example-7",
+                "kind": "with-comments",
+                "bucket": "subset evaluation error",
+                "reason": "NoMethodError: undefined method 'type' for nil"
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-prop-2",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 347 byte(s), got 0 byte(s); expected \"<ietf:e1 xmlns:ietf=\\\"http://www.ietf.org\", got \"\""
+              },
+              {
+                "id": "without-comments/example-7",
+                "kind": "without-comments",
+                "bucket": "subset evaluation error",
+                "reason": "NoMethodError: undefined method 'type' for nil"
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-prop-3",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 196 byte(s), got 0 byte(s); expected \"<ietf:e11 xmlns:ietf=\\\"http://www.ietf.or\", got \"\""
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-prop-4",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 136 byte(s), got 0 byte(s); expected \"<ietf:e111 xmlns:ietf=\\\"http://www.ietf.o\", got \"\""
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-prop-5",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 133 byte(s), got 0 byte(s); expected \"<ietf:e21 xmlns:ietf=\\\"http://www.ietf.or\", got \"\""
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-prop-6",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 170 byte(s), got 0 byte(s); expected \"<ietf:e3 xmlns:ietf=\\\"http://www.ietf.org\", got \"\""
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-prop-7",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 235 byte(s), got 0 byte(s); expected \"<ietf:c14n11XmlBaseDoc1 xmlns:ietf=\\\"http\", got \"\""
+              },
+              {
+                "id": "1-1-without-comments/xmlid-prop-1",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 262 byte(s), got 0 byte(s); expected \"<ietf:e1 xmlns:ietf=\\\"http://www.ietf.org\", got \"\""
+              },
+              {
+                "id": "1-1-without-comments/xmlid-prop-2",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 263 byte(s), got 0 byte(s); expected \"<ietf:e11 xmlns:ietf=\\\"http://www.ietf.or\", got \"\""
+              },
+              {
+                "id": "1-1-without-comments/xmllang-prop-1",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 257 byte(s), got 0 byte(s); expected \"<ietf:e1 xmlns:ietf=\\\"http://www.ietf.org\", got \"\""
+              },
+              {
+                "id": "1-1-without-comments/xmllang-prop-2",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 118 byte(s), got 0 byte(s); expected \"<ietf:e2 xmlns:ietf=\\\"http://www.ietf.org\", got \"\""
+              },
+              {
+                "id": "1-1-without-comments/xmllang-prop-3",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 142 byte(s), got 0 byte(s); expected \"<ietf:e11 xmlns:ietf=\\\"http://www.ietf.or\", got \"\""
+              },
+              {
+                "id": "1-1-without-comments/xmllang-prop-4",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 291 byte(s), got 0 byte(s); expected \"<ietf:e11 xmlns:ietf=\\\"http://www.ietf.or\", got \"\""
+              },
+              {
+                "id": "1-1-without-comments/xmlspace-prop-1",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 260 byte(s), got 0 byte(s); expected \"<ietf:e1 xmlns:ietf=\\\"http://www.ietf.org\", got \"\""
+              },
+              {
+                "id": "1-1-without-comments/xmlspace-prop-2",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 118 byte(s), got 0 byte(s); expected \"<ietf:e2 xmlns:ietf=\\\"http://www.ietf.org\", got \"\""
+              },
+              {
+                "id": "1-1-without-comments/xmlspace-prop-3",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 145 byte(s), got 0 byte(s); expected \"<ietf:e11 xmlns:ietf=\\\"http://www.ietf.or\", got \"\""
+              },
+              {
+                "id": "1-1-without-comments/xmlspace-prop-4",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 297 byte(s), got 0 byte(s); expected \"<ietf:e11 xmlns:ietf=\\\"http://www.ietf.or\", got \"\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-09",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     <foo:Something>\\n        <bar:Some\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-10",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     <foo:Something>\\n        <bar:Some\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-11",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     <foo:Something>\\n        <bar:Some\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-12",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     \\n        <bar:Something>\\n        \""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-18",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 14: expected \" xmlns=\\\"http://example.org/\\\" xmlns:bar=\\\"\", got \">\\n     <foo:Something>\\n        <bar:Some\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-19",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     <foo:Something>\\n        <bar:Some\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-20",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     <foo:Something>\\n        <bar:Some\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-21",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     \\n        <bar:Something>\\n        \""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-24",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 140 byte(s), got 0 byte(s); expected \" xmlns=\\\"http://example.org/\\\" xmlns=\\\"http\", got \"\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-26",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 35: expected \" xmlns=\\\"http://example.org/\\\">\\n        <b\", got \">\\n        <bar:Something>\\n           <fo\""
+              },
+              {
+                "id": "exc-without-comments/test-0",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 29: expected \" xmlns=\\\"http://www.ietf.org\\\">\\n          \", got \">\\n           <e8 a:foo=\\\"bar\\\">\\n          \""
+              },
+              {
+                "id": "exc-without-comments/test-1",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 4: expected \"xmlns:a=\\\"http://www.w3.org\\\" test=\\\"../baz\", got \"test=\\\"../baz\\\">\\n       <e7>\\n           <e\""
+              },
+              {
+                "id": "exc-without-comments/test-2",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 11: expected \" xmlns=\\\"http://www.w3.org/2000/09/xmldsi\", got \">\\n    <ds:CanonicalizationMethod Algorit\""
+              }
+            ]
+          }
+        },
+        "relaxng": {
+          "metrics": {
+            "total": 159,
+            "scored": 159,
+            "passed": 121,
+            "failed": 38,
+            "pass_rate": 0.761006,
+            "failure_buckets": {
+              "expected invalid, accepted": 16,
+              "expected valid, rejected": 7,
+              "schema compile failed": 11,
+              "schema unexpectedly compiled": 4
+            },
+            "breakdown": {
+              "valid": {
+                "total": 112,
+                "scored": 112,
+                "passed": 96,
+                "failed": 16,
+                "pass_rate": 0.857143
+              },
+              "invalid": {
+                "total": 42,
+                "scored": 42,
+                "passed": 24,
+                "failed": 18,
+                "pass_rate": 0.571429
+              },
+              "schema_error": {
+                "total": 5,
+                "scored": 5,
+                "passed": 1,
+                "failed": 4,
+                "pass_rate": 0.2
+              }
+            },
+            "scoring": {
+              "method": "RELAX NG validation verdict + schema compile verdict",
+              "notes": "a valid instance must validate against its schema, an invalid instance must be rejected, and a schema_error case requires the schema to be rejected at compile time. The expected verdict is the result/.err line from the corpus (validates / fails to validate / schema error)."
+            }
+          },
+          "known_failures": {
+            "count": 38,
+            "sample": [
+              {
+                "id": "307377/307377_0",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "OpenDocumentSub/OpenDocumentSub_0",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "3:1189: error: element \"document-styles\" not allowed anywhere; expected element \"office:document-styles\""
+              },
+              {
+                "id": "710744/710744_1",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: attribute: missing @name"
+              },
+              {
+                "id": "tutor11_3/tutor11_3_1",
+                "kind": "schema_error",
+                "bucket": "schema unexpectedly compiled",
+                "reason": "schema compiled although the corpus expects rejection"
+              },
+              {
+                "id": "307377/307377_1",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "comps/comps_0",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "2:9: error: element \"comps\" incomplete; missing required element \"grouphierarchy\""
+              },
+              {
+                "id": "710744/710744_2",
+                "kind": "invalid",
+                "bucket": "schema compile failed",
+                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: attribute: missing @name"
+              },
+              {
+                "id": "tutor3_7/tutor3_7_1",
+                "kind": "schema_error",
+                "bucket": "schema unexpectedly compiled",
+                "reason": "schema compiled although the corpus expects rejection"
+              },
+              {
+                "id": "565219/565219_0",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "libvirt/libvirt_0",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "18:38: error: element \"source\" not allowed here; expected the element end-tag"
+              },
+              {
+                "id": "ambig_name-class/ambig_name-class_0",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: attribute: missing @name"
+              },
+              {
+                "id": "tutor4_4/tutor4_4_1",
+                "kind": "schema_error",
+                "bucket": "schema unexpectedly compiled",
+                "reason": "schema compiled although the corpus expects rejection"
+              },
+              {
+                "id": "565219/565219_2",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "pattern3/pattern3_1",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "1:19: error: character content of element \"test\" invalid; must be a token"
+              },
+              {
+                "id": "anyName0/anyName0_0",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: element: missing @name"
+              },
+              {
+                "id": "tutor5_3/tutor5_3_1",
+                "kind": "schema_error",
+                "bucket": "schema unexpectedly compiled",
+                "reason": "schema compiled although the corpus expects rejection"
+              },
+              {
+                "id": "choice0/choice0_5",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "spec1/spec1_1",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "2:57: error: element \"bar1\" not allowed anywhere; expected element \"ex1:bar1\" or \"ex2:bar2\""
+              },
+              {
+                "id": "anyName1/anyName1_0",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: element: missing @name"
+              },
+              {
+                "id": "choice0/choice0_6",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "tutor10_9/tutor10_9_1",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "1:61: error: element \"addressBook\" not allowed anywhere; expected element \"ab:addressBook\""
+              },
+              {
+                "id": "include0/include0_0",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: include include0.inc: unexpected <div>"
+              },
+              {
+                "id": "list/list_1",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "tutor6_1/tutor6_1_4",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "1:76: error: value of attribute \"preferredFormat\" is invalid; must be equal to \"html\" or \"text\""
+              },
+              {
+                "id": "simplifyChoiceNotAllowed/simplifyChoiceNotAllowed_0",
+                "kind": "invalid",
+                "bucket": "schema compile failed",
+                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: element: missing @name"
+              },
+              {
+                "id": "tutor11_2/tutor11_2_2",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "spec/spec_0",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: unknown pattern element: grammar"
+              },
+              {
+                "id": "tutor11_2/tutor11_2_3",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "tutor13_1/tutor13_1_1",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: unknown pattern element: grammar"
+              },
+              {
+                "id": "tutor6_2/tutor6_2_4",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "tutor9_2/tutor9_2_1",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: externalRef pattern1.rng: root element is not in the RELAX NG namespace"
+              },
+              {
+                "id": "tutor7_1/tutor7_1_2",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "tutor9_2/tutor9_2_2",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: externalRef pattern1.rng: root element is not in the RELAX NG namespace"
+              },
+              {
+                "id": "tutor7_1/tutor7_1_3",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "tutor7_2/tutor7_2_4",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "tutor7_3/tutor7_3_4",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "tutor7_3/tutor7_3_5",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "tutor9_5/tutor9_5_2",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              }
+            ]
+          }
         }
       },
       "runtime": {
         "ruby": "4.1.0",
         "adapter": "leptris",
+        "engines": {
+          "leptris": "1.10.22.0",
+          "yeptris": "0.6.123.0",
+          "teptris": "0.3.40.0",
+          "canon": "0.3.146"
+        },
         "language": "ruby"
       },
       "version": "0.6.88",
-      "pin_match": true
+      "pin_match": true,
+      "engine_pins": {
+        "leptris": "1.10.22.0",
+        "yeptris": "0.6.123.0",
+        "teptris": "0.3.40.0",
+        "canon": "0.3.146"
+      },
+      "engine_pin_match": {
+        "canon": true,
+        "leptris": true,
+        "teptris": true,
+        "yeptris": true
+      }
     },
     "moxml-rs": {
       "pin": "0.1.19",
@@ -2117,13 +2989,850 @@
               }
             ]
           }
+        },
+        "toml": {
+          "metrics": {
+            "total": 679,
+            "scored": 679,
+            "passed": 679,
+            "failed": 0,
+            "pass_rate": 1.0,
+            "failure_buckets": {},
+            "breakdown": {
+              "invalid": {
+                "total": 474,
+                "scored": 474,
+                "passed": 474,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "valid": {
+                "total": 205,
+                "scored": 205,
+                "passed": 205,
+                "failed": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "parsed value equality + validity",
+              "notes": "valid documents are compared semantically against the toml-test typed-JSON wire value (numeric floats, datetime instants, integer/string/bool exact); invalid documents must be rejected. The toml-test files-toml-1.0.0 list selects the TOML 1.0 cases."
+            }
+          },
+          "known_failures": {
+            "count": 0,
+            "sample": []
+          }
+        },
+        "yaml": {
+          "metrics": {
+            "total": 402,
+            "scored": 402,
+            "passed": 398,
+            "failed": 4,
+            "pass_rate": 0.99005,
+            "failure_buckets": {
+              "tree mismatch": 2,
+              "valid rejected": 2
+            },
+            "breakdown": {
+              "valid": {
+                "total": 308,
+                "scored": 308,
+                "passed": 304,
+                "failed": 4,
+                "pass_rate": 0.987013
+              },
+              "tree": {
+                "total": 282,
+                "scored": 282,
+                "passed": 278,
+                "failed": 4,
+                "pass_rate": 0.985816
+              },
+              "invalid": {
+                "total": 94,
+                "scored": 94,
+                "passed": 94,
+                "failed": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "parse validity + data-model (tree) equality",
+              "notes": "valid documents must parse under the YAML 1.2 core schema and, where the data variant carries in.json, their data model must equal the expected JSON documents (numbers compared by value); invalid documents (empty error file) must be rejected. The 'tree' breakdown covers the valid documents that carry in.json."
+            }
+          },
+          "known_failures": {
+            "count": 4,
+            "sample": [
+              {
+                "id": "JEF9/02",
+                "kind": "valid",
+                "bucket": "tree mismatch",
+                "reason": "document 1 differs from in.json"
+              },
+              {
+                "id": "MUS6/03",
+                "kind": "valid",
+                "bucket": "valid rejected",
+                "reason": "invalid or unsupported directive (line 1, column 2)"
+              },
+              {
+                "id": "S4JQ",
+                "kind": "valid",
+                "bucket": "tree mismatch",
+                "reason": "document 1 differs from in.json"
+              },
+              {
+                "id": "MUS6/06",
+                "kind": "valid",
+                "bucket": "valid rejected",
+                "reason": "invalid or unsupported directive (line 1, column 2)"
+              }
+            ]
+          }
+        },
+        "json": {
+          "metrics": {
+            "total": 318,
+            "scored": 283,
+            "passed": 283,
+            "failed": 0,
+            "not_scored": 35,
+            "pass_rate": 1.0,
+            "failure_buckets": {},
+            "breakdown": {
+              "undefined": {
+                "total": 35,
+                "scored": 0,
+                "passed": 0,
+                "failed": 0,
+                "not_scored": 35,
+                "pass_rate": 0.0
+              },
+              "reject": {
+                "total": 188,
+                "scored": 188,
+                "passed": 188,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "accept": {
+                "total": 95,
+                "scored": 95,
+                "passed": 95,
+                "failed": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "RFC 8259 acceptance/rejection agreement",
+              "notes": "y_* documents must be accepted, n_* documents must be rejected; i_* documents are implementation-defined and reported as not scored. Input must be valid UTF-8."
+            }
+          },
+          "known_failures": {
+            "count": 0,
+            "sample": []
+          }
+        },
+        "json-jcs": {
+          "metrics": {
+            "total": 6,
+            "scored": 6,
+            "passed": 6,
+            "failed": 0,
+            "pass_rate": 1.0,
+            "failure_buckets": {},
+            "breakdown": {
+              "vectors": {
+                "total": 6,
+                "scored": 6,
+                "passed": 6,
+                "failed": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "RFC 8785 canonical form equality",
+              "notes": "each vector input is canonicalized and the canonical bytes are compared with the published expected output."
+            }
+          },
+          "known_failures": {
+            "count": 0,
+            "sample": []
+          }
+        },
+        "c14n": {
+          "metrics": {
+            "total": 76,
+            "scored": 76,
+            "passed": 14,
+            "failed": 62,
+            "pass_rate": 0.184211,
+            "failure_buckets": {
+              "canonical form mismatch": 56,
+              "parse error": 6
+            },
+            "breakdown": {
+              "1-1-without-comments": {
+                "total": 28,
+                "scored": 28,
+                "passed": 2,
+                "failed": 26,
+                "pass_rate": 0.071429
+              },
+              "full": {
+                "total": 18,
+                "scored": 18,
+                "passed": 6,
+                "failed": 12,
+                "pass_rate": 0.333333
+              },
+              "subset": {
+                "total": 58,
+                "scored": 58,
+                "passed": 8,
+                "failed": 50,
+                "pass_rate": 0.137931
+              },
+              "exc-without-comments": {
+                "total": 21,
+                "scored": 21,
+                "passed": 6,
+                "failed": 15,
+                "pass_rate": 0.285714
+              },
+              "with-comments": {
+                "total": 7,
+                "scored": 7,
+                "passed": 2,
+                "failed": 5,
+                "pass_rate": 0.285714
+              },
+              "without-comments": {
+                "total": 20,
+                "scored": 20,
+                "passed": 4,
+                "failed": 16,
+                "pass_rate": 0.2
+              }
+            },
+            "scoring": {
+              "method": "canonical form equality",
+              "notes": "each vector's canonical form is compared byte-for-byte with the expected output. Variant directories select the algorithm and comment handling; .xpath vectors compare an XPath-selected node-set subset and .ns vectors carry the Exclusive C14N InclusiveNamespaces prefix list."
+            }
+          },
+          "known_failures": {
+            "count": 62,
+            "sample": [
+              {
+                "id": "1-1-without-comments/example-3",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 268: expected \":a=\\\"http://www.w3.org\\\">\\n       <e7 xmlns\", got \"=\\\"\\\" xmlns:a=\\\"http://www.w3.org\\\">\\n       \""
+              },
+              {
+                "id": "1-1-without-comments/example-1",
+                "kind": "1-1-without-comments",
+                "bucket": "parse error",
+                "reason": "external entities are never resolved"
+              },
+              {
+                "id": "1-1-without-comments/example-4",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 340: expected \"' &#xD;&#xA;&#x9; '\\\"></normId>\\n</doc>\", got \" '    &#xD;&#xA;&#x9;   ' \\\"></normId>\\n</\""
+              },
+              {
+                "id": "1-1-without-comments/example-5",
+                "kind": "1-1-without-comments",
+                "bucket": "parse error",
+                "reason": "external entities are never resolved"
+              },
+              {
+                "id": "1-1-without-comments/example-7",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 3: expected \" xmlns=\\\"http://www.ietf.org\\\" xmlns:w3c=\\\"\", got \"><e3 id=\\\"E3\\\"></e3></e1>\""
+              },
+              {
+                "id": "with-comments/example-1",
+                "kind": "with-comments",
+                "bucket": "parse error",
+                "reason": "external entities are never resolved"
+              },
+              {
+                "id": "1-1-without-comments/example-8",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 7: expected \"ns=\\\"http://www.ietf.org\\\" xmlns:w3c=\\\"http\", got \":base=\\\"something/else\\\"><e3 id=\\\"E3\\\" xml:b\""
+              },
+              {
+                "id": "with-comments/example-5",
+                "kind": "with-comments",
+                "bucket": "parse error",
+                "reason": "external entities are never resolved"
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-c14n11spec-102",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 1: expected \"e1 xmlns=\\\"http://www.ietf.org\\\" xmlns:w3c\", got \"doc xml:base=\\\"http://www.example.com/som\""
+              },
+              {
+                "id": "without-comments/example-1",
+                "kind": "without-comments",
+                "bucket": "parse error",
+                "reason": "external entities are never resolved"
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-c14n11spec2-102",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 1: expected \"e1 xmlns=\\\"http://www.ietf.org\\\" xmlns:w3c\", got \"doc xml:base=\\\"something/else\\\"></doc>\""
+              },
+              {
+                "id": "without-comments/example-5",
+                "kind": "without-comments",
+                "bucket": "parse error",
+                "reason": "external entities are never resolved"
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-c14n11spec3-102",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 22: expected \"<d xml:base=\\\"../../x\\\">\\n     </d></a>\", got \"\\n    </a>\""
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-prop-1",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 27: expected \"ns:ietf=\\\"http://www.ietf.org\\\" xmlns:w3c=\", got \":base=\\\"http://xmlbase.example.org/xmlbas\""
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-prop-2",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 6: expected \"e1 xmlns:ietf=\\\"http://www.ietf.org\\\" xmln\", got \"c14n11XmlBaseDoc1 xml:base=\\\"http://xmlba\""
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-prop-3",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 6: expected \"e11 xmlns:ietf=\\\"http://www.ietf.org\\\" xml\", got \"c14n11XmlBaseDoc1 xml:base=\\\"http://xmlba\""
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-prop-4",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 6: expected \"e111 xmlns:ietf=\\\"http://www.ietf.org\\\" xm\", got \"c14n11XmlBaseDoc1 xml:base=\\\"http://xmlba\""
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-prop-5",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 6: expected \"e21 xmlns:ietf=\\\"http://www.ietf.org\\\" xml\", got \"c14n11XmlBaseDoc1 xml:base=\\\"http://xmlba\""
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-prop-6",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 6: expected \"e3 xmlns:ietf=\\\"http://www.ietf.org\\\" xmln\", got \"c14n11XmlBaseDoc1>\\n</ietf:c14n11XmlBaseD\""
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-prop-7",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 27: expected \"ns:ietf=\\\"http://www.ietf.org\\\" xmlns:w3c=\", got \":base=\\\"http://xmlbase.example.org/xmlbas\""
+              },
+              {
+                "id": "1-1-without-comments/xmlid-prop-1",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 6: expected \"e1 xmlns:ietf=\\\"http://www.ietf.org\\\" xmln\", got \"c14n11XmlIdDoc1>\\n        \\n     \\n     </i\""
+              },
+              {
+                "id": "1-1-without-comments/xmlid-prop-2",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 6: expected \"e11 xmlns:ietf=\\\"http://www.ietf.org\\\" xml\", got \"c14n11XmlIdDoc1>\\n        \\n     </ietf:c1\""
+              },
+              {
+                "id": "1-1-without-comments/xmllang-prop-1",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 6: expected \"e1 xmlns:ietf=\\\"http://www.ietf.org\\\" xmln\", got \"c14n11Xmllang>\\n        \\n     \\n     </iet\""
+              },
+              {
+                "id": "1-1-without-comments/xmllang-prop-2",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 6: expected \"e2 xmlns:ietf=\\\"http://www.ietf.org\\\" xmln\", got \"c14n11Xmllang>\\n</ietf:c14n11Xmllang>\""
+              },
+              {
+                "id": "1-1-without-comments/xmllang-prop-3",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 6: expected \"e11 xmlns:ietf=\\\"http://www.ietf.org\\\" xml\", got \"c14n11Xmllang>\\n        </ietf:c14n11Xmll\""
+              },
+              {
+                "id": "1-1-without-comments/xmllang-prop-4",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 6: expected \"e11 xmlns:ietf=\\\"http://www.ietf.org\\\" xml\", got \"c14n11Xmllang>\\n        \\n     </ietf:c14n\""
+              },
+              {
+                "id": "1-1-without-comments/xmlspace-prop-1",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 6: expected \"e1 xmlns:ietf=\\\"http://www.ietf.org\\\" xmln\", got \"c14n11XmlSpaceDoc1>\\n        \\n     \\n     \""
+              },
+              {
+                "id": "1-1-without-comments/xmlspace-prop-2",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 6: expected \"e2 xmlns:ietf=\\\"http://www.ietf.org\\\" xmln\", got \"c14n11XmlSpaceDoc1>\\n</ietf:c14n11XmlSpac\""
+              },
+              {
+                "id": "1-1-without-comments/xmlspace-prop-3",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 6: expected \"e11 xmlns:ietf=\\\"http://www.ietf.org\\\" xml\", got \"c14n11XmlSpaceDoc1>\\n        </ietf:c14n1\""
+              },
+              {
+                "id": "1-1-without-comments/xmlspace-prop-4",
+                "kind": "1-1-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 6: expected \"e11 xmlns:ietf=\\\"http://www.ietf.org\\\" xml\", got \"c14n11XmlSpaceDoc1>\\n        \\n     </ietf\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-09",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     <foo:Something>\\n        <bar:Some\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-10",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     <foo:Something>\\n        <bar:Some\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-11",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     <foo:Something>\\n        <bar:Some\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-12",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     \\n        <bar:Something>\\n        \""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-13",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 1: expected \"bar:Something>\\n     <foo:Something>\\n    \", got \"foo:Root><bar:Something>\\n     <foo:Somet\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-18",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 14: expected \" xmlns=\\\"http://example.org/\\\" xmlns:bar=\\\"\", got \">\\n     <foo:Something>\\n        <bar:Some\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-19",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     <foo:Something>\\n        <bar:Some\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-20",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     <foo:Something>\\n        <bar:Some\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-21",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     \\n        <bar:Something>\\n        \""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-22",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 1: expected \"bar:Something>\\n     <foo:Something>\\n    \", got \"foo:Root><bar:Something>\\n     <foo:Somet\""
+              }
+            ]
+          }
+        },
+        "relaxng": {
+          "metrics": {
+            "total": 159,
+            "scored": 159,
+            "passed": 120,
+            "failed": 39,
+            "pass_rate": 0.754717,
+            "failure_buckets": {
+              "expected invalid, accepted": 11,
+              "expected valid, rejected": 11,
+              "instance parse error": 2,
+              "schema compile failed": 11,
+              "schema unexpectedly compiled": 4
+            },
+            "breakdown": {
+              "valid": {
+                "total": 112,
+                "scored": 112,
+                "passed": 90,
+                "failed": 22,
+                "pass_rate": 0.803571
+              },
+              "invalid": {
+                "total": 42,
+                "scored": 42,
+                "passed": 29,
+                "failed": 13,
+                "pass_rate": 0.690476
+              },
+              "schema_error": {
+                "total": 5,
+                "scored": 5,
+                "passed": 1,
+                "failed": 4,
+                "pass_rate": 0.2
+              }
+            },
+            "scoring": {
+              "method": "RELAX NG validation verdict + schema compile verdict",
+              "notes": "a valid instance must validate against its schema, an invalid instance must be rejected, and a schema_error case requires the schema to be rejected at compile time. The expected verdict is the result/.err line from the corpus (validates / fails to validate / schema error)."
+            }
+          },
+          "known_failures": {
+            "count": 39,
+            "sample": [
+              {
+                "id": "307377/307377_0",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "OpenDocumentSub/OpenDocumentSub_0",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "2:1189: error: element \"document-styles\" not allowed anywhere; expected element \"office:document-styles\""
+              },
+              {
+                "id": "docbook/docbook_0",
+                "kind": "valid",
+                "bucket": "instance parse error",
+                "reason": "external entities are never resolved"
+              },
+              {
+                "id": "710744/710744_1",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "RELAX NG error: attribute: missing @name"
+              },
+              {
+                "id": "tutor11_3/tutor11_3_1",
+                "kind": "schema_error",
+                "bucket": "schema unexpectedly compiled",
+                "reason": "schema compiled although the corpus expects rejection"
+              },
+              {
+                "id": "307377/307377_1",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "comps/comps_0",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "2:9: error: element \"comps\" incomplete; missing required element \"grouphierarchy\""
+              },
+              {
+                "id": "tutor11_1/tutor11_1_3",
+                "kind": "valid",
+                "bucket": "instance parse error",
+                "reason": "input is not valid UTF-8"
+              },
+              {
+                "id": "710744/710744_2",
+                "kind": "invalid",
+                "bucket": "schema compile failed",
+                "reason": "RELAX NG error: attribute: missing @name"
+              },
+              {
+                "id": "tutor3_7/tutor3_7_1",
+                "kind": "schema_error",
+                "bucket": "schema unexpectedly compiled",
+                "reason": "schema compiled although the corpus expects rejection"
+              },
+              {
+                "id": "565219/565219_0",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "libvirt/libvirt_0",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "18:37: error: element \"source\" not allowed here; expected the element end-tag"
+              },
+              {
+                "id": "ambig_name-class/ambig_name-class_0",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "RELAX NG error: attribute: missing @name"
+              },
+              {
+                "id": "tutor4_4/tutor4_4_1",
+                "kind": "schema_error",
+                "bucket": "schema unexpectedly compiled",
+                "reason": "schema compiled although the corpus expects rejection"
+              },
+              {
+                "id": "565219/565219_2",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "pattern3/pattern3_1",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "1:19: error: character content of element \"test\" invalid; must be a token"
+              },
+              {
+                "id": "anyName0/anyName0_0",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "RELAX NG error: element: missing @name"
+              },
+              {
+                "id": "tutor5_3/tutor5_3_1",
+                "kind": "schema_error",
+                "bucket": "schema unexpectedly compiled",
+                "reason": "schema compiled although the corpus expects rejection"
+              },
+              {
+                "id": "choice0/choice0_5",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "spec1/spec1_1",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "2:56: error: element \"bar1\" not allowed anywhere; expected element \"ex1:bar1\" or \"ex2:bar2\""
+              },
+              {
+                "id": "anyName1/anyName1_0",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "RELAX NG error: element: missing @name"
+              },
+              {
+                "id": "choice0/choice0_6",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "tutor10_5/tutor10_5_1",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "RELAX NG validation failed"
+              },
+              {
+                "id": "include0/include0_0",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "RELAX NG error: include include0.inc: unexpected <div>"
+              },
+              {
+                "id": "list/list_1",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "tutor10_7/tutor10_7_1",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "RELAX NG validation failed"
+              },
+              {
+                "id": "simplifyChoiceNotAllowed/simplifyChoiceNotAllowed_0",
+                "kind": "invalid",
+                "bucket": "schema compile failed",
+                "reason": "RELAX NG error: element: missing @name"
+              },
+              {
+                "id": "tutor11_2/tutor11_2_2",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "tutor10_7/tutor10_7_2",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "RELAX NG validation failed"
+              },
+              {
+                "id": "spec/spec_0",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "RELAX NG error: unknown pattern element: grammar"
+              },
+              {
+                "id": "tutor11_2/tutor11_2_3",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "tutor10_9/tutor10_9_1",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "1:61: error: element \"addressBook\" not allowed anywhere; expected element \"ab:addressBook\""
+              },
+              {
+                "id": "tutor13_1/tutor13_1_1",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "RELAX NG error: unknown pattern element: grammar"
+              },
+              {
+                "id": "tutor7_3/tutor7_3_4",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "tutor6_1/tutor6_1_4",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "1:75: error: value of attribute \"preferredFormat\" is invalid; must be equal to \"html\" or \"text\""
+              },
+              {
+                "id": "tutor9_2/tutor9_2_1",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "RELAX NG error: externalRef pattern1.rng: root element is not in the RELAX NG namespace"
+              },
+              {
+                "id": "tutor7_3/tutor7_3_5",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
+              },
+              {
+                "id": "tutor6_2/tutor6_2_3",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "4:0: error: element \"preferredFormat\": content mismatch"
+              },
+              {
+                "id": "tutor9_2/tutor9_2_2",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "RELAX NG error: externalRef pattern1.rng: root element is not in the RELAX NG namespace"
+              }
+            ]
+          }
         }
       },
       "runtime": {
+        "engines": {
+          "yeptris": "0.6.121",
+          "teptris": "0.3.40"
+        },
         "language": "rust"
       },
       "version": "0.1.19",
-      "pin_match": true
+      "pin_match": true,
+      "engine_pins": {
+        "yeptris": "0.6.121",
+        "teptris": "0.3.40"
+      },
+      "engine_pin_match": {
+        "teptris": true,
+        "yeptris": true
+      },
+      "crate_pins": {
+        "leptris": "1.10.28",
+        "yeptris": "0.6.121",
+        "teptris": "0.4.7",
+        "canon-rs": "0.1.4"
+      }
+    }
+  },
+  "thresholds": {
+    "xmlts": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.45976,
+        "moxml-rs": 0.592894
+      }
+    },
+    "html5lib-tree-construction": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.819313,
+        "moxml-rs": 0.457873
+      }
+    },
+    "xsd": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.902261,
+        "moxml-rs": 0.908042
+      }
+    },
+    "toml": {
+      "pass_rate_floor": {
+        "moxml-ruby": 1.0,
+        "moxml-rs": 1.0
+      },
+      "target": 0.95
+    },
+    "yaml": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.992537,
+        "moxml-rs": 0.99005
+      },
+      "target": 0.95
+    },
+    "json": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.992933,
+        "moxml-rs": 1.0
+      }
+    },
+    "json-jcs": {
+      "pass_rate_floor": {
+        "moxml-ruby": 1.0,
+        "moxml-rs": 1.0
+      }
+    },
+    "c14n": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.25,
+        "moxml-rs": 0.184211
+      }
+    },
+    "relaxng": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.761006,
+        "moxml-rs": 0.754717
+      }
     }
   },
   "not_wired": [
@@ -2131,25 +3840,37 @@
       "id": "xsd-1.1",
       "title": "W3C XML Schema Test Suite — XSD 1.1 test sets (saxonMeta, ibmMeta, oracleMeta)",
       "status": "not_yet_wired",
-      "reason": "XSD 1.1 features (assertions, CTA, conditional type assignment, 1.1 datatypes) are outside the XSD 1.0 processing model; the report covers the XSD 1.0 test sets only."
+      "reason": "XSD 1.1 features (assertions, CTA, conditional type assignment, 1.1 datatypes) are outside the XSD 1.0 processing model; the report covers the XSD 1.0 test sets only. XSD 1.1 feature work is tracked in moxml#916."
     },
     {
-      "id": "relax-ng",
-      "title": "RELAX NG test suite",
+      "id": "schematron",
+      "title": "ISO Schematron conformance suite (Schematron/schematron)",
       "status": "not_yet_wired",
-      "reason": "No pinned external RELAX NG suite runner is wired."
+      "reason": "A public conformance suite exists (Schematron/schematron conformance-xslt.txt), but the pinned moxml 0.6.88 / 0.1.19 releases ship no Schematron face; wire when the native Schematron validator lands."
+    },
+    {
+      "id": "xpath-qt3",
+      "title": "W3C XPath 3.1 / QT3 test suite",
+      "status": "not_yet_wired",
+      "reason": "The QT3 suite is large and targets XPath 3.1 with environment-dependent tests; the pinned runtimes expose XPath 1.0/2.0 subsets only. A pinned QT3 subset runner follows when full XPath 3.1 support lands."
     },
     {
       "id": "xslt",
       "title": "W3C XSLT test suite",
       "status": "not_yet_wired",
-      "reason": "No pinned external XSLT suite runner is wired."
+      "reason": "The W3C XSLT 2.0/3.0 test suite is not pinned and the pinned moxml 0.6.88 / 0.1.19 runtimes do not ship XSLT 2.0; wire when the XSLT track (moxml#919) lands."
+    },
+    {
+      "id": "xml-catalogs-xinclude",
+      "title": "OASIS XML Catalogs 1.1 and W3C XInclude 1.0 test suites",
+      "status": "not_yet_wired",
+      "reason": "The pinned runtimes do not implement catalog resolution or XInclude processing; wire when the catalogs/XInclude track (moxml#918) lands."
     },
     {
       "id": "xml-signature",
       "title": "W3C XML Signature interoperability vectors",
       "status": "not_yet_wired",
-      "reason": "No pinned external XML Signature suite runner is wired."
+      "reason": "No pinned external XML Signature suite runner is wired; wire when the XML Signature track (moxml#920) lands."
     }
   ]
 }
