@@ -31,7 +31,7 @@ SCHEMA = File.join(REPO, "schema", "identity-corpus.schema.json")
 
 FAMILIES = %w[
   roundtrip xpath c14n error_taxonomy entity_namespace
-  html5 xsd relaxng xslt streaming_c14n schematron
+  html5 xsd relaxng xslt streaming_c14n
 ].freeze
 
 failures = 0

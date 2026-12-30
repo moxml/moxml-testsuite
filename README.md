@@ -13,12 +13,12 @@ reference, moxml-rs, moxml-py, moxml-ts, ...) must pass.
   wildcards, the entity registry, serialization shapes, C14N vectors,
   and XSD structural validation.
 - `tests/identity-corpus.json` - the cross-runtime identity corpus
-  (schema 1, 188 rows across eleven families): parse/serialize
+  (schema 1, 184 rows across ten families): parse/serialize
   round-trips, XPath evaluation results, canonical C14N forms and
   SHA-256 digests, error taxonomy codes, entity/namespace observations,
-  HTML5 parse/serialization, XSD and RELAX NG verdicts, XSLT outputs,
-  streaming C14N/digest bytes, and Schematron findings. One shared
-  corpus asserted by Ruby, Rust, Python and TypeScript.
+  HTML5 parse/serialization, XSD and RELAX NG verdicts, XSLT outputs
+  and streaming C14N/digest bytes. One shared corpus asserted by Ruby,
+  Rust, Python and TypeScript.
 - `tests/data-plane-rows.json` - the element-rows contract dataset
   (processing-model § The data plane): canonical XML documents and the
   exact row tuples. Its reference implementation is moxml-rs
@@ -79,13 +79,13 @@ push/PR with plain ruby, and the identity gate against moxml/moxml-ruby@main.
 
 Status: SCHEMA VALIDATION PASS (177 rows, 7 families); IDENTITY PASS
 (177 cases match the moxml reference export); IDENTITY SCHEMA PASS
-(188 rows, 11 families).
+(184 rows, 10 families).
 
 ## The cross-runtime identity corpus
 
 The identity corpus is the single shared model corpus asserted by all
 four runtimes (Ruby, Rust, Python, TypeScript) in CI. Schema version 1,
-188 rows:
+184 rows:
 
 [cols="1,1,3"]
 |===
@@ -101,7 +101,6 @@ four runtimes (Ruby, Rust, Python, TypeScript) in CI. Schema version 1,
 |`relaxng` |3 |`id`, `schema`, `xml`, `valid`: RELAX NG schema compile + instance validity verdicts.
 |`xslt` |3 |`id`, `stylesheet`, `xml`, `output`: the engine-serialized transformation output (XPath `count`, `sum`, string value, position predicates).
 |`streaming_c14n` |25 |`id`, `input`, `with_comments`, `canonical`, `digest`: the `c14n` vectors through the bounded-memory streaming C14N/digest lane (the same committed bytes as the DOM path).
-|`schematron` |4 |`id`, `schema`, `xml`, optional `phase`, `findings` (`{kind, pattern_id, rule_context, assertion_id, role, test, message, path, line, column}`): ISO/IEC 19757-3 validation over the model — `assert`/`report`, `let` variables, message rendering, pattern phases.
 |===
 
 Node paths are canonical corpus paths, independent of each runtime's
@@ -187,7 +186,6 @@ The identity corpus covers every face the runtimes agree on:
 | `relaxng` | pass | pass | pass | unsupported |
 | `xslt` | pass | pass | pass | unsupported |
 | `streaming_c14n` | pass | pass | pass | unsupported |
-| `schematron` | pass | pass | unsupported | unsupported |
 
 ## Identity divergences
 
@@ -230,13 +228,16 @@ and are recorded here rather than silently weakened:
   preserves the CR in `<r>a\r\nb</r>` (`<r>a&#xD;\nb</r>`) where the DOM
   path normalizes CRLF to LF; `crlf-text` is omitted from
   `streaming_c14n` and recorded here.
-- **Ruby ISO Schematron:** the Ruby reference does not serve ISO
-  Schematron yet; the Ruby runner reports the `schematron` family as
-  `unsupported` (certified by Rust and Python).
+- **ISO Schematron (Ruby and TypeScript):** the Ruby reference does not
+  serve ISO Schematron yet and the TypeScript wasm bundles do not export
+  it, so Schematron is exercised by the Rust and Python bindings' own
+  suites (`tests/schematron.rs` in moxml-rs; `tests/test_moxml.py` in
+  moxml-py) and reported as a capability gap in the feature matrix
+  rather than carried in the Ruby-checked identity corpus.
 - **TypeScript capability gaps:** the pinned leptris-ts and moxml-ts
-  wasm bundles do not export RELAX NG, XSLT, streaming C14N or
-  Schematron; the TypeScript runner reports those families as
-  `unsupported` (a recorded capability gap, not a failure).
+  wasm bundles do not export RELAX NG, XSLT or streaming C14N; the
+  TypeScript runner reports those families as `unsupported` (a recorded
+  capability gap, not a failure).
 
 Ruby reference answers in the corpus were verified identical across the
 nokogiri (spec baseline) and leptris adapters for the original five
