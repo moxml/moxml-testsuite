@@ -29,7 +29,7 @@ RSpec.describe "the identity corpus validator" do
   it "accepts the committed identity corpus untouched" do
     out, _err, status = run_identity_validator(nil)
     expect(status.exitstatus).to eq(0), out
-    expect(out).to include("IDENTITY SCHEMA PASS (142 rows, 5 families)")
+    expect(out).to include("IDENTITY SCHEMA PASS (188 rows, 11 families)")
   end
 
   it "rejects a corpus that is not valid JSON" do

@@ -7,13 +7,8 @@ RSpec.describe "the identity certification tool" do
   REPO_ROOT = File.expand_path("..", __dir__) unless defined?(REPO_ROOT)
   CERTIFY = File.join(REPO_ROOT, "tools", "certify.rb")
   CORPUS = File.join(REPO_ROOT, "tests", "identity-corpus.json")
-  FULL_PASS = {
-    "roundtrip" => "pass",
-    "xpath" => "pass",
-    "c14n" => "pass",
-    "error_taxonomy" => "pass",
-    "entity_namespace" => "pass",
-  }.freeze
+  FAMILIES = JSON.parse(File.read(CORPUS))["cases"].keys.freeze
+  FULL_PASS = FAMILIES.to_h { |family| [family, "pass"] }.freeze
 
   def certify(results, extra_args: [])
     Dir.mktmpdir do |dir|
@@ -41,7 +36,9 @@ RSpec.describe "the identity certification tool" do
     ]
     out, _err, status, matrix = certify(results)
     expect(status.exitstatus).to eq(0), out
-    expect(out).to include("CERTIFICATION PASS (4 runtimes, 5 families)")
+    expect(out).to include(
+      "CERTIFICATION PASS (4 runtimes, #{FAMILIES.length} families)"
+    )
     expect(matrix["verdict"]).to eq("PASS")
     expect(matrix["runtimes"]).to eq(%w[python ruby rust typescript])
     expect(matrix["matrix"]["python"]["xpath"]).to eq("unsupported")

@@ -31,6 +31,7 @@ SCHEMA = File.join(REPO, "schema", "identity-corpus.schema.json")
 
 FAMILIES = %w[
   roundtrip xpath c14n error_taxonomy entity_namespace
+  html5 xsd relaxng xslt streaming_c14n schematron
 ].freeze
 
 failures = 0
@@ -90,21 +91,32 @@ FAMILIES.each do |family|
     end
   end
 
-  next unless family == "c14n"
+  if %w[c14n streaming_c14n].include?(family)
+    rows.each do |row|
+      next unless row.is_a?(Hash)
+
+      canonical = row["canonical"]
+      digest = row["digest"]
+      next unless canonical.is_a?(String) && digest.is_a?(String)
+
+      want = Digest::SHA256.hexdigest(canonical)
+      next if digest == want
+
+      puts "FAIL: #{family} #{row['id'].inspect} digest #{digest.inspect} " \
+           "is not SHA-256 of its canonical form (#{want})"
+      failures += 1
+    end
+  end
+
+  next unless family == "relaxng"
 
   rows.each do |row|
     next unless row.is_a?(Hash)
 
-    canonical = row["canonical"]
-    digest = row["digest"]
-    next unless canonical.is_a?(String) && digest.is_a?(String)
-
-    want = Digest::SHA256.hexdigest(canonical)
-    next if digest == want
-
-    puts "FAIL: c14n #{row['id'].inspect} digest #{digest.inspect} " \
-         "is not SHA-256 of its canonical form (#{want})"
-    failures += 1
+    unless row["valid"] == true || row["valid"] == false
+      puts "FAIL: relaxng #{row['id'].inspect} valid is not boolean"
+      failures += 1
+    end
   end
 end
 
