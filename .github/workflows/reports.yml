@@ -19,9 +19,9 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          # The committed baseline was measured on Ruby 4.0 (the suite
+          # The committed baseline was measured on Ruby 4.1 (the suite
           # verdicts must match the baseline exactly).
-          ruby-version: "4.0"
+          ruby-version: "4.1"
 
       - name: Install the moxml reference gem and its leptris engine (pinned)
         # The default adapter is leptris; without the platform gem Moxml
