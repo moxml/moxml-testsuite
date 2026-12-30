@@ -175,9 +175,10 @@ module Reports
       lines << "Exact-match comparison against the tree-dump in each `.dat` file (parser " \
                "errors are not compared). HTML elements are compared in the void-namespace " \
                "form (`<div>`, matching moxml's HTML model); foreign elements carry their " \
-               "namespace prefix (`<svg svg>`, `<math math>`). `#script-on` tests and " \
-               "fragment contexts not exposed by an implementation's fragment API are " \
-               "reported as unsupported, not scored."
+               "namespace prefix (`<svg svg>`, `<math math>`); `<template>` children are " \
+               "emitted under html5lib's `content` pseudo-node. `#script-on` tests parse " \
+               "with the scripting flag and foreign/table/raw-text fragment contexts are " \
+               "scored; only cases a runtime explicitly reports as unsupported are excluded."
       lines << ""
       each_result(latest) do |suite_id, _suite, impl_id, impl, result|
         next unless suite_id == "html5lib-tree-construction"

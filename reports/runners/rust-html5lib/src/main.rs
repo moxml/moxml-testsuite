@@ -10,7 +10,9 @@
 
 use std::fs;
 
-use moxml::document::{Child, Document, HtmlFragment, NodeId, NodeKind};
+use moxml::document::{
+    Child, Document, HtmlFragment, HtmlParseOptions, NodeId, NodeKind,
+};
 use serde::{Deserialize, Serialize};
 
 const IMPLEMENTATION_VERSION: &str = "0.1.19";
@@ -104,29 +106,41 @@ fn serialize_element(doc: &Document, id: NodeId, level: usize, out: &mut Vec<Str
         out.push(format!("{}{attr_name}=\"{value}\"", indent(level + 2)));
     }
 
+    let is_html_template = name.local.eq_ignore_ascii_case("template")
+        && matches!(
+            name.namespace.as_deref(),
+            None | Some("http://www.w3.org/1999/xhtml")
+        );
+    let child_level = if is_html_template {
+        out.push(format!("{}content", indent(level + 2)));
+        level + 4
+    } else {
+        level + 2
+    };
+
     if let Ok(children) = doc.children(id) {
         for child in children {
             match child {
                 Child::Element(child_id) => {
-                    serialize_element(doc, child_id, level + 2, out);
+                    serialize_element(doc, child_id, child_level, out);
                 }
                 Child::Text(text) => {
-                    out.push(format!("{}\"{text}\"", indent(level + 2)));
+                    out.push(format!("{}\"{text}\"", indent(child_level)));
                 }
                 Child::CData(text) => {
-                    out.push(format!("{}\"{text}\"", indent(level + 2)));
+                    out.push(format!("{}\"{text}\"", indent(child_level)));
                 }
                 Child::Comment(text) => {
-                    out.push(format!("{}<!-- {text} -->", indent(level + 2)));
+                    out.push(format!("{}<!-- {text} -->", indent(child_level)));
                 }
                 Child::ProcessingInstruction { target, data } => {
                     out.push(format!(
                         "{}<!-- ?{target} {data}? -->",
-                        indent(level + 2)
+                        indent(child_level)
                     ));
                 }
                 Child::EntityReference(name) => {
-                    out.push(format!("{}\"{name}\"", indent(level + 2)));
+                    out.push(format!("{}\"{name}\"", indent(child_level)));
                 }
             }
         }
@@ -228,28 +242,15 @@ fn main() {
 
     let mut results = Vec::with_capacity(manifest.tests.len());
     for test in manifest.tests {
-        if test.script_on {
-            results.push(ResultRow {
-                id: test.id,
-                status: "unsupported",
-                reason: Some("script-on (the HTML face exposes no scripting flag)".into()),
-                first_diff: None,
-            });
-            continue;
-        }
         if let Some(context) = test.fragment.as_deref() {
-            if context.contains(char::is_whitespace) {
-                results.push(ResultRow {
-                    id: test.id,
-                    status: "unsupported",
-                    reason: Some(format!(
-                        "foreign fragment context {context:?} (fragment API takes one tag name)"
-                    )),
-                    first_diff: None,
-                });
-                continue;
-            }
-            match Document::parse_html_fragment_with(test.data.as_bytes(), context) {
+            match Document::parse_html_fragment_with_options(
+                test.data.as_bytes(),
+                context,
+                &HtmlParseOptions {
+                    scripting: test.script_on,
+                    ..HtmlParseOptions::default()
+                },
+            ) {
                 Ok(fragment) => {
                     let actual = serialize_fragment(&fragment);
                     if actual == test.expected {
@@ -279,7 +280,13 @@ fn main() {
             }
             continue;
         }
-        match Document::parse_html(test.data.as_bytes()) {
+        match Document::parse_html_with(
+            test.data.as_bytes(),
+            &HtmlParseOptions {
+                scripting: test.script_on,
+                ..HtmlParseOptions::default()
+            },
+        ) {
             Ok(doc) => {
                 let actual = serialize_document(&doc);
                 if actual == test.expected {

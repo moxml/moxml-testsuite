@@ -25,11 +25,6 @@ NAMESPACE_PREFIXES = {
   "http://www.w3.org/2000/xmlns/" => "xmlns"
 }.freeze
 
-# moxml-ruby's fragment face accepts :body and the table contexts only.
-SUPPORTED_FRAGMENT_CONTEXTS = %w[
-  body table tbody thead tfoot tr td th caption colgroup
-].freeze
-
 def namespace_prefix(namespace)
   return nil if namespace.nil?
 
@@ -66,7 +61,12 @@ def serialize_node(node, level, out)
     attributes.sort.each do |attr_name, value|
       out << "#{" " * (level + 2)}#{attr_name}=\"#{value}\""
     end
-    node.children.each { |child| serialize_node(child, level + 2, out) }
+    if node.name.to_s == "template" && (prefix.nil? || prefix == "html")
+      out << "#{" " * (level + 2)}content"
+      node.children.each { |child| serialize_node(child, level + 4, out) }
+    else
+      node.children.each { |child| serialize_node(child, level + 2, out) }
+    end
   when :text, :cdata
     out << "#{pad}\"#{node.text}\""
   when :comment
@@ -99,43 +99,17 @@ abort "usage: ruby_html5lib.rb <manifest.json> <out.json>" unless manifest_path 
 manifest = JSON.parse(File.read(manifest_path))
 context = Moxml.new
 results = manifest.fetch("tests").map do |test|
-  if test["script_on"]
-    next {
-      "id" => test["id"],
-      "status" => "unsupported",
-      "reason" => "script-on (the HTML face exposes no scripting flag)"
-    }
-  end
-
   fragment_context = test["fragment"]
-  if fragment_context
-    if fragment_context.include?(" ")
-      next {
-        "id" => test["id"],
-        "status" => "unsupported",
-        "reason" => "foreign fragment context #{fragment_context.inspect} " \
-                  "(fragment API takes one tag name)"
-      }
-    end
-    unless SUPPORTED_FRAGMENT_CONTEXTS.include?(fragment_context)
-      next {
-        "id" => test["id"],
-        "status" => "unsupported",
-        "reason" => "fragment context #{fragment_context.inspect} " \
-                  "(moxml-ruby fragment API supports body + table contexts)"
-      }
-    end
-  end
-
+  scripting = test["script_on"] ? true : false
   out = []
   begin
     if fragment_context
       fragment = context.parse_html_fragment(
-        test["data"], context_tag: fragment_context.to_sym
+        test["data"], context_tag: fragment_context, scripting: scripting
       )
       fragment.children.each { |node| serialize_node(node, 0, out) }
     else
-      document = context.parse_html(test["data"])
+      document = context.parse_html(test["data"], scripting: scripting)
       document.children.each { |node| serialize_node(node, 0, out) }
     end
   rescue StandardError => e

@@ -261,8 +261,9 @@ module Reports
           end,
           "scoring" => {
             "method" => "exact tree match (html5lib tree-dump format)",
-            "notes" => "parser errors are not compared; #script-on tests and " \
-                       "foreign (svg/math) fragment contexts are unsupported and not scored."
+            "notes" => "parser errors are not compared; #script-on tests, foreign " \
+                       "(svg/math) fragment contexts and template contents are scored " \
+                       "(template children serialize under the content pseudo-node)."
           }
         },
         "failing_ids" => failing.sort,
