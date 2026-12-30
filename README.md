@@ -13,12 +13,12 @@ reference, moxml-rs, moxml-py, moxml-ts, ...) must pass.
   wildcards, the entity registry, serialization shapes, C14N vectors,
   and XSD structural validation.
 - `tests/identity-corpus.json` - the cross-runtime identity corpus
-  (schema 1, 184 rows across ten families): parse/serialize
+  (schema 1, 215 rows across thirteen families): parse/serialize
   round-trips, XPath evaluation results, canonical C14N forms and
   SHA-256 digests, error taxonomy codes, entity/namespace observations,
-  HTML5 parse/serialization, XSD and RELAX NG verdicts, XSLT outputs
-  and streaming C14N/digest bytes. One shared corpus asserted by Ruby,
-  Rust, Python and TypeScript.
+  HTML5 parse/serialization, XSD and RELAX NG verdicts, XSLT outputs,
+  streaming C14N/digest bytes, and YAML/JSON/TOML data values. One
+  shared corpus asserted by Ruby, Rust, Python and TypeScript.
 - `tests/data-plane-rows.json` - the element-rows contract dataset
   (processing-model § The data plane): canonical XML documents and the
   exact row tuples. Its reference implementation is moxml-rs
@@ -79,13 +79,13 @@ push/PR with plain ruby, and the identity gate against moxml/moxml-ruby@main.
 
 Status: SCHEMA VALIDATION PASS (177 rows, 7 families); IDENTITY PASS
 (177 cases match the moxml reference export); IDENTITY SCHEMA PASS
-(184 rows, 10 families).
+(215 rows, 13 families).
 
 ## The cross-runtime identity corpus
 
 The identity corpus is the single shared model corpus asserted by all
 four runtimes (Ruby, Rust, Python, TypeScript) in CI. Schema version 1,
-184 rows:
+215 rows:
 
 [cols="1,1,3"]
 |===
@@ -101,7 +101,19 @@ four runtimes (Ruby, Rust, Python, TypeScript) in CI. Schema version 1,
 |`relaxng` |3 |`id`, `schema`, `xml`, `valid`: RELAX NG schema compile + instance validity verdicts.
 |`xslt` |3 |`id`, `stylesheet`, `xml`, `output`: the engine-serialized transformation output (XPath `count`, `sum`, string value, position predicates).
 |`streaming_c14n` |25 |`id`, `input`, `with_comments`, `canonical`, `digest`: the `c14n` vectors through the bounded-memory streaming C14N/digest lane (the same committed bytes as the DOM path).
+|`yaml` |10 |`id`, `input`, `value` (single-document parse in the YAML 1.2 core schema), `id`, `input`, `documents` (the ordered multi-document stream; `null` for an empty document, `[]` for an empty stream), or `id`, `input`, `reject` (invalid input). Covers scalar tags (`null`, booleans, decimal/hex/octal integers, floats, `yes` as a string, timestamps as strings), sequences and nesting, quoted escapes, block scalars, comments and document markers.
+|`json` |11 |`id`, `input`, `value` (strict RFC 8259 parse) or `id`, `input`, `reject`: scalar types, nesting, string and Unicode escapes (including surrogate pairs), exponent numbers, top-level scalar and null roots, and rejected inputs.
+|`toml` |10 |`id`, `input`, `value` (the parsed root table) or `id`, `input`, `reject`: scalar types and radix integers, basic/literal/multiline string forms, nested tables, dotted keys and inline tables, arrays of tables, floats, the empty document and rejected inputs.
 |===
+
+The `yaml`, `json` and `toml` rows carry JSON-representable values
+only. A row with `value` also asserts the semantic round-trip: parsing
+the serialized value answers the committed value again; serialization
+bytes are not pinned (the external yaml-test-suite, JSONTestSuite and
+toml-test suites pin conformance, and the identity rows mirror the same
+engine calls those runners drive). TOML datetime rows are omitted
+because the runtimes materialize the four datetime shapes as different
+host types.
 
 Node paths are canonical corpus paths, independent of each runtime's
 own path API: root element `/qname`, descendant elements
@@ -175,6 +187,9 @@ The cross-runtime matrix (moxml/moxml-ruby#922):
 | XSLT | `xslt::Stylesheet` | `Stylesheet` / `xslt_transform` | `Context#xslt` | gap |
 | Runtime capability report | `moxml::capabilities()` | `moxml.capabilities()` | `Adapter.capabilities` (#493) | `capabilities()` |
 | Data plane rows | `Document::element_rows` | `Document.element_rows()` | row contract / `lazy_bulk_rows` | `Document.elementRows()` |
+| YAML 1.2 | `yaml::parse` / `parse_stream` / `serialize` | `parse_yaml` / `parse_yaml_all` / `serialize_yaml` | `Moxml::YAML` / `Moxml.parse_yaml` / `parse_yaml_all` / `serialize_yaml` | `parseYaml` / `parseYamlAll` / `serializeYaml` |
+| JSON | `json::parse` / `serialize` / `serialize_with` | `parse_json` / `serialize_json` | `Moxml::JSON` / `Moxml.parse_json` / `serialize_json` | `parseJson` / `serializeJson` |
+| TOML 1.1 | `toml::parse` / `serialize` / `serialize_json` / `document` | `parse_toml` / `serialize_toml` | `Moxml::TOML` / `Moxml.parse_toml` / `serialize_toml` | `parseToml` / `serializeToml` |
 
 The identity corpus covers every face the runtimes agree on:
 
@@ -186,6 +201,9 @@ The identity corpus covers every face the runtimes agree on:
 | `relaxng` | pass | pass | pass | unsupported |
 | `xslt` | pass | pass | pass | unsupported |
 | `streaming_c14n` | pass | pass | pass | unsupported |
+| `yaml` | pass | pass | pass | pass |
+| `json` | pass | pass | pass | pass |
+| `toml` | pass | pass | pass | pass |
 
 ## Identity divergences
 
@@ -238,13 +256,35 @@ and are recorded here rather than silently weakened:
   wasm bundles do not export RELAX NG, XSLT or streaming C14N; the
   TypeScript runner reports those families as `unsupported` (a recorded
   capability gap, not a failure).
+- **YAML aliases (TypeScript):** the `yeptris-ts` loader
+  (`load` / `loadAll`, which `parseYaml` / `parseYamlAll` delegate to)
+  materializes anchors/aliases as `null` instead of resolving them to
+  the anchored value. Ruby, Rust and Python resolve aliases (and keep
+  the YAML 1.2 core-schema rule that `<<` is a literal key). Alias and
+  merge-key rows are omitted from the `yaml` family.
+- **JSON strictness (TypeScript):** `parseJson` in moxml-ts rides the
+  YAML loader (`yeptris-ts` `load`), which accepts YAML flow syntax
+  beyond strict RFC 8259 (trailing commas, implicit null values,
+  single-quoted strings, leading zeros); Ruby, Rust and Python reject
+  them. The `json` reject rows use inputs invalid in both strict JSON
+  and YAML flow syntax (missing colon, trailing garbage, unterminated
+  string, unclosed array), which all four runtimes reject.
+- **TOML datetimes:** the four TOML datetime shapes materialize as
+  different host types per runtime (Time/Date in Ruby, Python datetime
+  objects, teptris datetimes in Rust, and the TypeScript binding's
+  values); datetime-bearing rows are omitted from the `toml` family,
+  which commits JSON-representable values only.
 
 Ruby reference answers in the corpus were verified identical across the
 nokogiri (spec baseline) and leptris adapters for the original five
 families; the html5, xsd, relaxng, xslt and streaming_c14n families are
 generated against the leptris adapter, which serves every engine-backed
-face. rexml and libxml carry pre-existing registered adapter divergences
-(for example D-09 element-level indentation) outside this gate.
+face. The yaml, json and toml families are generated through the
+adapter-independent format faces (`Moxml::YAML`, `Moxml::JSON`,
+`Moxml::TOML`), whose engine calls mirror the external yaml-test-suite,
+JSONTestSuite and toml-test conformance runners. rexml and libxml carry
+pre-existing registered adapter divergences (for example D-09
+element-level indentation) outside this gate.
 
 ## Consumers
 
