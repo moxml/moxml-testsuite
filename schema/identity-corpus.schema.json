@@ -10,8 +10,7 @@
     { "$ref": "#/$defs/error_taxonomy" },
     { "$ref": "#/$defs/entity_namespace" },
     { "$ref": "#/$defs/xsd" },
-    { "$ref": "#/$defs/xslt" },
-    { "$ref": "#/$defs/schematron" }
+    { "$ref": "#/$defs/xslt" }
   ],
   "$defs": {
     "roundtrip": {
@@ -202,49 +201,7 @@
     "streaming_c14n": {
       "description": "streaming_c14n rows carry the c14n row shape (the same committed canonical bytes and digest, produced through the streaming face).",
       "$ref": "#/$defs/c14n"
-    },
-    "schematron": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["id", "schema", "xml", "findings"],
-      "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
-        "schema": { "type": "string" },
-        "xml": { "type": "string" },
-        "phase": { "type": "string" },
-        "findings": {
-          "type": "array",
-          "items": { "$ref": "#/$defs/schematron_finding" }
-        }
-      }
-    },
-    "schematron_finding": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "kind",
-        "pattern_id",
-        "rule_context",
-        "assertion_id",
-        "role",
-        "test",
-        "message",
-        "path",
-        "line",
-        "column"
-      ],
-      "properties": {
-        "kind": { "enum": ["assert", "report"] },
-        "pattern_id": { "type": ["string", "null"] },
-        "rule_context": { "type": "string" },
-        "assertion_id": { "type": ["string", "null"] },
-        "role": { "type": ["string", "null"] },
-        "test": { "type": "string" },
-        "message": { "type": "string" },
-        "path": { "type": "string", "pattern": "^/" },
-        "line": { "type": "integer" },
-        "column": { "type": "integer" }
-      }
     }
+
   }
 }

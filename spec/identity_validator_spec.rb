@@ -29,7 +29,7 @@ RSpec.describe "the identity corpus validator" do
   it "accepts the committed identity corpus untouched" do
     out, _err, status = run_identity_validator(nil)
     expect(status.exitstatus).to eq(0), out
-    expect(out).to include("IDENTITY SCHEMA PASS (188 rows, 11 families)")
+    expect(out).to include("IDENTITY SCHEMA PASS (184 rows, 10 families)")
   end
 
   it "rejects a corpus that is not valid JSON" do
@@ -119,5 +119,42 @@ RSpec.describe "the identity corpus validator" do
     )
     expect(status.exitstatus).to eq(1)
     expect(out).to include("an empty dataset can never look like a pass")
+  end
+
+  it "rejects a new-family row that breaks the committed shape" do
+    out, _err, status = run_identity_validator(
+      ->(path) do
+        mutate_json(path) do |d|
+          d["cases"]["xsd"][0].delete("valid")
+        end
+      end
+    )
+    expect(status.exitstatus).to eq(1)
+    expect(out).to include("xsd[0]")
+    expect(out).to include("matches 0 oneOf branches")
+  end
+
+  it "rejects a streaming_c14n digest that is not the SHA-256 of its canonical form" do
+    out, _err, status = run_identity_validator(
+      ->(path) do
+        mutate_json(path) do |d|
+          d["cases"]["streaming_c14n"][0]["digest"] = "0" * 64
+        end
+      end
+    )
+    expect(status.exitstatus).to eq(1)
+    expect(out).to include("is not SHA-256 of its canonical form")
+  end
+
+  it "rejects a relaxng verdict that is not boolean" do
+    out, _err, status = run_identity_validator(
+      ->(path) do
+        mutate_json(path) do |d|
+          d["cases"]["relaxng"][0]["valid"] = "yes"
+        end
+      end
+    )
+    expect(status.exitstatus).to eq(1)
+    expect(out).to include("relaxng[0]")
   end
 end
