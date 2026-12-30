@@ -15,6 +15,9 @@
 #      committed canonical bytes.
 #   4. Language independence: no implementation class names or engine
 #      identifiers anywhere in the data.
+#   5. Per-family invariants: relaxng verdicts are booleans; toml parse
+#      values are root tables (objects); yaml documents rows are
+#      arrays.
 #
 # An empty dataset fails - an empty file can never look like a pass.
 #
@@ -32,6 +35,7 @@ SCHEMA = File.join(REPO, "schema", "identity-corpus.schema.json")
 FAMILIES = %w[
   roundtrip xpath c14n error_taxonomy entity_namespace
   html5 xsd relaxng xslt streaming_c14n
+  yaml json toml
 ].freeze
 
 failures = 0
@@ -108,15 +112,27 @@ FAMILIES.each do |family|
     end
   end
 
-  next unless family == "relaxng"
+  if family == "relaxng"
+    rows.each do |row|
+      next unless row.is_a?(Hash)
+
+      unless row["valid"] == true || row["valid"] == false
+        puts "FAIL: relaxng #{row['id'].inspect} valid is not boolean"
+        failures += 1
+      end
+    end
+  end
+
+  next unless family == "toml"
 
   rows.each do |row|
-    next unless row.is_a?(Hash)
+    next unless row.is_a?(Hash) && row.key?("value")
 
-    unless row["valid"] == true || row["valid"] == false
-      puts "FAIL: relaxng #{row['id'].inspect} valid is not boolean"
-      failures += 1
-    end
+    next if row["value"].is_a?(Hash)
+
+    puts "FAIL: toml #{row['id'].inspect} value is not an object " \
+         "(a TOML document is a table)"
+    failures += 1
   end
 end
 

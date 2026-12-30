@@ -29,7 +29,7 @@ RSpec.describe "the identity corpus validator" do
   it "accepts the committed identity corpus untouched" do
     out, _err, status = run_identity_validator(nil)
     expect(status.exitstatus).to eq(0), out
-    expect(out).to include("IDENTITY SCHEMA PASS (184 rows, 10 families)")
+    expect(out).to include("IDENTITY SCHEMA PASS (215 rows, 13 families)")
   end
 
   it "rejects a corpus that is not valid JSON" do
@@ -156,5 +156,59 @@ RSpec.describe "the identity corpus validator" do
     )
     expect(status.exitstatus).to eq(1)
     expect(out).to include("relaxng[0]")
+  end
+
+  it "rejects a toml row whose value is not a root table" do
+    out, _err, status = run_identity_validator(
+      ->(path) do
+        mutate_json(path) do |d|
+          d["cases"]["toml"][0]["value"] = []
+        end
+      end
+    )
+    expect(status.exitstatus).to eq(1)
+    expect(out).to include("toml-scalars-types")
+    expect(out).to include("value is not an object")
+  end
+
+  it "rejects a yaml documents row whose documents is not an array" do
+    out, _err, status = run_identity_validator(
+      ->(path) do
+        mutate_json(path) do |d|
+          row = d["cases"]["yaml"].find { |r| r.key?("documents") }
+          row["documents"] = "oops"
+        end
+      end
+    )
+    expect(status.exitstatus).to eq(1)
+    expect(out).to include("yaml[4]")
+    expect(out).to include("matches 0 oneOf branches")
+  end
+
+  it "rejects a reject row whose reject flag is not true" do
+    out, _err, status = run_identity_validator(
+      ->(path) do
+        mutate_json(path) do |d|
+          row = d["cases"]["json"].find { |r| r["reject"] }
+          row["reject"] = "yes"
+        end
+      end
+    )
+    expect(status.exitstatus).to eq(1)
+    expect(out).to include("json[7]")
+    expect(out).to include("matches 0 oneOf branches")
+  end
+
+  it "rejects a format parse row missing its value" do
+    out, _err, status = run_identity_validator(
+      ->(path) do
+        mutate_json(path) do |d|
+          d["cases"]["toml"][0].delete("value")
+        end
+      end
+    )
+    expect(status.exitstatus).to eq(1)
+    expect(out).to include("toml[0]")
+    expect(out).to include("matches 0 oneOf branches")
   end
 end

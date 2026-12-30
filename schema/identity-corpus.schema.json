@@ -10,7 +10,10 @@
     { "$ref": "#/$defs/error_taxonomy" },
     { "$ref": "#/$defs/entity_namespace" },
     { "$ref": "#/$defs/xsd" },
-    { "$ref": "#/$defs/xslt" }
+    { "$ref": "#/$defs/xslt" },
+    { "$ref": "#/$defs/format_parse" },
+    { "$ref": "#/$defs/format_documents" },
+    { "$ref": "#/$defs/format_reject" }
   ],
   "$defs": {
     "roundtrip": {
@@ -201,7 +204,62 @@
     "streaming_c14n": {
       "description": "streaming_c14n rows carry the c14n row shape (the same committed canonical bytes and digest, produced through the streaming face).",
       "$ref": "#/$defs/c14n"
+    },
+    "format_value": {
+      "description": "A JSON-representable data value: object, array, string, number, boolean or null (the value model of the yaml, json and toml families).",
+      "type": ["object", "array", "string", "number", "boolean", "null"]
+    },
+    "format_parse": {
+      "description": "json, yaml (single-document) and toml parse rows: value is the parsed document as a JSON-representable value. Rows carrying value also assert the semantic serialize/re-parse round-trip (serialization bytes are not pinned). TOML roots are tables (objects); validate_identity.rb enforces that invariant.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "input", "value"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "input": { "type": "string" },
+        "value": { "$ref": "#/$defs/format_value" }
+      }
+    },
+    "json": {
+      "description": "json rows carry the format_parse row shape (id, input, value): strict RFC 8259 JSON parsed to its value.",
+      "$ref": "#/$defs/format_parse"
+    },
+    "yaml": {
+      "description": "yaml single-document rows carry the format_parse row shape (id, input, value) in the YAML 1.2 core schema; multi-document stream rows carry the format_documents shape.",
+      "$ref": "#/$defs/format_parse"
+    },
+    "toml": {
+      "description": "toml rows carry the format_parse row shape (id, input, value); value is the parsed root table (a JSON object).",
+      "$ref": "#/$defs/format_parse"
+    },
+    "format_documents": {
+      "description": "yaml multi-document stream rows: documents is the ordered list of document values (null for an explicit empty document; [] for an empty stream).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "input", "documents"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "input": { "type": "string" },
+        "documents": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/format_value" }
+        }
+      }
+    },
+    "yaml_documents": {
+      "description": "yaml multi-document stream rows carry the format_documents shape.",
+      "$ref": "#/$defs/format_documents"
+    },
+    "format_reject": {
+      "description": "json, yaml and toml rejection rows: the input must be refused by the family's parse face.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "input", "reject"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "input": { "type": "string" },
+        "reject": { "const": true }
+      }
     }
-
   }
 }
