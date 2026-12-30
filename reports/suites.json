@@ -38,18 +38,101 @@
         "boeingMeta",
         "wgMeta"
       ]
+    },
+    "toml": {
+      "title": "TOML 1.0 conformance test suite (toml-test)",
+      "version": "toml-test@v2.2.0",
+      "url": "https://github.com/toml-lang/toml-test/archive/refs/tags/v2.2.0.tar.gz",
+      "sha256": "fdab2779b3902eb08030f389a5d53e95c5b49404149ac6f2eda5227a5363c232",
+      "extract": {
+        "strip_components": 1,
+        "dir": "."
+      },
+      "file_list": "tests/files-toml-1.0.0"
+    },
+    "yaml": {
+      "title": "YAML 1.2 test suite (yaml-test-suite data variant)",
+      "version": "yaml-test-suite@data-2022-01-17",
+      "url": "https://github.com/yaml/yaml-test-suite/archive/refs/tags/data-2022-01-17.tar.gz",
+      "sha256": "ccae49c1d010d27c20d315969a97752f95b14642fc1e73755db4eb2df4bb0256",
+      "extract": {
+        "strip_components": 1,
+        "dir": "."
+      }
+    },
+    "json": {
+      "title": "JSONTestSuite parsing tests (RFC 8259)",
+      "version": "JSONTestSuite@1ef36fa01286573e846ac449e8683f8833c5b26a",
+      "url": "https://github.com/nst/JSONTestSuite",
+      "commit": "1ef36fa01286573e846ac449e8683f8833c5b26a",
+      "content_sha256": "44ab5ae6bd7e6edd2f3d1e2b38ab415a309dddf36fab9aa7f6c0e5ec54bfbd3e",
+      "fetch": {
+        "type": "git",
+        "paths": [
+          "test_parsing"
+        ]
+      },
+      "extract": {
+        "dir": "test_parsing"
+      }
+    },
+    "json-jcs": {
+      "title": "RFC 8785 JSON Canonicalization Scheme test vectors",
+      "version": "json-canonicalization@32a48195b9b20fe67b1795e39e4509f14d860b45",
+      "url": "https://github.com/cyberphone/json-canonicalization/archive/32a48195b9b20fe67b1795e39e4509f14d860b45.tar.gz",
+      "sha256": "982408646d93a71c7d142fd8746c4ac5e6020de65586150e0a0bc5a629452cae",
+      "extract": {
+        "strip_components": 1,
+        "dir": "."
+      }
+    },
+    "c14n": {
+      "title": "W3C XML C14N / Exc-C14N / C14N 1.1 known-answer vectors",
+      "version": "libxml2@83ef3a465137a5cbddd9a41a3f426ffb105d6510",
+      "url": "https://github.com/GNOME/libxml2/archive/83ef3a465137a5cbddd9a41a3f426ffb105d6510.tar.gz",
+      "sha256": "51e136be877cce20790d79692441a566c0710ad8a48c0a27f4c3b40be4341040",
+      "extract": {
+        "strip_components": 1,
+        "dir": "."
+      }
+    },
+    "relaxng": {
+      "title": "RELAX NG validation test suite",
+      "version": "libxml2@83ef3a465137a5cbddd9a41a3f426ffb105d6510",
+      "url": "https://github.com/GNOME/libxml2/archive/83ef3a465137a5cbddd9a41a3f426ffb105d6510.tar.gz",
+      "sha256": "51e136be877cce20790d79692441a566c0710ad8a48c0a27f4c3b40be4341040",
+      "extract": {
+        "strip_components": 1,
+        "dir": "."
+      }
     }
   },
   "implementations": {
     "moxml-ruby": {
       "language": "ruby",
       "package": "moxml",
-      "pin": "0.6.88"
+      "pin": "0.6.88",
+      "engines": {
+        "leptris": "1.10.22.0",
+        "yeptris": "0.6.123.0",
+        "teptris": "0.3.40.0",
+        "canon": "0.3.146"
+      }
     },
     "moxml-rs": {
       "language": "rust",
       "crate": "moxml",
-      "pin": "0.1.19"
+      "pin": "0.1.19",
+      "engines": {
+        "yeptris": "0.6.121",
+        "teptris": "0.3.40"
+      },
+      "crates": {
+        "leptris": "1.10.28",
+        "yeptris": "0.6.121",
+        "teptris": "0.4.7",
+        "canon-rs": "0.1.4"
+      }
     }
   },
   "not_wired": [
@@ -57,25 +140,37 @@
       "id": "xsd-1.1",
       "title": "W3C XML Schema Test Suite — XSD 1.1 test sets (saxonMeta, ibmMeta, oracleMeta)",
       "status": "not_yet_wired",
-      "reason": "XSD 1.1 features (assertions, CTA, conditional type assignment, 1.1 datatypes) are outside the XSD 1.0 processing model; the report covers the XSD 1.0 test sets only."
+      "reason": "XSD 1.1 features (assertions, CTA, conditional type assignment, 1.1 datatypes) are outside the XSD 1.0 processing model; the report covers the XSD 1.0 test sets only. XSD 1.1 feature work is tracked in moxml#916."
     },
     {
-      "id": "relax-ng",
-      "title": "RELAX NG test suite",
+      "id": "schematron",
+      "title": "ISO Schematron conformance suite (Schematron/schematron)",
       "status": "not_yet_wired",
-      "reason": "No pinned external RELAX NG suite runner is wired."
+      "reason": "A public conformance suite exists (Schematron/schematron conformance-xslt.txt), but the pinned moxml 0.6.88 / 0.1.19 releases ship no Schematron face; wire when the native Schematron validator lands."
+    },
+    {
+      "id": "xpath-qt3",
+      "title": "W3C XPath 3.1 / QT3 test suite",
+      "status": "not_yet_wired",
+      "reason": "The QT3 suite is large and targets XPath 3.1 with environment-dependent tests; the pinned runtimes expose XPath 1.0/2.0 subsets only. A pinned QT3 subset runner follows when full XPath 3.1 support lands."
     },
     {
       "id": "xslt",
       "title": "W3C XSLT test suite",
       "status": "not_yet_wired",
-      "reason": "No pinned external XSLT suite runner is wired."
+      "reason": "The W3C XSLT 2.0/3.0 test suite is not pinned and the pinned moxml 0.6.88 / 0.1.19 runtimes do not ship XSLT 2.0; wire when the XSLT track (moxml#919) lands."
+    },
+    {
+      "id": "xml-catalogs-xinclude",
+      "title": "OASIS XML Catalogs 1.1 and W3C XInclude 1.0 test suites",
+      "status": "not_yet_wired",
+      "reason": "The pinned runtimes do not implement catalog resolution or XInclude processing; wire when the catalogs/XInclude track (moxml#918) lands."
     },
     {
       "id": "xml-signature",
       "title": "W3C XML Signature interoperability vectors",
       "status": "not_yet_wired",
-      "reason": "No pinned external XML Signature suite runner is wired."
+      "reason": "No pinned external XML Signature suite runner is wired; wire when the XML Signature track (moxml#920) lands."
     }
   ]
 }

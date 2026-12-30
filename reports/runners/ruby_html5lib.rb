@@ -166,7 +166,10 @@ payload = {
     "version" => Moxml::VERSION,
     "runtime" => {
       "ruby" => RUBY_VERSION,
-      "adapter" => Moxml::Config.default.adapter_name.to_s
+      "adapter" => Moxml::Config.default.adapter_name.to_s,
+      "engines" => Gem.loaded_specs
+        .slice("leptris", "yeptris", "teptris", "canon")
+        .transform_values { |spec| spec.version.to_s }
     }
   },
   "results" => results

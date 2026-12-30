@@ -11,6 +11,23 @@ module Reports
       "invalid" => "invalid (WF only; DTD validity not evaluated — N/A)"
     }.freeze
 
+    BREAKDOWN_LABELS = {
+      "valid" => "valid (must be accepted)",
+      "invalid" => "invalid (must be rejected)",
+      "tree" => "tree (valid documents with in.json)",
+      "accept" => "accept (y_* — must be accepted)",
+      "reject" => "reject (n_* — must be rejected)",
+      "undefined" => "undefined (i_* — not scored)",
+      "vectors" => "RFC 8785 vectors",
+      "without-comments" => "inclusive 1.0, without comments",
+      "with-comments" => "inclusive 1.0, with comments",
+      "exc-without-comments" => "exclusive 1.0, without comments",
+      "1-1-without-comments" => "inclusive 1.1, without comments",
+      "subset" => "subset (XPath node-set)",
+      "full" => "full document",
+      "schema_error" => "schema_error (schema must be rejected)"
+    }.freeze
+
     module_function
 
     def render(latest)
@@ -46,9 +63,17 @@ module Reports
                "pass rate: see each suite's notes below)."
       lines << ""
 
+      render_gates(lines, latest)
       render_xmlts(lines, latest)
       render_html5lib(lines, latest)
       render_xsd(lines, latest)
+      render_toml(lines, latest)
+      render_yaml(lines, latest)
+      render_json(lines, latest)
+      render_json_jcs(lines, latest)
+      render_c14n(lines, latest)
+      render_relaxng(lines, latest)
+      render_skipped(lines, latest)
       render_not_wired(lines, latest)
       render_reproduce(lines)
 
@@ -66,6 +91,32 @@ module Reports
 
     def fmt_rate(rate)
       format("%.2f%%", rate.to_f * 100)
+    end
+
+    def render_gates(lines, latest)
+      thresholds = latest["thresholds"]
+      return if thresholds.nil? || thresholds.empty?
+
+      lines << "## Regression gates"
+      lines << ""
+      lines << "Per-suite pass-rate floors and targets live in " \
+               "[`reports/thresholds.json`](thresholds.json); the gate fails a run that drops " \
+               "below a floor or regresses a previously passing case."
+      lines << ""
+      lines << "| Suite | Pass-rate floor | Target |"
+      lines << "| --- | ---: | ---: |"
+      thresholds.each do |suite_id, entry|
+        lines << "| #{suite_id} | #{fmt_floor(entry["pass_rate_floor"])} | " \
+                 "#{entry["target"] ? fmt_rate(entry["target"]) : "—"} |"
+      end
+      lines << ""
+    end
+
+    def fmt_floor(floor)
+      return "—" if floor.nil?
+      return fmt_rate(floor) if floor.is_a?(Numeric)
+
+      floor.map { |impl_id, rate| "#{impl_id} #{fmt_rate(rate)}" }.join("; ")
     end
 
     def render_xmlts(lines, latest)
@@ -189,6 +240,153 @@ module Reports
       end
     end
 
+    def render_toml(lines, latest)
+      return unless latest["suites"].key?("toml")
+
+      suite = latest["suites"]["toml"]
+      lines << "## TOML 1.0 conformance test suite (toml-test)"
+      lines << ""
+      lines << "Source: <#{suite["source_url"]}> (SHA-256 `#{suite["sha256"]}`), " \
+               "`#{suite["version"]}`; TOML 1.0 file list `tests/files-toml-1.0.0`. " \
+               "Tests: #{suite["total"]} (#{suite["categories"]["valid"]} valid, " \
+               "#{suite["categories"]["invalid"]} invalid)."
+      lines << ""
+      lines << "A valid document passes when it parses under the strict TOML 1.0 grammar and " \
+               "the parsed value equals the toml-test typed-JSON wire value (floats compared " \
+               "numerically, datetime instants semantically, integers/strings/bools exactly). " \
+               "An invalid document passes when the parser rejects it."
+      lines << ""
+      render_status_suite(lines, latest, "toml")
+    end
+
+    def render_yaml(lines, latest)
+      return unless latest["suites"].key?("yaml")
+
+      suite = latest["suites"]["yaml"]
+      lines << "## YAML 1.2 test suite (yaml-test-suite data variant)"
+      lines << ""
+      lines << "Source: <#{suite["source_url"]}> (SHA-256 `#{suite["sha256"]}`), " \
+               "`#{suite["version"]}`. Tests: #{suite["total"]} " \
+               "(#{suite["categories"]["valid"]} valid, #{suite["categories"]["invalid"]} " \
+               "invalid; #{suite["with_expected"]} valid documents carry an `in.json` tree)."
+      lines << ""
+      lines << "A valid document must parse under the YAML 1.2 core schema and, where the " \
+               "data variant carries `in.json`, its data model must equal the expected JSON " \
+               "documents (numbers compared by value). An invalid document (empty `error` " \
+               "file) must be rejected."
+      lines << ""
+      render_status_suite(lines, latest, "yaml")
+    end
+
+    def render_json(lines, latest)
+      return unless latest["suites"].key?("json")
+
+      suite = latest["suites"]["json"]
+      lines << "## JSONTestSuite parsing tests (RFC 8259)"
+      lines << ""
+      sha = suite["sha256"]
+      lines << "Source: <#{suite["source_url"]}> (commit `#{suite["commit"]}`, content " \
+               "SHA-256 `#{sha}`). Tests: #{suite["total"]} " \
+               "(#{suite["categories"]["accept"]} `y_*` accept, " \
+               "#{suite["categories"]["reject"]} `n_*` reject, " \
+               "#{suite["categories"]["undefined"]} `i_*` implementation-defined)."
+      lines << ""
+      lines << "`y_*` documents must be accepted and `n_*` documents must be rejected by the " \
+               "RFC 8259 parser; `i_*` documents are implementation-defined and not scored. " \
+               "Input must be valid UTF-8."
+      lines << ""
+      render_status_suite(lines, latest, "json")
+    end
+
+    def render_json_jcs(lines, latest)
+      return unless latest["suites"].key?("json-jcs")
+
+      suite = latest["suites"]["json-jcs"]
+      lines << "## RFC 8785 JSON Canonicalization Scheme (JCS) vectors"
+      lines << ""
+      lines << "Source: <#{suite["source_url"]}> (SHA-256 `#{suite["sha256"]}`), " \
+               "`#{suite["version"]}`. Vectors: #{suite["vectors"].join(", ")}."
+      lines << ""
+      lines << "Each input is canonicalized with the RFC 8785 implementation under test and " \
+               "the canonical bytes are compared with the published expected output."
+      lines << ""
+      render_status_suite(lines, latest, "json-jcs")
+    end
+
+    def render_c14n(lines, latest)
+      return unless latest["suites"].key?("c14n")
+
+      suite = latest["suites"]["c14n"]
+      lines << "## W3C C14N / Exc-C14N / C14N 1.1 known-answer vectors"
+      lines << ""
+      lines << "Source: <#{suite["source_url"]}> (SHA-256 `#{suite["sha256"]}`), " \
+               "`#{suite["version"]}` (the C14N vectors carried in libxml2's test corpus: " \
+               "`test/c14n` inputs, `result/c14n` expected canonical forms). Tests: " \
+               "#{suite["total"]} (#{suite["subset"]} XPath node-set subsets, " \
+               "#{suite["inclusive_namespace"]} Exclusive C14N InclusiveNamespaces lists)."
+      lines << ""
+      lines << "Variant directories select the algorithm and comment handling: " \
+               "`without-comments` and `with-comments` (inclusive 1.0), " \
+               "`exc-without-comments` (exclusive 1.0) and `1-1-without-comments` " \
+               "(inclusive 1.1). Each canonical form is compared byte-for-byte with the " \
+               "expected output."
+      lines << ""
+      render_status_suite(lines, latest, "c14n")
+    end
+
+    def render_relaxng(lines, latest)
+      return unless latest["suites"].key?("relaxng")
+
+      suite = latest["suites"]["relaxng"]
+      lines << "## RELAX NG validation test suite"
+      lines << ""
+      lines << "Source: <#{suite["source_url"]}> (SHA-256 `#{suite["sha256"]}`), " \
+               "`#{suite["version"]}` (the RELAX NG suite carried in libxml2's test corpus: " \
+               "`test/relaxng` schemas and instances, `result/relaxng` expected verdicts). " \
+               "Schemas: #{suite["schemas"]}; instances: #{suite["total"]} " \
+               "(#{suite["categories"]["valid"]} valid, " \
+               "#{suite["categories"]["invalid"]} invalid, " \
+               "#{suite["categories"]["schema_error"]} schema_error)."
+      lines << ""
+      lines << "A valid instance must validate against its schema, an invalid instance must " \
+               "be rejected, and a `schema_error` case requires the schema to be rejected at " \
+               "compile time. The expected verdict is the corpus's `result/relaxng/*.err` " \
+               "trailing line."
+      lines << ""
+      render_status_suite(lines, latest, "relaxng")
+    end
+
+    # Renders per-implementation results for the status-row suites: the
+    # breakdown table, failure buckets and known-failure samples.
+    def render_status_suite(lines, latest, suite_id)
+      each_result(latest) do |result_suite_id, _suite, impl_id, impl, result|
+        next unless result_suite_id == suite_id
+
+        metrics = result["metrics"]
+        extras = []
+        extras << "#{metrics["not_scored"]} not scored" if metrics["not_scored"].to_i.positive?
+        extras << "#{metrics["unsupported"]} unsupported" if metrics["unsupported"].to_i.positive?
+        extras << "#{metrics["missing"]} missing" if metrics["missing"].to_i.positive?
+        suffix = extras.empty? ? "" : "; #{extras.join(", ")}"
+        lines << "### #{impl_id} #{impl["version"]} — #{metrics["scored"]} scored, " \
+                 "#{metrics["passed"]} passed (#{fmt_rate(metrics["pass_rate"])})#{suffix}"
+        lines << ""
+        lines << "| Kind | Scored | Passed | Failed | Not scored | Pass rate |"
+        lines << "| --- | ---: | ---: | ---: | ---: | ---: |"
+        metrics["breakdown"].each do |kind, counts|
+          not_scored = counts["not_scored"].to_i + counts["unsupported"].to_i +
+                       counts["missing"].to_i
+          rate_text = counts["scored"].to_i.zero? ? "—" : fmt_rate(counts["pass_rate"])
+          lines << "| #{BREAKDOWN_LABELS[kind] || kind} | #{counts["scored"]} | " \
+                   "#{counts["passed"]} | #{counts["failed"]} | #{not_scored} | " \
+                   "#{rate_text} |"
+        end
+        lines << ""
+        render_buckets(lines, "Failure breakdown", metrics["failure_buckets"])
+        render_known_failures(lines, result)
+      end
+    end
+
     def render_buckets(lines, title, buckets)
       return if buckets.nil? || buckets.empty?
 
@@ -208,6 +406,21 @@ module Reports
       lines << ""
       sample.first(limit).each do |entry|
         lines << "- `#{entry["id"]}` — #{entry["reason"]}"
+      end
+      lines << ""
+    end
+
+    def render_skipped(lines, latest)
+      skipped = latest.fetch("suites", {}).select { |_, suite| suite["status"] == "skipped" }
+      return if skipped.empty?
+
+      lines << "## Skipped suites"
+      lines << ""
+      lines << "These suites could not be measured in this run (no results are reported for " \
+               "them; the regression gate fails while a baseline suite is skipped):"
+      lines << ""
+      skipped.each do |suite_id, suite|
+        lines << "- **#{suite["title"]}** (`#{suite_id}`) — #{suite["reason"]}"
       end
       lines << ""
     end
@@ -236,7 +449,9 @@ module Reports
       lines << ""
       lines << "The harness downloads and SHA-256-verifies each pinned suite into " \
                "`reports/.cache/`, builds the Rust runners, runs every wired suite against " \
-               "each wired implementation, and writes the JSON and this summary."
+               "each wired implementation, and writes the JSON and this summary. A full run " \
+               "also appends a dated snapshot to `reports/history.json`; the regression gate " \
+               "enforces the per-suite floors in `reports/thresholds.json`."
       lines << ""
     end
   end
