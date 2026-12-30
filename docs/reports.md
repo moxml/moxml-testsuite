@@ -125,10 +125,12 @@ Every suite's rules live in `reports/lib/scoring.rb`:
   and compares the full tree string exactly. HTML elements are compared in
   the void-namespace form (`<div>`, matching moxml's model where HTML
   elements carry no XML namespace); foreign elements carry their namespace
-  prefix (`<svg svg>`, `<math math>`). Parser errors are not compared (the
-  HTML faces do not expose the error list). Tests marked `#script-on` (no
-  scripting flag is exposed) and fragment contexts not exposed by an
-  implementation's fragment API are reported as `unsupported`, not scored.
+  prefix (`<svg svg>`, `<math math>`); `<template>` children serialize under
+  html5lib's `content` pseudo-node. Parser errors are not compared (the
+  HTML faces do not expose the error list). `#script-on` tests parse with
+  the scripting flag and all fragment contexts (including foreign `svg`/
+  `math`, table and raw-text contexts) are scored; a case is excluded as
+  `unsupported` only when the runtime runner reports it so.
 - **XSD 1.0 — schema compile + instance validity.** A `schemaTest` passes when
   compilation accepts a schema expected valid or rejects a schema expected
   invalid. An `instanceTest` passes when validation's valid/invalid verdict
