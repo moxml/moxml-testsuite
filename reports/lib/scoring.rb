@@ -386,5 +386,218 @@ module Reports
         "pass_rate" => rate(passed, scored)
       }
     end
+
+    # Shared shape for the status-row suites (toml, yaml, json, json-jcs,
+    # c14n, relaxng): the runner reports pass/fail/missing (and
+    # not_scored/unsupported where applicable) plus an optional failure
+    # bucket. `group_of` names the test's breakdown row (its category,
+    # variant, or expected verdict); `extra_groups_of` returns additional
+    # breakdown rows the test also belongs to (e.g. the tree subset).
+    def status_suite(manifest, results, group_of:, by_kind:, scoring:,
+                     extra_groups_of: ->(_test) { [] })
+      check_ids!("status-suite", manifest.map { |test| test["id"] }, results)
+      by_id = results.each_with_object({}) { |row, hash| hash[row["id"]] = row }
+      totals = Hash.new(0)
+      breakdown = Hash.new { |hash, key| hash[key] = Hash.new(0) }
+      failure_buckets = Hash.new(0)
+      failing = []
+      failed_entries = []
+
+      manifest.each do |test|
+        row = by_id.fetch(test["id"])
+        status = row["status"]
+        group = group_of.call(test)
+        totals[status] += 1
+        breakdown[group][status] += 1
+        extra_groups_of.call(test).each do |extra|
+          breakdown[extra][status] += 1
+        end
+        next unless status == "fail"
+
+        failing << test["id"]
+        bucket = row["bucket"] || by_kind.fetch(group, "other")
+        failure_buckets[bucket] += 1
+        failed_entries << {
+          "id" => test["id"],
+          "kind" => group,
+          "bucket" => bucket,
+          "reason" => row["reason"] || bucket
+        }
+      end
+
+      [metrics_hash(totals, manifest.length, breakdown, failure_buckets, scoring),
+       failing.sort,
+       { "count" => totals["fail"], "sample" => sample_entries(failed_entries, SAMPLE_LIMIT) }]
+    end
+
+    def metrics_hash(totals, total, breakdown, failure_buckets, scoring)
+      scored = totals["pass"] + totals["fail"]
+      compact_breakdown = breakdown.transform_values do |counts|
+        passed = counts["pass"]
+        failed = counts["fail"]
+        group_scored = passed + failed
+        entry = {
+          "total" => counts.values.sum,
+          "scored" => group_scored,
+          "passed" => passed,
+          "failed" => failed,
+          "not_scored" => counts["not_scored"],
+          "unsupported" => counts["unsupported"],
+          "missing" => counts["missing"],
+          "pass_rate" => rate(passed, group_scored)
+        }
+        entry.delete_if do |key, value|
+          %w[not_scored unsupported missing].include?(key) && value.zero?
+        end
+        entry
+      end
+      metrics = {
+        "total" => total,
+        "scored" => scored,
+        "passed" => totals["pass"],
+        "failed" => totals["fail"],
+        "not_scored" => totals["not_scored"],
+        "unsupported" => totals["unsupported"],
+        "missing" => totals["missing"],
+        "pass_rate" => rate(totals["pass"], scored),
+        "failure_buckets" => failure_buckets.sort.to_h,
+        "breakdown" => compact_breakdown,
+        "scoring" => scoring
+      }
+      metrics.delete_if do |key, value|
+        %w[not_scored unsupported missing].include?(key) && value.zero?
+      end
+    end
+
+    def status_suite_result(manifest, results, **options)
+      metrics, failing, known = status_suite(manifest, results, **options)
+      {
+        "metrics" => metrics,
+        "failing_ids" => failing,
+        "known_failures" => known
+      }
+    end
+
+    # toml-test: valid documents must parse and their parsed value must
+    # equal the expected typed-JSON wire value; invalid documents must
+    # be rejected. The TOML 1.0 file list scopes the scored set.
+    def toml(manifest, results)
+      status_suite_result(
+        manifest, results,
+        group_of: ->(test) { test["kind"] },
+        by_kind: { "valid" => "valid rejected", "invalid" => "invalid accepted" },
+        scoring: {
+          "method" => "parsed value equality + validity",
+          "notes" => "valid documents are compared semantically against the " \
+                     "toml-test typed-JSON wire value (numeric floats, datetime " \
+                     "instants, integer/string/bool exact); invalid documents " \
+                     "must be rejected. The toml-test files-toml-1.0.0 list " \
+                     "selects the TOML 1.0 cases."
+        }
+      )
+    end
+
+    # yaml-test-suite data variant: valid documents must parse and
+    # (where in.json is present) their data model must equal the
+    # expected JSON documents; invalid documents must be rejected.
+    def yaml(manifest, results)
+      status_suite_result(
+        manifest, results,
+        group_of: ->(test) { test["kind"] },
+        extra_groups_of: lambda do |test|
+          test["expected_documents"] ? ["tree"] : []
+        end,
+        by_kind: { "valid" => "valid rejected", "invalid" => "invalid accepted" },
+        scoring: {
+          "method" => "parse validity + data-model (tree) equality",
+          "notes" => "valid documents must parse under the YAML 1.2 core schema " \
+                     "and, where the data variant carries in.json, their data " \
+                     "model must equal the expected JSON documents (numbers " \
+                     "compared by value); invalid documents (empty error file) " \
+                     "must be rejected. The 'tree' breakdown covers the valid " \
+                     "documents that carry in.json."
+        }
+      )
+    end
+
+    # JSONTestSuite: y_* must be accepted, n_* must be rejected, i_*
+    # are implementation-defined and reported as not scored.
+    def json(manifest, results)
+      status_suite_result(
+        manifest, results,
+        group_of: lambda do |test|
+          case test["kind"]
+          when "accept" then "accept"
+          when "reject" then "reject"
+          else "undefined"
+          end
+        end,
+        by_kind: { "accept" => "valid rejected", "reject" => "invalid accepted" },
+        scoring: {
+          "method" => "RFC 8259 acceptance/rejection agreement",
+          "notes" => "y_* documents must be accepted, n_* documents must be " \
+                     "rejected; i_* documents are implementation-defined and " \
+                     "reported as not scored. Input must be valid UTF-8."
+        }
+      )
+    end
+
+    # RFC 8785 (JCS) vectors: canonical form must match the published
+    # expected output byte-for-byte.
+    def json_jcs(manifest, results)
+      status_suite_result(
+        manifest, results,
+        group_of: ->(_test) { "vectors" },
+        by_kind: { "vectors" => "canonical form mismatch" },
+        scoring: {
+          "method" => "RFC 8785 canonical form equality",
+          "notes" => "each vector input is canonicalized and the canonical " \
+                     "bytes are compared with the published expected output."
+        }
+      )
+    end
+
+    # W3C C14N / Exc-C14N / C14N 1.1 known-answer vectors: canonical
+    # form must match the expected output byte-for-byte.
+    def c14n(manifest, results)
+      status_suite_result(
+        manifest, results,
+        group_of: ->(test) { test["variant"] },
+        extra_groups_of: ->(test) { [test["xpath"] ? "subset" : "full"] },
+        by_kind: { "subset" => "canonical form mismatch" },
+        scoring: {
+          "method" => "canonical form equality",
+          "notes" => "each vector's canonical form is compared byte-for-byte " \
+                     "with the expected output. Variant directories select the " \
+                     "algorithm and comment handling; .xpath vectors compare an " \
+                     "XPath-selected node-set subset and .ns vectors carry the " \
+                     "Exclusive C14N InclusiveNamespaces prefix list."
+        }
+      )
+    end
+
+    # RELAX NG suite: valid instances must validate, invalid instances
+    # must be rejected, schema_error instances require the schema to be
+    # rejected at compile time.
+    def relaxng(groups, results)
+      instances = groups.flat_map { |group| group["instances"] }
+      status_suite_result(
+        instances, results,
+        group_of: ->(instance) { instance["expected"] || "unknown" },
+        by_kind: {
+          "valid" => "expected valid, rejected",
+          "invalid" => "expected invalid, accepted",
+          "schema_error" => "schema unexpectedly compiled"
+        },
+        scoring: {
+          "method" => "RELAX NG validation verdict + schema compile verdict",
+          "notes" => "a valid instance must validate against its schema, an " \
+                     "invalid instance must be rejected, and a schema_error " \
+                     "case requires the schema to be rejected at compile time. " \
+                     "The expected verdict is the result/.err line from the " \
+                     "corpus (validates / fails to validate / schema error)."
+        }
+      )
+    end
   end
 end

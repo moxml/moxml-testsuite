@@ -51,6 +51,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
 
 [[package]]
+name = "canon-rs"
+version = "0.1.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9e6e382d42a7c59d8e3cef216b30d7b7a2087f24ef26f729993a61472576b110"
+dependencies = [
+ "leptris",
+ "serde_json",
+ "sha2",
+ "yeptris",
+]
+
+[[package]]
 name = "cc"
 version = "1.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -637,7 +649,52 @@ dependencies = [
 ]
 
 [[package]]
+name = "rust-c14n"
+version = "0.1.0"
+dependencies = [
+ "moxml",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "rust-html5lib"
+version = "0.1.0"
+dependencies = [
+ "moxml",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "rust-json"
+version = "0.1.0"
+dependencies = [
+ "moxml",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "rust-json-jcs"
+version = "0.1.0"
+dependencies = [
+ "canon-rs",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "rust-relaxng"
+version = "0.1.0"
+dependencies = [
+ "moxml",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "rust-toml"
 version = "0.1.0"
 dependencies = [
  "moxml",
@@ -656,6 +713,15 @@ dependencies = [
 
 [[package]]
 name = "rust-xsd"
+version = "0.1.0"
+dependencies = [
+ "moxml",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "rust-yaml"
 version = "0.1.0"
 dependencies = [
  "moxml",
