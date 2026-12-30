@@ -13,11 +13,12 @@ reference, moxml-rs, moxml-py, moxml-ts, ...) must pass.
   wildcards, the entity registry, serialization shapes, C14N vectors,
   and XSD structural validation.
 - `tests/identity-corpus.json` - the cross-runtime identity corpus
-  (schema 1, 142 rows across five families): parse/serialize
+  (schema 1, 188 rows across eleven families): parse/serialize
   round-trips, XPath evaluation results, canonical C14N forms and
-  SHA-256 digests, error taxonomy codes, and entity/namespace
-  observations. One shared corpus asserted by Ruby, Rust, Python and
-  TypeScript.
+  SHA-256 digests, error taxonomy codes, entity/namespace observations,
+  HTML5 parse/serialization, XSD and RELAX NG verdicts, XSLT outputs,
+  streaming C14N/digest bytes, and Schematron findings. One shared
+  corpus asserted by Ruby, Rust, Python and TypeScript.
 - `tests/data-plane-rows.json` - the element-rows contract dataset
   (processing-model § The data plane): canonical XML documents and the
   exact row tuples. Its reference implementation is moxml-rs
@@ -78,13 +79,13 @@ push/PR with plain ruby, and the identity gate against moxml/moxml-ruby@main.
 
 Status: SCHEMA VALIDATION PASS (177 rows, 7 families); IDENTITY PASS
 (177 cases match the moxml reference export); IDENTITY SCHEMA PASS
-(142 rows, 5 families).
+(188 rows, 11 families).
 
 ## The cross-runtime identity corpus
 
 The identity corpus is the single shared model corpus asserted by all
 four runtimes (Ruby, Rust, Python, TypeScript) in CI. Schema version 1,
-142 rows:
+188 rows:
 
 [cols="1,1,3"]
 |===
@@ -95,6 +96,12 @@ four runtimes (Ruby, Rust, Python, TypeScript) in CI. Schema version 1,
 |`c14n` |26 |`id`, `input`, `with_comments`, `canonical`, `digest`: Inclusive C14N 1.0 bytes with and without comments, plus the lowercase SHA-256 hex digest of the canonical form.
 |`error_taxonomy` |12 |`id`, `input`, `code`: the stable model error code for a malformed input. Codes in the closed schema: `malformed`, `empty_document`, `mismatched_tag`, `unbound_prefix`, `duplicate_attribute`, `undefined_entity`, `doctype_forbidden`, `invalid_name`, `invalid_encoding`, `depth_limit`, `entity_limit`, `external_entity`. The committed rows use the structural codes (`malformed`, `mismatched_tag`, `empty_document`); runtime runners map each native error to a code.
 |`entity_namespace` |18 |`id`, `xml`, `elements` (`{path, name, namespace, text}`), `attributes` (`{owner, name, namespace, value}`): namespace resolution (default, prefixed, redeclaration, undeclaration, `xml:` prefix), attribute namespace rules (unprefixed attributes are in no namespace), and entity expansion in text and attribute values.
+|`html5` |5 |`id`, `input`, `output`: the WHATWG HTML parse (`Context#parse_html` / `Document::parse_html` / `parse_html` / `parseHtml`) serialized with the HTML method (implied `head`/`body`, void elements, optional end tags, raw `script` text).
+|`xsd` |6 |`id`, `schema`, `xml`, `valid`: XSD schema compile + instance validity verdicts (builtin lexical spaces, strict wildcard admission, substitution groups, lax wildcards).
+|`relaxng` |3 |`id`, `schema`, `xml`, `valid`: RELAX NG schema compile + instance validity verdicts.
+|`xslt` |3 |`id`, `stylesheet`, `xml`, `output`: the engine-serialized transformation output (XPath `count`, `sum`, string value, position predicates).
+|`streaming_c14n` |25 |`id`, `input`, `with_comments`, `canonical`, `digest`: the `c14n` vectors through the bounded-memory streaming C14N/digest lane (the same committed bytes as the DOM path).
+|`schematron` |4 |`id`, `schema`, `xml`, optional `phase`, `findings` (`{kind, pattern_id, rule_context, assertion_id, role, test, message, path, line, column}`): ISO/IEC 19757-3 validation over the model — `assert`/`report`, `let` variables, message rendering, pattern phases.
 |===
 
 Node paths are canonical corpus paths, independent of each runtime's
@@ -142,6 +149,46 @@ corpus, and certifies the merged results. Each runtime's CI calls it:
       with:
         moxml_ruby_ref: ${{ github.sha }}
 
+## Capability matrix
+
+Each runtime answers its installed faces through a capability report
+(`Moxml::Adapter::Leptris.capabilities`, `moxml::capabilities()`,
+`moxml.capabilities()`, `capabilities()`); the identity gate's
+certification matrix is the per-family CI verdict for the same surface.
+The cross-runtime matrix (moxml/moxml-ruby#922):
+
+| Face | moxml-rs | moxml-py | moxml-ruby | moxml-ts |
+|---|---|---|---|---|
+| XPath 1.0 evaluation | `Document::xpath` / `XPathEvaluator` | `Document.xpath` / `xpath()` | `Document#xpath` | `Document.xpath` / `xpathTyped` |
+| XPath 2.0 / 3.1 lane | gap | gap | `Moxml::XPath2` (#897) | gap |
+| CSS selectors | `at_css` / `css` | `Document.css` / `css_to_xpath` | `Moxml::Css` / `#at_css` | `cssToXPath` / `querySelector` |
+| XSD validation | `xsd::Schema` | `XsdSchema` / `xsd_validate` | `Context#xsd` / `Moxml::XSD` | `compileXsd` / `Schema` |
+| XSD schema sets | `Schema::compile_set` | `XsdSchema.from_set` / `from_file` | `Context#xsd_set` / `xsd_file` | `compileXsdSet` |
+| RELAX NG | `relaxng::Schema` | `RelaxNgSchema` / `relaxng_validate` / `from_file` | `Context#relaxng` | gap (wasm export) |
+| ISO Schematron | `schematron::SchematronSchema` | `SchematronSchema` / `schematron_validate` | gap | gap |
+| Streaming C14N + digest | `pipeline::Pipeline` | `Streaming.canonicalize` / `Streaming.digest` | `Moxml::Streaming` (#894) | gap |
+| HTML5 parse | `Document::parse_html` | `parse_html` | `Context#parse_html` | `parseHtml` (engine tier) |
+| Source spans | `Document::node_span` etc. | `Document.node_span` etc. | gap (`source_spans: false`) | gap |
+| Parse error positions | `Error::line_column` | `MoxmlError.line` / `.column` / `.offset` | `ParseError#line` etc. | `ParseError.line` / `.column` / `.offset` |
+| Recover diagnostics | `ParseDiagnostic` | gap | `parse_diagnostics` | gap |
+| Untrusted-document profile | `ParserPolicy` | `parse(..., allow_doctype, max_entity_expansion, max_depth)` | `ParsePolicy` (#896) | `parse(xml, options)` (#64/#68) |
+| XML Signature | `signature::*` (#72) | `sign_xml` / `verify_signature` / `Key` | `Moxml::Signature` | gap |
+| XSLT | `xslt::Stylesheet` | `Stylesheet` / `xslt_transform` | `Context#xslt` | gap |
+| Runtime capability report | `moxml::capabilities()` | `moxml.capabilities()` | `Adapter.capabilities` (#493) | `capabilities()` |
+| Data plane rows | `Document::element_rows` | `Document.element_rows()` | row contract / `lazy_bulk_rows` | `Document.elementRows()` |
+
+The identity corpus covers every face the runtimes agree on:
+
+| Family | rs | py | ruby | ts |
+|---|---|---|---|---|
+| `roundtrip`, `xpath`, `c14n`, `error_taxonomy`, `entity_namespace` | pass | pass | pass | pass |
+| `html5` | pass | pass | pass | pass |
+| `xsd` | pass | pass | pass | pass |
+| `relaxng` | pass | pass | pass | unsupported |
+| `xslt` | pass | pass | pass | unsupported |
+| `streaming_c14n` | pass | pass | pass | unsupported |
+| `schematron` | pass | pass | unsupported | unsupported |
+
 ## Identity divergences
 
 The identity corpus commits only answers all four runtimes actually
@@ -179,11 +226,24 @@ and are recorded here rather than silently weakened:
 - **Ruby node paths:** `Node#path` does not support attribute nodes;
   the identity runners use the corpus's canonical path convention
   instead of a runtime path API.
+- **Streaming C14N CRLF text (Ruby):** the Ruby streaming writer
+  preserves the CR in `<r>a\r\nb</r>` (`<r>a&#xD;\nb</r>`) where the DOM
+  path normalizes CRLF to LF; `crlf-text` is omitted from
+  `streaming_c14n` and recorded here.
+- **Ruby ISO Schematron:** the Ruby reference does not serve ISO
+  Schematron yet; the Ruby runner reports the `schematron` family as
+  `unsupported` (certified by Rust and Python).
+- **TypeScript capability gaps:** the pinned leptris-ts and moxml-ts
+  wasm bundles do not export RELAX NG, XSLT, streaming C14N or
+  Schematron; the TypeScript runner reports those families as
+  `unsupported` (a recorded capability gap, not a failure).
 
 Ruby reference answers in the corpus were verified identical across the
-nokogiri (spec baseline) and leptris adapters; rexml and libxml carry
-pre-existing registered adapter divergences (for example D-09
-element-level indentation) outside this gate.
+nokogiri (spec baseline) and leptris adapters for the original five
+families; the html5, xsd, relaxng, xslt and streaming_c14n families are
+generated against the leptris adapter, which serves every engine-backed
+face. rexml and libxml carry pre-existing registered adapter divergences
+(for example D-09 element-level indentation) outside this gate.
 
 ## Consumers
 
