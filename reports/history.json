@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "snapshots": [
+    {
+      "generated_at": "2026-12-30T01:23:20Z",
+      "commit": "113fa6e",
+      "environment": {
+        "ruby": "4.1.0",
+        "cargo": "cargo 1.94.0 (85eff7c80 2026-01-15)",
+        "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+        "platform": "darwin23"
+      },
+      "implementations": {
+        "moxml-ruby": {
+          "version": "0.6.88",
+          "pin": "0.6.88",
+          "engines": null,
+          "suites": {
+            "xmlts": {
+              "total": 2585,
+              "scored": 2336,
+              "passed": 1074,
+              "failed": 1262,
+              "pass_rate": 0.45976
+            },
+            "html5lib-tree-construction": {
+              "total": 1792,
+              "scored": 1688,
+              "passed": 1383,
+              "failed": 305,
+              "pass_rate": 0.819313
+            },
+            "xsd": {
+              "total": 39387,
+              "scored": 39268,
+              "passed": 35430,
+              "failed": 3838,
+              "pass_rate": 0.902261
+            }
+          }
+        },
+        "moxml-rs": {
+          "version": "0.1.19",
+          "pin": "0.1.19",
+          "engines": null,
+          "suites": {
+            "xmlts": {
+              "total": 2585,
+              "scored": 2336,
+              "passed": 1385,
+              "failed": 951,
+              "pass_rate": 0.592894
+            },
+            "html5lib-tree-construction": {
+              "total": 1792,
+              "scored": 1721,
+              "passed": 788,
+              "failed": 933,
+              "pass_rate": 0.457873
+            },
+            "xsd": {
+              "total": 39387,
+              "scored": 39268,
+              "passed": 35657,
+              "failed": 3611,
+              "pass_rate": 0.908042
+            }
+          }
+        }
+      }
+    },
+    {
+      "generated_at": "2026-12-30T09:01:48Z",
+      "commit": "fba5451",
+      "environment": {
+        "ruby": "4.1.0",
+        "cargo": "cargo 1.98.0 (797e8a9bc 2026-08-05) (Homebrew)",
+        "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18) (Homebrew)",
+        "platform": "darwin23"
+      },
+      "implementations": {
+        "moxml-ruby": {
+          "version": "0.6.88",
+          "pin": "0.6.88",
+          "engines": {
+            "leptris": "1.10.22.0",
+            "yeptris": "0.6.123.0",
+            "teptris": "0.3.40.0",
+            "canon": "0.3.146"
+          },
+          "suites": {
+            "xmlts": {
+              "total": 2585,
+              "scored": 2336,
+              "passed": 1074,
+              "failed": 1262,
+              "pass_rate": 0.45976
+            },
+            "html5lib-tree-construction": {
+              "total": 1792,
+              "scored": 1688,
+              "passed": 1383,
+              "failed": 305,
+              "pass_rate": 0.819313
+            },
+            "xsd": {
+              "total": 39387,
+              "scored": 39268,
+              "passed": 35430,
+              "failed": 3838,
+              "pass_rate": 0.902261
+            },
+            "toml": {
+              "total": 679,
+              "scored": 679,
+              "passed": 679,
+              "failed": 0,
+              "pass_rate": 1.0
+            },
+            "yaml": {
+              "total": 402,
+              "scored": 402,
+              "passed": 399,
+              "failed": 3,
+              "pass_rate": 0.992537
+            },
+            "json": {
+              "total": 318,
+              "scored": 283,
+              "passed": 281,
+              "failed": 2,
+              "pass_rate": 0.992933
+            },
+            "json-jcs": {
+              "total": 6,
+              "scored": 6,
+              "passed": 6,
+              "failed": 0,
+              "pass_rate": 1.0
+            },
+            "c14n": {
+              "total": 76,
+              "scored": 76,
+              "passed": 19,
+              "failed": 57,
+              "pass_rate": 0.25
+            },
+            "relaxng": {
+              "total": 159,
+              "scored": 159,
+              "passed": 121,
+              "failed": 38,
+              "pass_rate": 0.761006
+            }
+          }
+        },
+        "moxml-rs": {
+          "version": "0.1.19",
+          "pin": "0.1.19",
+          "engines": {
+            "yeptris": "0.6.121",
+            "teptris": "0.3.40"
+          },
+          "suites": {
+            "xmlts": {
+              "total": 2585,
+              "scored": 2336,
+              "passed": 1385,
+              "failed": 951,
+              "pass_rate": 0.592894
+            },
+            "html5lib-tree-construction": {
+              "total": 1792,
+              "scored": 1721,
+              "passed": 788,
+              "failed": 933,
+              "pass_rate": 0.457873
+            },
+            "xsd": {
+              "total": 39387,
+              "scored": 39268,
+              "passed": 35657,
+              "failed": 3611,
+              "pass_rate": 0.908042
+            },
+            "toml": {
+              "total": 679,
+              "scored": 679,
+              "passed": 679,
+              "failed": 0,
+              "pass_rate": 1.0
+            },
+            "yaml": {
+              "total": 402,
+              "scored": 402,
+              "passed": 398,
+              "failed": 4,
+              "pass_rate": 0.99005
+            },
+            "json": {
+              "total": 318,
+              "scored": 283,
+              "passed": 283,
+              "failed": 0,
+              "pass_rate": 1.0
+            },
+            "json-jcs": {
+              "total": 6,
+              "scored": 6,
+              "passed": 6,
+              "failed": 0,
+              "pass_rate": 1.0
+            },
+            "c14n": {
+              "total": 76,
+              "scored": 76,
+              "passed": 14,
+              "failed": 62,
+              "pass_rate": 0.184211
+            },
+            "relaxng": {
+              "total": 159,
+              "scored": 159,
+              "passed": 120,
+              "failed": 39,
+              "pass_rate": 0.754717
+            }
+          }
+        }
+      }
+    }
+  ]
+}
