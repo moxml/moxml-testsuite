@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "notes": "Per-suite regression-gate thresholds. pass_rate_floor is the minimum accepted pass rate (a scalar for every implementation, or a map per implementation); the floor is checked by reports/regression_gate.rb together with the no-andon rule (no previously passing case may fail). target is the programme goal from the issue tracker, shown in the report but not enforced as a floor while a suite is still converging. max_pass_rate_drop bounds how far a suite's pass rate may move below the committed baseline.",
+  "defaults": {
+    "max_pass_rate_drop": 0.0
+  },
+  "suites": {
+    "xmlts": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.45976,
+        "moxml-rs": 0.592894
+      }
+    },
+    "html5lib-tree-construction": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.819313,
+        "moxml-rs": 0.457873
+      }
+    },
+    "xsd": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.902261,
+        "moxml-rs": 0.908042
+      }
+    },
+    "toml": {
+      "pass_rate_floor": {
+        "moxml-ruby": 1.0,
+        "moxml-rs": 1.0
+      },
+      "target": 0.95
+    },
+    "yaml": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.992537,
+        "moxml-rs": 0.99005
+      },
+      "target": 0.95
+    },
+    "json": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.992933,
+        "moxml-rs": 1.0
+      }
+    },
+    "json-jcs": {
+      "pass_rate_floor": {
+        "moxml-ruby": 1.0,
+        "moxml-rs": 1.0
+      }
+    },
+    "c14n": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.25,
+        "moxml-rs": 0.184211
+      }
+    },
+    "relaxng": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.761006,
+        "moxml-rs": 0.754717
+      }
+    }
+  }
+}

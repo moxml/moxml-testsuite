@@ -14,17 +14,21 @@ Both are written by `reports/harness.rb` — do not edit them by hand.
 
 | Path | Purpose |
 | --- | --- |
-| `reports/suites.json` | Pinned suite sources (URL + SHA-256), implementation pins, not-wired list. |
-| `reports/harness.rb` | Downloads/verifies suites, runs the wired runners, scores results, writes `latest.json` + summary + full failing-case sets. |
-| `reports/lib/` | Suite catalog resolvers (`xmlts.rb`, `html5lib.rb`, `xsd.rb`), cache, scoring, summary renderer. |
-| `reports/runners/` | `ruby_xmlts.rb`, `ruby_html5lib.rb`, `ruby_xsd.rb` and the Rust workspace (`rust-xmlts`, `rust-html5lib`, `rust-xsd`) depending on crates.io `moxml = "=0.1.19"`. |
-| `reports/latest.json` | Machine-readable report, schema version 1: suite metadata, per-implementation metrics, failure buckets, bounded failure samples. |
+| `reports/suites.json` | Pinned suite sources (URL/tarball + SHA-256, or git repo + commit + content digest), implementation pins (moxml version + runtime engine pins), not-wired list. |
+| `reports/thresholds.json` | Per-suite regression-gate thresholds: pass-rate floors per implementation, targets, and the allowed max pass-rate drop. |
+| `reports/harness.rb` | Downloads/verifies suites, runs the wired runners, scores results, writes `latest.json` + summary + full failing-case sets, and appends a dated snapshot to `history.json`. |
+| `reports/lib/` | Suite catalog resolvers (`xmlts.rb`, `html5lib.rb`, `xsd.rb`, `toml.rb`, `yaml.rb`, `json_tests.rb`, `c14n.rb`, `relaxng.rb`), cache, scoring, summary renderer, history store. |
+| `reports/runners/` | Ruby runners (`ruby_*.rb`) and the Rust workspace (`rust-xmlts`, `rust-html5lib`, `rust-xsd`, `rust-toml`, `rust-yaml`, `rust-json`, `rust-json-jcs`, `rust-c14n`, `rust-relaxng`) depending on crates.io `moxml = "=0.1.19"` and `canon-rs = "=0.1.4"`. |
+| `reports/latest.json` | Machine-readable report, schema version 1: suite metadata, per-implementation metrics, failure buckets, breakdown, scoring notes, embedded thresholds, bounded failure samples. |
 | `reports/baseline.json` | Committed regression baseline: pass counts, scored/total counts, and the full failing-case allowlist. |
-| `reports/regression_gate.rb` | Fails when a previously passing case regresses, the scored/total set shrinks, or a suite is missing; `--update-baseline` updates explicitly. |
-| `.github/workflows/reports.yml` | Schedule / push / PR / dispatch workflow: installs the Ruby reference gem and Rust toolchain, runs the harness and gate, uploads artifacts. |
+| `reports/history.json` | Dated report snapshots (commit, runtime/engine versions, per-suite pass counts and pass rates) for trend rendering. |
+| `reports/regression_gate.rb` | Fails when a previously passing case regresses, the scored/total set shrinks, a suite is skipped or missing, or a pass rate is below its floor / drops too far; `--update-baseline` updates explicitly. |
+| `reports/export_site.rb` | Exports `latest.json` + `history.json` as the website's generated `REPORTS` data file (metrics, breakdown, failure buckets, thresholds, history). |
+| `.github/workflows/reports.yml` | Schedule / push / PR / dispatch workflow: installs the pinned Ruby gems and Rust toolchain, runs the harness and gate, uploads artifacts. |
 
 Suite files are downloaded into `reports/.cache/` (git-ignored), verified
-against the pinned SHA-256, and never committed.
+against the pinned source (tarball SHA-256, or the git commit plus a
+content digest over the checked-out files), and never committed.
 
 ## Pinned suites
 
@@ -33,12 +37,63 @@ against the pinned SHA-256, and never committed.
 | `xmlts` | W3C XML Conformance Test Suite | `xmlts20130923.tar.gz`, sha256 `9b61db9f…cf6fc1f` |
 | `html5lib-tree-construction` | html5lib tree-construction `*.dat` | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
 | `xsd` | W3C XML Schema Test Suite, XSD 1.0 sets | `xsdtests@7bc3365c652a322f3d762021b3879eb92dae7e30`, sha256 `2aeff935…b603ab` |
+| `toml` | toml-lang/toml-test, TOML 1.0 file list | `toml-test@v2.2.0`, sha256 `fdab2779…63c232` |
+| `yaml` | yaml-test-suite (data variant) | `yaml-test-suite@data-2022-01-17`, sha256 `ccae49c1…bb0256` |
+| `json` | JSONTestSuite parsing corpus | `JSONTestSuite@1ef36fa01286573e846ac449e8683f8833c5b26a` (sparse `test_parsing/`), content sha256 `44ab5ae6…bfbd3e` |
+| `json-jcs` | RFC 8785 JCS test vectors | `json-canonicalization@32a48195b9b20fe67b1795e39e4509f14d860b45`, sha256 `98240864…452cae` |
+| `c14n` | W3C C14N / Exc-C14N / C14N 1.1 known-answer vectors | `libxml2@83ef3a465137a5cbddd9a41a3f426ffb105d6510`, sha256 `51e136be…341040` |
+| `relaxng` | RELAX NG validation test suite | `libxml2@83ef3a465137a5cbddd9a41a3f426ffb105d6510`, sha256 `51e136be…341040` |
 
-The html5lib pin is the last commit of `html5lib/html5lib-tests` carrying
-`tree-construction/` before those tests moved to web-platform-tests. The XSD
-run covers the XSD 1.0 contributor sets (`common`, `nistMeta`, `sunMeta`,
-`msMeta`, `boeingMeta`, `wgMeta`); XSD 1.1-only contributor sets are listed
-as not yet wired.
+Notes on the sources:
+
+- The html5lib pin is the last commit of `html5lib/html5lib-tests` carrying
+  `tree-construction/` before those tests moved to web-platform-tests.
+- The XSD run covers the XSD 1.0 contributor sets (`common`, `nistMeta`,
+  `sunMeta`, `msMeta`, `boeingMeta`, `wgMeta`); XSD 1.1-only contributor
+  sets are listed as not yet wired.
+- `toml` is restricted to the official `tests/files-toml-1.0.0` file list
+  (205 valid documents with their expected typed-JSON values, 474 invalid
+  documents). TOML 1.1-only tests are outside this suite.
+- `yaml` is the `data-2022-01-17` tag of `yaml/yaml-test-suite`'s `data`
+  branch: 402 tests (`in.yaml`, `error` for invalid documents,
+  `in.json` for JSON-representable expected trees, concatenated per
+  document for multi-document streams).
+- `json` fetches only the `test_parsing/` subtree of the pinned commit via
+  a sparse git checkout (the repository's full archive also carries 166 MB
+  of prebuilt third-party parser binaries that are not test data); the
+  `content_sha256` digest covers the 318 checked-out files.
+- `c14n` and `relaxng` use the corresponding directories of the pinned
+  libxml2 test corpus (`test/c14n` + `result/c14n`; `test/relaxng` +
+  `result/relaxng`). The C14N vectors are the W3C C14N 1.0 / Exclusive
+  C14N 1.0 / C14N 1.1 interop vectors; the RELAX NG suite is libxml2's
+  validator corpus with its expected verdicts.
+
+## Runtime lanes and version pins
+
+Each implementation runs every suite through one lane:
+
+| Implementation | Lanes |
+| --- | --- |
+| `moxml-ruby` | XML/HTML/XSD/RELAX NG/C14N via the `moxml` gem (leptris adapter); YAML/JSON via `yeptris-ruby`; TOML via `teptris-ruby`; JCS via the `canon` gem. `moxml-ruby` 0.6.88 has no data-format face of its own, so the format lanes drive the same engine family bindings directly. |
+| `moxml-rs` | XML/HTML/XSD/RELAX NG/C14N via the `moxml` crate; YAML/JSON/TOML via `moxml`'s re-exported `yeptris`/`teptris` engines (`moxml::yaml`, `moxml::json`, `moxml::teptris`); JCS via `canon-rs`. |
+
+Implementation versions are recorded from the runtime itself (the Ruby lane
+reports `Moxml::VERSION`; the Rust runners pin `moxml = "=0.1.19"`).
+`pin_match` in `latest.json` notes whether the measured moxml version
+matches the pin in `reports/suites.json`.
+
+Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
+`engine_pin_match` in `latest.json`):
+
+- Ruby gems: `moxml 0.6.88`, `leptris 1.10.22.0`, `yeptris 0.6.123.0`,
+  `teptris 0.3.40.0`, `canon 0.3.146`. The harness generates a prelude
+  (`pins.rb`) and activates these exact gem versions in every Ruby runner
+  process before the runner loads them, so local measurements match CI.
+- Rust crates (locked by the committed `reports/runners/Cargo.lock`):
+  `moxml 0.1.19`, `leptris 1.10.28`, `yeptris 0.6.121`, `teptris 0.4.7`,
+  `canon-rs 0.1.4`. The runners report the vendored engine version strings
+  they execute (`yeptris::version()`, `teptris::engine_version()`) under
+  `runtime.engines`; Cargo.lock is the enforcement for the crate pins.
 
 ## Coverage matrix
 
@@ -47,11 +102,12 @@ as not yet wired.
 | xmlts | yes (`Moxml.parse`) | yes (`Document::parse_with` with `allow_doctype: true`) |
 | html5lib tree-construction | yes (`Context#parse_html` / `parse_html_fragment`) | yes (`Document::parse_html` / `parse_html_fragment_with`) |
 | XSD 1.0 | yes (`Context#xsd_file` / `#xsd_set` + `Schema#validate`) | yes (`Schema::compile_file` / `compile_set` + `Schema::validate`) |
-
-Implementation versions are recorded from the runtime itself (the Ruby lane
-reports `Moxml::VERSION`; the Rust runners pin `moxml = "=0.1.19"`). A
-`pin_match` flag in `latest.json` notes whether the measured version matches
-the pin in `reports/suites.json`.
+| TOML 1.0 | yes (`Teptris::TOML.load(..., strict: :toml_1_0)`) | yes (`teptris::Document::parse_with(..., LoadOptions::strict_toml_1_0(true))`) |
+| YAML 1.2 | yes (`Yeptris::Document.parse(..., schema: :core_12)`) | yes (`moxml::yeptris::parse_stream`) |
+| JSON (RFC 8259) | yes (`Yeptris::JSON.load`) | yes (`moxml::json::parse`) |
+| JSON JCS | yes (`Canon::Json::JCS.canonicalize`) | yes (`canon_rs::jcs_canonicalize`) |
+| C14N | yes (`Moxml::C14n`) | yes (`moxml::c14n` / `moxml::c14n_extra`) |
+| RELAX NG | yes (`Context#relaxng_file` + `Schema#validate`) | yes (`moxml::relaxng::Schema`) |
 
 ## Scoring rules
 
@@ -81,60 +137,150 @@ Every suite's rules live in `reports/lib/scoring.rb`:
   reported as `not_applicable`. Groups without a `schemaTest` and schema
   tests with no XSD 1.0 expectation are reported as `not_scored`. XSD
   1.1-only groups (`version="1.1"`) are skipped.
+- **TOML 1.0 — parsed value equality + validity.** A valid document passes
+  when it parses under the engine's strict TOML 1.0 grammar and the parsed
+  value equals the toml-test typed-JSON wire value, compared semantically
+  (floats numerically including NaN/infinities and signed zero; datetime
+  instants by UTC time + fraction, so `…56.6Z` equals `…56.600Z`; integers,
+  strings and booleans exactly; tables recursively). An invalid document
+  passes when the parser rejects it. The teptris-ruby binding materializes
+  local times as their canonical string, so `time-local` values are compared
+  by canonical text.
+- **YAML 1.2 — parse validity + tree equality.** Every test is scored for
+  parse validity under the YAML 1.2 core schema: valid tests must parse,
+  invalid tests (empty `error` file) must be rejected. The 282 valid tests
+  that carry `in.json` are additionally scored for tree equality: the parsed
+  documents' data model (aliases expanded, tags unwrapped, mapping keys
+  stringified) must equal the expected JSON documents (numbers compared by
+  value; a multi-document stream's `in.json` is the concatenation of its
+  documents, and an empty `in.json` means a zero-document stream). Event
+  streams (`test.event`) are not compared.
+- **JSON — RFC 8259 acceptance/rejection agreement.** `y_*` documents must be
+  accepted, `n_*` documents must be rejected; `i_*` documents are
+  implementation-defined and reported as not scored (35 of 318). Input must
+  be valid UTF-8. The engine's default strictness is measured as-is — for
+  example, duplicate object keys are rejected by the Ruby JSON face's
+  default (json gem ≥ 3 semantics) and accepted by the Rust face, and appear
+  in the failure buckets rather than being special-cased.
+- **JCS — RFC 8785 canonical form equality.** Each vector input is
+  canonicalized with the implementation's RFC 8785 JCS implementation and the
+  canonical bytes are compared with the published expected output.
+- **C14N — canonical form equality.** Each vector's canonical form is
+  compared byte-for-byte with the expected output. Variant directories select
+  the algorithm and comment handling (`without-comments` and `with-comments`
+  are inclusive 1.0, `exc-without-comments` exclusive 1.0,
+  `1-1-without-comments` inclusive 1.1). `.xpath` vectors evaluate the
+  expression with its namespace context and canonicalize the selected
+  node-set subset; `.ns` vectors carry the Exclusive C14N
+  InclusiveNamespaces prefix list (`#default` or a prefix). A missing
+  expected file denotes the empty output. The libxml2 driver parses the
+  inputs with DTD attribute defaulting and entity substitution; moxml
+  resolves no external entities, which surfaces as parse errors or output
+  differences for the entity-bearing vectors.
+- **RELAX NG — validation + schema compile verdict.** A valid instance must
+  validate against its schema, an invalid instance must be rejected, and a
+  `schema_error` case requires the schema to be rejected at compile time.
+  The expected verdict comes from the corpus's `result/relaxng/*.err`
+  trailing line (`validates` / `fails to validate`; anything else is a
+  schema parser error). A schema that fails to compile fails all its
+  valid/invalid instances.
 
-## Known gaps (covered by the report's failure buckets)
+Every suite shares the same `latest.json` metric shape: `total`, `scored`,
+`passed`, `failed`, `pass_rate`, `failure_buckets`, `breakdown` (per
+category/variant/verdict), `scoring` (method + notes), plus
+`not_scored`/`unsupported`/`missing` where non-zero, and a bounded
+`known_failures.sample`.
 
-The generated summary lists failure buckets and bounded samples for every
-suite/implementation; the full failing-case allowlist is in
-`reports/baseline.json`. The current measured shape of the gaps:
+## Report history
 
-- **xmlts, both runtimes.** Most `not-wf` failures are malformed DTD internal
-  subsets (`ATTLIST`/conditional-section/entity-declaration syntax) accepted
-  by the parsers because moxml does not implement a DTD grammar validator;
-  external/parameter entities are not resolved; non-UTF-8 encodings are not
-  decoded. Both runtimes also reject or accept some XML 1.1 / encoding
-  cases. The current not-wf acceptance count is the dominant xmlts gap for
-  both runtimes.
-- **html5lib, moxml-rs.** The arena conversion in `Document::parse_html`
-  drops the DOCTYPE (681 of the 933 failures at moxml-rs 0.1.19), and
-  template/foster-parenting/adoption-agency tree shapes differ in the
-  remaining tree-mismatch bucket. Foreign (`svg …` / `math …`) fragment
-  contexts and `#script-on` are unsupported.
-- **html5lib, moxml-ruby.** The wrapper preserves DOCTYPE and tracks the
-  WHATWG tree much more closely (85.93% document exact match at 0.6.88);
-  remaining failures are adoption-agency / tokenizer edge cases, a few
-  DOCTYPE serialization shapes, inputs Ruby rejects (e.g. NUL bytes), and
-  fragment contexts outside the `:body` + table contexts exposed by
-  `Context#parse_html_fragment` (33 unsupported contexts in addition to the
-  63 foreign contexts).
-- **XSD 1.0, moxml-ruby vs moxml-rs.** Both pass ~90% of scored cases with
-  different failure profiles. moxml-ruby accepts every schema the catalog
-  expects invalid (3,329 schema failures) while validating instances more
-  strictly; moxml-rs rejects 571 valid schemas, accepts 2,140 invalid ones,
-  and consequently blocks 479 instances of schemas it failed to compile.
-  Both have instance false-valid/false-invalid failures (see the schema and
-  instance failure buckets in the summary).
+Every full harness run (all wired suites) appends a snapshot to
+`reports/history.json`:
+
+```json
+{
+  "schema": 1,
+  "snapshots": [
+    {
+      "generated_at": "2026-12-30T01:23:20Z",
+      "commit": "fba5451",
+      "environment": { "ruby": "4.1.0", "platform": "darwin23" },
+      "implementations": {
+        "moxml-ruby": {
+          "version": "0.6.88",
+          "pin": "0.6.88",
+          "engines": { "leptris": "1.10.22.0", "...": "..." },
+          "suites": {
+            "xmlts": { "total": 2585, "scored": 2336, "passed": 1074, "failed": 1262, "pass_rate": 0.45976 }
+          }
+        }
+      }
+    }
+  ]
+}
+```
+
+A re-run that records the same commit, versions and measurements is not
+appended twice; the history keeps the most recent 200 snapshots. Partial
+runs (`--suites LIST`) never record a snapshot. The committed
+`reports/history.json` is refreshed by running the harness on a release /
+baseline refresh and committing the file; CI uploads its run's file as an
+artifact.
+
+`reports/export_site.rb` embeds the history (`history.snapshots`) and the
+thresholds in the generated website data file so the reports page can render
+per-runtime/suite pass-rate trends (sparkline + table) next to the failure
+buckets.
 
 ## Regression gate
 
 ```bash
-ruby reports/regression_gate.rb reports/latest.json reports/baseline.json
+ruby reports/regression_gate.rb reports/latest.json reports/baseline.json \
+  --thresholds reports/thresholds.json
 ```
 
 The gate compares the fresh report and full failing-case set (written by the
 harness to `reports/.cache/run/latest-full.json`, uploaded as a CI artifact)
-against `reports/baseline.json`. It fails when:
+against `reports/baseline.json` and `reports/thresholds.json`. It fails
+when:
 
 - a suite or implementation in the baseline is missing from the fresh report;
+- a suite was skipped (its archive or runner was unavailable) or a suite
+  with a threshold gate is missing from the fresh report;
 - the baseline's scored/total case count shrinks;
 - the pass count drops, or a failing case is not in the baseline allowlist
-  (a previously passing case regressed);
+  (a previously passing case regressed — the no-andon rule);
+- a suite's pass rate is below its floor in `thresholds.json`, drops further
+  than the allowed `max_pass_rate_drop` against the baseline, or the fresh
+  report has a suite without a floor defined;
 - the fresh report has a suite not covered by the baseline.
 
-`--update-baseline` rewrites the baseline explicitly. If an update would lower
-a pass count, shrink the scored set, or add new failing cases, it refuses
-unless `--allow-regression --reason "…"` is passed; the justification is
-recorded in the baseline entry.
+`thresholds.json` supports a scalar floor (every implementation) or a
+per-implementation map (`{"moxml-ruby": 0.92, "moxml-rs": 0.90}`); `target`
+is the programme goal shown in the report and not enforced as a floor while
+a suite is converging; `defaults.max_pass_rate_drop` bounds a pass-rate drop
+against the baseline (default 0.0).
+
+`--update-baseline` rewrites the baseline explicitly. If an update would
+lower a pass count, shrink the scored set, add new failing cases, or put a
+suite below its floor, it refuses unless `--allow-regression --reason "…"`
+is passed; the justification is recorded in the baseline entry.
+
+### Updating the baseline
+
+```bash
+ruby reports/harness.rb \
+  --out reports/latest.json --summary reports/README.md \
+  --history reports/history.json --thresholds reports/thresholds.json
+ruby reports/regression_gate.rb reports/latest.json reports/baseline.json \
+  --update-baseline
+ruby reports/regression_gate.rb reports/latest.json reports/baseline.json
+```
+
+When a suite improves, lower its floor accordingly (raising a floor toward
+its target is the reverse operation) and commit `thresholds.json`,
+`baseline.json`, `latest.json`, `history.json` and `README.md` together.
+When a new suite is wired, add its floor to `thresholds.json` before
+updating the baseline.
 
 ## Not yet wired
 
@@ -142,12 +288,15 @@ These suites are deliberately listed in `latest.json` and the summary with
 `status: not_yet_wired` and a reason; no results are fabricated for them:
 
 - W3C XML Schema Test Suite XSD 1.1 contributor sets (`saxonMeta`,
-  `ibmMeta`, `oracleMeta`);
-- RELAX NG test suite;
-- W3C XSLT suite;
-- W3C XML Signature interoperability vectors;
-- external C14N known-answer vectors (the internal `tests/moxml-conformance.json`
-  `c14n` family is the model contract, not an external suite run).
+  `ibmMeta`, `oracleMeta`) — XSD 1.1 feature work is tracked in moxml#916;
+- ISO Schematron conformance suite (`Schematron/schematron`) — the pinned
+  releases ship no Schematron face;
+- W3C XPath 3.1 / QT3 test suite — the pinned runtimes expose XPath
+  1.0/2.0 subsets only;
+- W3C XSLT test suite — XSLT 2.0/3.0 is not in the pinned runtimes;
+- OASIS XML Catalogs 1.1 and W3C XInclude 1.0 test suites — not implemented
+  in the pinned runtimes;
+- W3C XML Signature interoperability vectors.
 
 ## Reproduce
 
@@ -156,9 +305,24 @@ ruby reports/harness.rb --out reports/latest.json --summary reports/README.md
 ruby reports/regression_gate.rb reports/latest.json reports/baseline.json
 ```
 
-Prerequisites: Ruby (the reference lane requires `gem install moxml -v 0.6.88`
-or `MOXML_PATH` pointing at a moxml-ruby checkout), Rust/Cargo (the harness
-builds the runner workspace with `cargo build --release`), and `curl`/`tar`
-for the pinned suite archives.
+Prerequisites: Ruby (the reference lane requires the pinned gems from
+`reports/suites.json`: `moxml 0.6.88`, `leptris 1.10.22.0`,
+`yeptris 0.6.123.0`, `teptris 0.3.40.0`, `canon 0.3.146`; or `MOXML_PATH`
+pointing at a moxml-ruby checkout), Rust/Cargo (the harness builds the
+runner workspace with `cargo build --release`), `curl`/`tar` for the pinned
+suite archives, and `git` for the sparse-clone JSONTestSuite corpus.
+
+To run a subset of suites (no history snapshot is recorded):
+
+```bash
+ruby reports/harness.rb --suites toml,yaml,json,json-jcs,c14n,relaxng \
+  --out /tmp/latest.json --summary /tmp/README.md --full-out /tmp/full.json
+```
+
+A suite whose archive cannot be downloaded or verified, or whose runner
+reports a missing optional engine gem, is recorded with
+`status: "skipped"` and a `reason` instead of aborting the run; no results
+are reported for it and the regression gate fails while a baseline suite is
+skipped.
 
 Current measured numbers are in [`reports/README.md`](../reports/README.md).
