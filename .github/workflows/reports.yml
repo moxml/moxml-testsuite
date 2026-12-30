@@ -23,13 +23,18 @@ jobs:
           # verdicts must match the baseline exactly).
           ruby-version: "4.1"
 
-      - name: Install the moxml reference gem and its leptris engine (pinned)
-        # The default adapter is leptris; without the platform gem Moxml
-        # falls back to the pure-Ruby adapter, which carries no HTML or
-        # XSD faces (see reports/README.md).
+      - name: Install the pinned reference gems and engines
+        # moxml-ruby plus the engine family the report lanes drive:
+        # leptris (XML/HTML/XSD/RELAX NG/C14N), yeptris (YAML/JSON),
+        # teptris (TOML) and canon (RFC 8785 JCS). The pins mirror
+        # reports/suites.json; the harness also activates them from
+        # there before each runner loads them.
         run: |
           gem install moxml -v 0.6.88 --no-document
           gem install leptris -v 1.10.22.0 --no-document
+          gem install yeptris -v 0.6.123.0 --no-document
+          gem install teptris -v 0.3.40.0 --no-document
+          gem install canon -v 0.3.146 --no-document
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -50,10 +55,16 @@ jobs:
           ruby reports/harness.rb \
             --out reports/latest.json \
             --summary reports/README.md \
+            --history reports/history.json \
+            --thresholds reports/thresholds.json \
             --full-out reports/.cache/run/latest-full.json
 
-      - name: Regression gate
-        run: ruby reports/regression_gate.rb reports/latest.json reports/baseline.json
+      - name: Regression gate (pass-rate floors + no new failures)
+        run: |
+          ruby reports/regression_gate.rb \
+            reports/latest.json \
+            reports/baseline.json \
+            --thresholds reports/thresholds.json
 
       - name: Publish summary to the job page
         if: always()
@@ -70,6 +81,8 @@ jobs:
           path: |
             reports/latest.json
             reports/README.md
+            reports/history.json
+            reports/thresholds.json
             reports/.cache/run/latest-full.json
           if-no-files-found: ignore
           retention-days: 90

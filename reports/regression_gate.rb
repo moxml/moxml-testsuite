@@ -5,19 +5,27 @@
 #
 # Compares a fresh report (reports/latest.json + the full failing-case
 # set written by reports/harness.rb) against the committed baseline
-# (reports/baseline.json: pass counts + failing-case allowlist).
+# (reports/baseline.json: pass counts + failing-case allowlist) and
+# the per-suite thresholds (reports/thresholds.json: pass-rate floors
+# and targets).
 #
 # Fails when:
-#   - a suite/implementation is missing from the fresh report;
+#   - a suite/implementation is missing from the fresh report, or a
+#     suite was skipped (its archive or runner was unavailable);
 #   - the baseline's scored case set or total shrinks;
 #   - a previously passing case is now failing (failure not in the
 #     baseline allowlist, or pass count drops);
+#   - a suite's pass rate is below its floor in thresholds.json, or
+#     drops further than allowed against the baseline;
+#   - a suite in the fresh report has no pass-rate floor defined;
 #   - the fresh report has a suite not covered by the baseline.
 #
 # Usage:
 #   ruby reports/regression_gate.rb [latest.json] [baseline.json] [options]
 #     --full PATH         full failing-case set (default:
 #                         <latest dir>/.cache/run/latest-full.json)
+#     --thresholds PATH   thresholds file (default: thresholds.json next
+#                         to the baseline)
 #     --update-baseline   rewrite baseline.json from the fresh report
 #     --allow-regression  permit pass/scored/total decreases when updating
 #     --reason TEXT       justification recorded with an allowed regression
@@ -37,11 +45,13 @@ module Reports
       options = parse_options(argv)
       latest = load_json(options[:latest])
       full = load_full(options[:latest], options[:full])
+      thresholds = load_json(options[:thresholds])
       if options[:update_baseline]
-        update_baseline(latest, full, options)
+        update_baseline(latest, full, thresholds, options)
       else
         baseline = load_json(options[:baseline])
-        failures = compare(latest, baseline, full)
+        failures = compare(latest, baseline, full) +
+                   threshold_failures(latest, baseline, thresholds)
         report(failures, latest, baseline)
         exit(failures.empty? ? 0 : 1)
       end
@@ -52,6 +62,7 @@ module Reports
         latest: File.join(REPORTS_DIR, "latest.json"),
         baseline: File.join(REPORTS_DIR, "baseline.json"),
         full: nil,
+        thresholds: nil,
         update_baseline: false,
         allow_regression: false,
         reason: nil
@@ -59,6 +70,7 @@ module Reports
       parser = OptionParser.new do |opts|
         opts.banner = "Usage: ruby reports/regression_gate.rb [latest.json] [baseline.json] [options]"
         opts.on("--full PATH", "full failing-case set") { |v| options[:full] = v }
+        opts.on("--thresholds PATH", "thresholds file") { |v| options[:thresholds] = v }
         opts.on("--update-baseline", "rewrite baseline.json from latest") do
           options[:update_baseline] = true
         end
@@ -80,6 +92,8 @@ module Reports
 
       options[:full] ||= File.join(File.dirname(options[:latest]), ".cache", "run", "latest-full.json")
       options[:full] = File.expand_path(options[:full])
+      options[:thresholds] ||= File.join(File.dirname(options[:baseline]), "thresholds.json")
+      options[:thresholds] = File.expand_path(options[:thresholds])
       options
     end
 
@@ -182,6 +196,72 @@ module Reports
       failures
     end
 
+    # Threshold checks: every wired suite needs a pass-rate floor; the
+    # fresh pass rate must meet its floor and may not drop further than
+    # the allowed max drop against the baseline. A skipped suite (its
+    # archive or runner was unavailable) fails the gate.
+    def threshold_failures(latest, baseline, thresholds)
+      failures = []
+      defaults = thresholds.fetch("defaults", {})
+      suite_thresholds = thresholds.fetch("suites", {})
+      latest_suites = latest.fetch("suites", {})
+      latest_suites.each do |suite_id, suite|
+        next unless suite["status"] == "skipped"
+
+        failures << "#{suite_id}: suite skipped: #{suite["reason"]}"
+      end
+      suite_thresholds.each_key do |suite_id|
+        next if latest_suites.key?(suite_id)
+
+        failures << "#{suite_id}: thresholds define a gate but the suite is missing " \
+                    "from the fresh report"
+      end
+      latest.fetch("implementations").each do |impl_id, impl|
+        impl.fetch("suites").each do |suite_id, result|
+          entry = suite_thresholds[suite_id]
+          if entry.nil?
+            failures << "#{impl_id}/#{suite_id}: no pass-rate gate in thresholds.json"
+            next
+          end
+          floor = floor_for(entry, impl_id)
+          if floor.nil?
+            failures << "#{impl_id}/#{suite_id}: thresholds.json defines no " \
+                        "pass-rate floor for #{impl_id}"
+            next
+          end
+          rate = result.dig("metrics", "pass_rate").to_f
+          if rate < floor
+            failures << "#{impl_id}/#{suite_id}: pass rate #{format_rate(rate)} " \
+                        "below floor #{format_rate(floor)}"
+          end
+          base_rate = baseline.dig("implementations", impl_id, "suites", suite_id, "pass_rate")
+          next if base_rate.nil?
+
+          max_drop = entry["max_pass_rate_drop"] ||
+                     defaults["max_pass_rate_drop"] || 0.0
+          drop = base_rate.to_f - rate
+          next unless drop > max_drop + 1e-9
+
+          failures << "#{impl_id}/#{suite_id}: pass rate dropped " \
+                      "#{format_rate(base_rate)} -> #{format_rate(rate)} " \
+                      "(max drop #{format_rate(max_drop)})"
+        end
+      end
+      failures
+    end
+
+    def floor_for(entry, impl_id)
+      floor = entry["pass_rate_floor"]
+      return floor.to_f if floor.is_a?(Numeric)
+      return floor[impl_id]&.to_f if floor.is_a?(Hash)
+
+      nil
+    end
+
+    def format_rate(rate)
+      format("%.2f%%", rate.to_f * 100)
+    end
+
     def report(failures, latest, baseline)
       if failures.empty?
         puts "REGRESSION GATE PASS: no new failures, no pass-count regression"
@@ -217,10 +297,11 @@ module Reports
       lines
     end
 
-    def update_baseline(latest, full, options)
+    def update_baseline(latest, full, thresholds, options)
       baseline_path = options[:baseline]
       old = File.file?(baseline_path) ? JSON.parse(File.read(baseline_path)) : nil
-      regressions = update_regressions(latest, full, old)
+      regressions = update_regressions(latest, full, old) +
+                    threshold_failures(latest, old || { "implementations" => {} }, thresholds)
       if !regressions.empty? && (!options[:allow_regression] || options[:reason].to_s.empty?)
         warn "REFUSING to update baseline:"
         regressions.each { |line| warn "  - #{line}" }
