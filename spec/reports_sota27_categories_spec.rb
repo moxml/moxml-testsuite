@@ -109,6 +109,44 @@ RSpec.describe "SOTA 2027 conformance categories and WPT scaffolding" do
     )
   end
 
+
+  it "excludes XMLTS tests outside the runtime's applicable edition, namespace and external-resource scope" do
+    manifest = [
+      { "id" => "legacy", "type" => "not-wf", "edition" => "1 2 3 4" },
+      { "id" => "ed5", "type" => "not-wf", "edition" => "5" },
+      { "id" => "nsno", "type" => "valid", "namespace" => "no" },
+      { "id" => "ext-entity", "type" => "not-wf", "entities" => "general" },
+      { "id" => "ext-subset", "type" => "not-wf", "entities" => "none",
+        "external_subset" => true },
+      { "id" => "ok", "type" => "valid" }
+    ]
+    results = [
+      { "id" => "legacy", "outcome" => "accepted" },
+      { "id" => "ed5", "outcome" => "rejected" },
+      { "id" => "nsno", "outcome" => "rejected" },
+      { "id" => "ext-entity", "outcome" => "accepted" },
+      { "id" => "ext-subset", "outcome" => "accepted" },
+      { "id" => "ok", "outcome" => "accepted" }
+    ]
+
+    metrics = Reports::Scoring.xmlts(manifest, results)["metrics"]
+
+    expect(metrics["scored"]).to eq(2)
+    expect(metrics["passed"]).to eq(2)
+    expect(metrics["failed"]).to eq(0)
+    expect(metrics["not_applicable"]).to eq(4)
+    expect(metrics["pass_rate"]).to eq(1.0)
+    expect(metrics["exclusions"]).to eq(
+      "legacy XML 1.0 edition (1-4)" => 1,
+      "NAMESPACE=no (namespace-unaware test)" => 1,
+      "external-entity not-wf (non-validating parser)" => 1,
+      "external-subset not-wf (non-validating parser)" => 1
+    )
+    expect(metrics["categories"]["not-wf"]).to include(
+      "scored" => 1, "passed" => 1, "not_applicable" => 3, "pass_rate" => 1.0
+    )
+  end
+
   it "reports HTML5 category breakdowns with exclusions alongside old metrics" do
     manifest = [
       { "id" => "t1" },

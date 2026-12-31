@@ -10,7 +10,7 @@ These are measured results from pinned copies of official external conformance s
 
 | Suite | Implementation | Version | Passed | Scored | Failed | Not scored | Pass rate |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| xmlts | moxml-ruby | 0.6.95 | 1931 | 2336 | 405 | 249 | 82.66% |
+| xmlts | moxml-ruby | 0.6.95 | 1902 | 1904 | 2 | 681 | 99.90% |
 | html5lib-tree-construction | moxml-ruby | 0.6.95 | 1737 | 1792 | 55 | 0 | 96.93% |
 | wpt-html-parsing | moxml-ruby | 0.6.95 | 1806 | 1967 | 161 | 6 | 91.81% |
 | xsd | moxml-ruby | 0.6.95 | 38411 | 39268 | 857 | 119 | 97.82% |
@@ -20,7 +20,7 @@ These are measured results from pinned copies of official external conformance s
 | json-jcs | moxml-ruby | 0.6.95 | 6 | 6 | 0 | 0 | 100.00% |
 | c14n | moxml-ruby | 0.6.95 | 20 | 76 | 56 | 0 | 26.32% |
 | relaxng | moxml-ruby | 0.6.95 | 142 | 159 | 17 | 0 | 89.31% |
-| xmlts | moxml-rs | 0.1.23 | 1385 | 2336 | 951 | 249 | 59.29% |
+| xmlts | moxml-rs | 0.1.23 | 1265 | 1904 | 639 | 681 | 66.44% |
 | html5lib-tree-construction | moxml-rs | 0.1.23 | 1732 | 1792 | 60 | 0 | 96.65% |
 | wpt-html-parsing | moxml-rs | 0.1.23 | 1801 | 1967 | 166 | 6 | 91.56% |
 | xsd | moxml-rs | 0.1.23 | 38320 | 39268 | 948 | 119 | 97.59% |
@@ -39,7 +39,7 @@ Per-suite pass-rate floors and targets live in [`reports/thresholds.json`](thres
 
 | Suite | Pass-rate floor | Target |
 | --- | ---: | ---: |
-| xmlts | moxml-ruby 45.98%; moxml-rs 59.29% | — |
+| xmlts | moxml-ruby 99.90%; moxml-rs 66.44% | — |
 | html5lib-tree-construction | moxml-ruby 96.37%; moxml-rs 96.09% | 95.00% |
 | wpt-html-parsing | moxml-ruby 91.81%; moxml-rs 91.56% | 100.00% |
 | xsd | moxml-ruby 90.23%; moxml-rs 90.80% | — |
@@ -56,52 +56,36 @@ Source: <https://www.w3.org/XML/Test/xmlts20130923.tar.gz> (SHA-256 `9b61db9f5db
 
 The processor is a well-formedness parser, not a DTD validator: `valid` and `error` tests must be accepted, `not-wf` tests must be rejected. `invalid` tests are well-formed but DTD-invalid; DTD validity is not evaluated, so they are reported (N/A) and not scored.
 
-### moxml-ruby 0.6.95 — 2336 scored, 1931 passed (82.66%)
+Applicability follows the XMLTS catalog: legacy XML 1.0 editions (1–4), `NAMESPACE="no"` tests, and external-entity/external-subset `not-wf` tests for a non-validating parser are excluded with explicit reasons in the category tables below.
+
+### moxml-ruby 0.6.95 — 1904 scored, 1902 passed (99.90%)
 
 | Category | Total | Accepted | Rejected | Scored | Passed | Failed | Skipped | Pass rate | Exclusion reasons |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| valid (must be accepted) | 812 | 801 | 11 | 812 | 801 | 11 | 0 | 98.65% | — |
-| not-wf (must be rejected) | 1498 | 394 | 1097 | 1491 | 1097 | 394 | 7 | 73.57% | missing file: 7 |
-| error (must be accepted) | 33 | 33 | 0 | 33 | 33 | 0 | 0 | 100.00% | — |
-| invalid (WF only; DTD validity not evaluated — N/A) | 242 | 234 | 6 | 0 | 0 | 0 | 242 | — | DTD validity not evaluated: 240; missing file: 2 |
+| valid (must be accepted) | 812 | 801 | 11 | 800 | 800 | 0 | 12 | 100.00% | NAMESPACE=no (namespace-unaware test): 12 |
+| not-wf (must be rejected) | 1498 | 394 | 1097 | 1072 | 1070 | 2 | 426 | 99.81% | external-entity not-wf (non-validating parser): 92; external-subset not-wf (non-validating parser): 15; legacy XML 1.0 edition (1-4): 312; missing file: 7 |
+| error (must be accepted) | 33 | 33 | 0 | 32 | 32 | 0 | 1 | 100.00% | legacy XML 1.0 edition (1-4): 1 |
+| invalid (WF only; DTD validity not evaluated — N/A) | 242 | 234 | 6 | 0 | 0 | 0 | 242 | — | DTD validity not evaluated: 238; NAMESPACE=no (namespace-unaware test): 2; missing file: 2 |
 
-Failure breakdown: not-wf accepted: 394; valid rejected: 11.
+Failure breakdown: not-wf accepted: 2.
 
-Known failures: 405 (showing up to 8 of 40 sampled; full summary in `reports/latest.json`, full failing-case allowlist in `reports/baseline.json` and the CI artifact).
+Known failures: 2 (showing up to 8 of 2 sampled; full summary in `reports/latest.json`, full failing-case allowlist in `reports/baseline.json` and the CI artifact).
 
-- `cond01` — accepted malformed XML (expected rejection)
-- `ibm-1-1-valid-P04-ibm04v01.xml` — Moxml::ParseError: XML parse error at byte 114: invalid element type name ":LegalNameStartChar": not a QName (rule: namespace_name)
-  Line: 4
-  Column: 11
-  Hint: Check XML syntax and ensure all tags are properly closed
-- `cond02` — accepted malformed XML (expected rejection)
-- `ibm-1-1-valid-P05-ibm05v01.xml` — Moxml::ParseError: XML parse error at byte 96: invalid element type name "LegalName:": not a QName (rule: namespace_name)
-  Line: 4
-  Column: 11
-  Hint: Check XML syntax and ensure all tags are properly closed
-- `decl01` — accepted malformed XML (expected rejection)
-- `ibm-1-1-valid-P05-ibm05v02.xml` — Moxml::ParseError: XML parse error at byte 573: invalid processing instruction target "PITarget:": not an NCName (rule: namespace_name)
-  Line: 7
-  Column: 4
-  Hint: Check XML syntax and ensure all tags are properly closed
-- `dtd07` — accepted malformed XML (expected rejection)
-- `ibm-1-1-valid-P05-ibm05v03.xml` — Moxml::ParseError: XML parse error at byte 106: invalid attribute name ":attr": not a QName (rule: namespace_name)
-  Line: 4
-  Column: 21
-  Hint: Check XML syntax and ensure all tags are properly closed
+- `not-wf-sa-072` — accepted malformed XML (expected rejection)
+- `not-wf-sa-076` — accepted malformed XML (expected rejection)
 
-### moxml-rs 0.1.23 — 2336 scored, 1385 passed (59.29%)
+### moxml-rs 0.1.23 — 1904 scored, 1265 passed (66.44%)
 
 | Category | Total | Accepted | Rejected | Scored | Passed | Failed | Skipped | Pass rate | Exclusion reasons |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| valid (must be accepted) | 812 | 592 | 220 | 812 | 592 | 220 | 0 | 72.91% | — |
-| not-wf (must be rejected) | 1498 | 705 | 786 | 1491 | 786 | 705 | 7 | 52.72% | missing file: 7 |
-| error (must be accepted) | 33 | 7 | 26 | 33 | 7 | 26 | 0 | 21.21% | — |
-| invalid (WF only; DTD validity not evaluated — N/A) | 242 | 161 | 79 | 0 | 0 | 0 | 242 | — | DTD validity not evaluated: 240; missing file: 2 |
+| valid (must be accepted) | 812 | 592 | 220 | 800 | 589 | 211 | 12 | 73.62% | NAMESPACE=no (namespace-unaware test): 12 |
+| not-wf (must be rejected) | 1498 | 705 | 786 | 1072 | 670 | 402 | 426 | 62.50% | external-entity not-wf (non-validating parser): 92; external-subset not-wf (non-validating parser): 15; legacy XML 1.0 edition (1-4): 312; missing file: 7 |
+| error (must be accepted) | 33 | 7 | 26 | 32 | 6 | 26 | 1 | 18.75% | legacy XML 1.0 edition (1-4): 1 |
+| invalid (WF only; DTD validity not evaluated — N/A) | 242 | 161 | 79 | 0 | 0 | 0 | 242 | — | DTD validity not evaluated: 238; NAMESPACE=no (namespace-unaware test): 2; missing file: 2 |
 
-Failure breakdown: error rejected: 26; not-wf accepted: 705; valid rejected: 220.
+Failure breakdown: error rejected: 26; not-wf accepted: 402; valid rejected: 211.
 
-Known failures: 951 (showing up to 8 of 40 sampled; full summary in `reports/latest.json`, full failing-case allowlist in `reports/baseline.json` and the CI artifact).
+Known failures: 639 (showing up to 8 of 40 sampled; full summary in `reports/latest.json`, full failing-case allowlist in `reports/baseline.json` and the CI artifact).
 
 - `ibm-invalid-P68-ibm68i01.xml` — external entities are never resolved
 - `attlist01` — accepted malformed XML (expected rejection)

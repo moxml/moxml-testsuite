@@ -76,6 +76,7 @@ module Reports
           "passed" => 0,
           "failed" => 0,
           "not_scored" => 0,
+          "not_applicable" => 0,
           "skipped" => 0,
           "exclusions" => Hash.new(0)
         }
@@ -84,6 +85,7 @@ module Reports
       passed = 0
       failed = 0
       not_scored = 0
+      not_applicable = 0
       missing = 0
       failing = []
       failed_entries = []
@@ -108,6 +110,24 @@ module Reports
           missing += 1
           cat["skipped"] += 1
           cat["exclusions"]["missing file"] += 1
+          next
+        end
+
+        # XMLTS applicability metadata (testcases.dtd): tests list the
+        # XML editions they target, the namespace mode they require, and
+        # the external-entity classes they depend on. A namespace-aware
+        # parser implementing XML 1.0 5th edition / XML 1.1 must not be
+        # penalised for tests that target obsolete editions or
+        # namespaces-off processing. A non-validating parser that does
+        # not read external entities may accept external-entity not-wf
+        # tests (XMLTS norm); those tests are reported as excluded
+        # rather than silently counted as failures.
+        exclusion = xmlts_exclusion(test)
+        if exclusion
+          not_applicable += 1
+          cat["not_applicable"] += 1
+          cat["skipped"] += 1
+          cat["exclusions"][exclusion] += 1
           next
         end
 
@@ -159,6 +179,7 @@ module Reports
         "passed" => 0,
         "failed" => 0,
         "not_scored" => 0,
+        "not_applicable" => 0,
         "skipped" => 0,
         "exclusions" => Hash.new(0)
       }
@@ -172,6 +193,7 @@ module Reports
         cat = categories[type]
         cat["expectation"] = expectations.fetch(type, "accepted")
         cat["pass_rate"] = rate(cat["passed"], cat["scored"])
+        cat["skipped"] = cat["total"] - cat["scored"]
         exclusions = cat["exclusions"].sort.to_h
         if exclusions.empty?
           cat.delete("exclusions")
@@ -191,8 +213,9 @@ module Reports
           "scored" => scored,
           "passed" => passed,
           "failed" => failed,
-          "skipped" => not_scored + missing,
+          "skipped" => not_scored + not_applicable + missing,
           "not_scored" => not_scored,
+          "not_applicable" => not_applicable,
           "missing" => missing,
           "pass_rate" => rate(passed, scored),
           "exclusions" => exclusions.sort.to_h,
@@ -205,6 +228,11 @@ module Reports
               "error" => "accepted",
               "not-wf" => "rejected",
               "invalid" => "not scored (WF only; DTD validity not evaluated)"
+            },
+            "applicability" => {
+              "edition" => "XML 1.0 5th edition / XML 1.1 (EDITION without 5 excluded as legacy)",
+              "namespace" => "namespace-aware runtime (NAMESPACE=no excluded)",
+              "external_entities" => "non-validating parser does not read external entities (external-entity not-wf excluded)"
             }
           }
         },
@@ -214,6 +242,27 @@ module Reports
           "sample" => sample_entries(failed_entries, SAMPLE_LIMIT)
         }
       }
+    end
+
+    # Returns the XMLTS non-applicability exclusion reason, or nil when
+    # the test applies to a namespace-aware XML 1.0 5th edition / XML 1.1
+    # non-validating processor that does not read external entities.
+    def xmlts_exclusion(test)
+      edition = test["edition"].to_s.strip
+      if !edition.empty? && !edition.split.include?("5")
+        return "legacy XML 1.0 edition (1-4)"
+      end
+      return "NAMESPACE=no (namespace-unaware test)" if test["namespace"] == "no"
+      if test["type"] == "not-wf"
+        if %w[general parameter both].include?(test["entities"].to_s)
+          return "external-entity not-wf (non-validating parser)"
+        end
+        if test["external_subset"]
+          return "external-subset not-wf (non-validating parser)"
+        end
+      end
+
+      nil
     end
 
     # html5lib tree-construction: exact match of the serialized tree.

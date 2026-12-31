@@ -571,10 +571,10 @@
           "suites": {
             "xmlts": {
               "total": 2585,
-              "scored": 2336,
-              "passed": 1931,
-              "failed": 405,
-              "pass_rate": 0.826627
+              "scored": 1904,
+              "passed": 1902,
+              "failed": 2,
+              "pass_rate": 0.99895
             },
             "html5lib-tree-construction": {
               "total": 1792,
@@ -651,10 +651,10 @@
           "suites": {
             "xmlts": {
               "total": 2585,
-              "scored": 2336,
-              "passed": 1385,
-              "failed": 951,
-              "pass_rate": 0.592894
+              "scored": 1904,
+              "passed": 1265,
+              "failed": 639,
+              "pass_rate": 0.664391
             },
             "html5lib-tree-construction": {
               "total": 1792,

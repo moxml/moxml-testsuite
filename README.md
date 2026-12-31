@@ -338,13 +338,16 @@ HTML5 conformance is split into the primary `wpt-html-parsing` suite
 (web-platform-tests `html/syntax/parsing/resources` `.dat` tree-construction
 resources, pinned by commit and content SHA-256) and the frozen
 `html5lib-tree-construction` legacy snapshot, which is kept only as a labelled
-trend line. XMLTS and HTML5 results expose per-category `total`/`scored`/
-`passed`/`failed`/`skipped` counts and exclusion reasons. Both HTML5 suites
-are wired into the default report run; `#script-on` tests that require host
-JavaScript execution are reported as unsupported in the WPT suite rather than
-scored as parser failures. See [`docs/reports.md`](docs/reports.md) for
-provenance, scoring rules, and the investigation of WPT tokenizer/encoding/
-serializer suites.
+trend line. XMLTS results apply the suite's `EDITION`, `NAMESPACE` and
+external-resource metadata (legacy XML 1.0 editions 1–4, namespace-unaware
+tests and non-validating external-resource not-wf tests are reported as
+exclusions, not failures). XMLTS and HTML5 results expose per-category
+`total`/`scored`/`passed`/`failed`/`skipped` counts and exclusion reasons.
+Both HTML5 suites are wired into the default report run; `#script-on` tests
+that require host JavaScript execution are reported as unsupported in the
+WPT suite rather than scored as parser failures. See
+[`docs/reports.md`](docs/reports.md) for provenance, scoring rules, and how to
+run the WPT suite (`--suites wpt-html-parsing`).
 
 Cross-runtime latency and memory measurements live in [`benchmarks/`](benchmarks/):
 deterministic XML workloads, verified checks, `benchmarks/latest.json`
