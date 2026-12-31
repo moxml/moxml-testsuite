@@ -51,6 +51,7 @@ content digest over the checked-out files), and never committed.
 | `xslt` (optional) | W3C XSLT 3.0 `tests/insn/choose` + `tests/insn/element` assert-xml subset | `xslt30-test@fddf1cf920087e791f13315d68dfbe874d97dc56`, shallow sparse fetch |
 | `html5lib-encoding` (optional) | html5lib-tests HTML encoding sniffing (`encoding/*.dat`) via `Moxml::HtmlEncoding.sniff` (BOM > transport > 1024-byte meta prescan > windows-1252) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
 | `html5lib-serializer` (optional) | html5lib-tests token-stream serializer (`serializer/*.test`: core, options, whitespace, injectmeta, optionaltags) via `Moxml::HtmlSerializer.serialize` | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
+| `html5lib-tokenizer` (optional) | html5lib-tests tokenizer (`tokenizer/*.test`: entities, numericEntities, test1-4, domjs, contentModelFlags, escapeFlag, unicodeChars, xmlViolation) via `Moxml::HtmlTokenizer.tokenize` | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
 
 Notes on the sources:
 
@@ -75,10 +76,12 @@ Notes on the sources:
   DOM/JS tests, and `encoding/` tests the Encoding Standard API rather than
   HTML parsing. The standalone encoding (`encoding/*.dat`) and serializer
   (`serializer/*.test`, 230 tests) vectors from the frozen html5lib-tests
-  repository are wired as optional suites against `Moxml::HtmlEncoding` and
-  `Moxml::HtmlSerializer`. The tokenizer vectors (`tokenizer/*.test`,
-  13 files) remain under `not_yet_wired` pending a standalone tokenizer
-  event API; no numbers are invented for them.
+  repository are wired as optional suites against `Moxml::HtmlEncoding`,
+  `Moxml::HtmlSerializer`, and `Moxml::HtmlTokenizer`. The tokenizer vectors
+  (`tokenizer/*.test`, 14 files, 6810 vectors / 7036 state runs) are measured
+  at 7036/7036 (100%) against `Moxml::HtmlTokenizer.tokenize`; the
+  xmlViolation vectors run with the spec's optional XML infoset coercion and
+  doubleEscaped fixtures are unescaped per the suite README.
 
   First measured WPT run (pinned commit `2d060912`): `moxml-ruby` 1806/1967
   scored (91.81%), `moxml-rs` 1801/1967 (91.56%), with 6 `#script-on` tests
@@ -153,6 +156,7 @@ Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
 | XSLT 3.0 subset (optional) | yes (`Context#xslt_file` + `Stylesheet#apply_to_string`) | runner not wired yet |
 | HTML encoding sniffing (optional) | yes (`Moxml::HtmlEncoding.sniff` / `.decode`, byte-oriented BOM/meta prescan) | not yet exposed |
 | HTML token-stream serializer (optional) | yes (`Moxml::HtmlSerializer.serialize`, html5lib options + optional-tag/whitespace/meta filters) | not yet exposed |
+| HTML tokenizer events (optional) | yes (`Moxml::HtmlTokenizer.tokenize`, WHATWG states + html5lib token shapes; 7036/7036 vectors) | not yet exposed |
 | TOML 1.0 | yes (`Teptris::TOML.load(..., strict: :toml_1_0)`) | yes (`teptris::Document::parse_with(..., LoadOptions::strict_toml_1_0(true))`) |
 | YAML 1.2 | yes (`Yeptris::Document.parse(..., schema: :core_12)`) | yes (`moxml::yeptris::parse_stream`) |
 | JSON (RFC 8259) | yes (`Yeptris::JSON.load`) | yes (`moxml::json::parse`) |
@@ -442,7 +446,7 @@ when the pins advance.
 
 ```bash
 MOXML_PATH=/path/to/moxml-ruby ruby reports/harness.rb \
-  --suites schematron,xpath-qt3,xslt,xsd-1.1,html5lib-encoding,html5lib-serializer \
+  --suites schematron,xpath-qt3,xslt,xsd-1.1,html5lib-encoding,html5lib-serializer,html5lib-tokenizer \
   --cache /path/to/cache --out /tmp/optional-latest.json \
   --summary /tmp/optional-README.md --full-out /tmp/optional-full.json --no-history
 ```
@@ -478,11 +482,11 @@ These suites are deliberately listed in `latest.json` and the summary with
 - OASIS XML Catalogs 1.1 and W3C XInclude 1.0 test suites — not implemented
   in the pinned runtimes;
 - W3C XML Signature interoperability vectors;
-- HTML tokenizer vectors (`html5lib-tests` `tokenizer/*.test`) — WPT has no
-  tokenizer suite at the pinned commit and the moxml runtimes expose no
-  standalone tokenizer event API yet (the leptris HTML tokenizer is fused
-  into tree construction). Encoding sniffing and token-stream serializer
-  vectors are wired as optional suites above.
+- Encoding sniffing, token-stream serializer, and tokenizer event vectors
+  (`html5lib-tests` `encoding/*.dat`, `serializer/*.test`,
+  `tokenizer/*.test`) are wired as optional suites above; standalone
+  tokenizer event APIs remain Ruby-only (the fused leptris engine tokenizer
+  is still not exposed through the Rust/binding faces).
 
 ## Reproduce
 

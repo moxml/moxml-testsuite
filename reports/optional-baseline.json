@@ -690,6 +690,15 @@
           "pass_rate": 1.0,
           "allowed_failures": [],
           "note": "html5lib-tests serializer/*.test token streams (core, options, whitespace, injectmeta, optionaltags); secondary xhtml expected variants not scored."
+        },
+        "html5lib-tokenizer": {
+          "total": 7036,
+          "scored": 7036,
+          "passed": 7036,
+          "failed": 0,
+          "pass_rate": 1.0,
+          "allowed_failures": [],
+          "note": "html5lib-tests tokenizer/*.test run once per initial state (7036 state runs across 14 files, including xmlViolation coercion vectors and doubleEscaped fixtures); exact token-stream match."
         }
       }
     }
