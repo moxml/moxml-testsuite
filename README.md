@@ -355,3 +355,9 @@ Cross-runtime latency and memory measurements live in [`benchmarks/`](benchmarks
 deterministic XML workloads, verified checks, `benchmarks/latest.json`
 (schema `moxml-bench/1`), and generated `benchmarks/RESULTS.md`. Run
 `ruby benchmarks/run.rb` (see [`benchmarks/README.md`](benchmarks/README.md)).
+The cross-runtime budget corpus (`benchmarks/cross_runtime_budgets.rb` +
+`benchmarks/cross_runtime_budgets.json`, schema
+`moxml-cross-runtime-budgets/1`) checks parse/serialize/XPath latency,
+startup, allocation and WASM-size ceilings across Ruby, Rust, Python and
+TypeScript; `.github/workflows/benchmarks.yml` runs it plus the comparison
+harness on the scheduled quiet runner and publishes the JSON artifacts.

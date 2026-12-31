@@ -1,0 +1,91 @@
+name: benchmarks
+
+# Publishes machine-readable cross-runtime benchmark and budget results
+# (moxml-testsuite#20, moxml-ruby#970). Runs on a quiet scheduled runner;
+# the load gate marks results publishable=false when overloaded.
+on:
+  schedule:
+    - cron: "47 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benchmarks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  benchmarks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.1"
+
+      - name: Install moxml Ruby runtime
+        run: gem install moxml --no-document
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python runtimes
+        run: pip install moxml==0.1.9 lxml
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install moxml TypeScript runtime
+        run: npm install --prefix "$RUNNER_TEMP/moxml-node" @moxml/moxml@0.1.18
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build moxml-rs cross-runtime benchmark
+        run: |
+          git clone --depth 1 https://github.com/moxml/moxml-rs "$RUNNER_TEMP/moxml-rs"
+          cargo build --release --manifest-path "$RUNNER_TEMP/moxml-rs/Cargo.toml" \
+            --example cross_runtime_bench
+          echo "MOXML_RS_BENCH=$RUNNER_TEMP/moxml-rs/target/release/examples/cross_runtime_bench" >> "$GITHUB_ENV"
+
+      - name: Build testsuite Rust benchmark runner
+        run: cargo build --release --manifest-path reports/runners/Cargo.toml --bin rust-bench
+
+      - name: Let the runner settle after builds
+        run: |
+          for _ in $(seq 1 60); do
+            load=$(awk '{print $1}' /proc/loadavg)
+            ncpu=$(nproc)
+            awk -v l="$load" -v n="$ncpu" 'BEGIN { exit !(l <= n * 0.5) }' && break
+            sleep 5
+          done
+          echo "1-minute load at measure time: $(awk '{print $1}' /proc/loadavg)"
+
+      - name: Cross-runtime budget corpus
+        env:
+          MOXML_PYTHON: python
+          MOXML_NODE_DIR: ${{ runner.temp }}/moxml-node
+        run: |
+          ruby benchmarks/cross_runtime_budgets.rb \
+            --runtimes ruby,rust,python,typescript \
+            --json --out benchmarks/cross-runtime-budgets-latest.json
+
+      - name: Cross-runtime benchmark comparison
+        run: |
+          ruby benchmarks/run.rb --force --reps 3 --warmup 1 \
+            --out benchmarks/latest.json --results-md benchmarks/RESULTS.md
+
+      - name: Upload machine-readable benchmark results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cross-runtime-benchmarks
+          path: |
+            benchmarks/cross-runtime-budgets-latest.json
+            benchmarks/latest.json
+            benchmarks/RESULTS.md
+          if-no-files-found: ignore
