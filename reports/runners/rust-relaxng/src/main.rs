@@ -12,7 +12,7 @@ use moxml::document::{Document, ParserPolicy};
 use moxml::relaxng::Schema;
 use serde::{Deserialize, Serialize};
 
-const IMPLEMENTATION_VERSION: &str = "0.1.19";
+const IMPLEMENTATION_VERSION: &str = "0.1.22";
 
 #[derive(Deserialize)]
 struct Manifest {
