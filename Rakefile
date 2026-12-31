@@ -21,8 +21,21 @@ task :identity do
   sh "ruby #{File.join(__dir__, 'tools', 'validate_identity.rb')}"
 end
 
-desc "All validations (identity + schema)"
-task all: %i[validate schema identity]
+desc "Validate the cross-runtime capability matrix (schema + gaps)"
+task :capabilities do
+  sh "ruby #{File.join(__dir__, 'tools', 'validate_capability_matrix.rb')}"
+end
+
+desc "All validations (identity + schema + capabilities)"
+task all: %i[validate schema identity capabilities]
+
+namespace :capability do
+  desc "Regenerate tests/capability-matrix.json from the four runtimes"
+  task :regen do
+    sh "ruby #{File.join(__dir__, 'tools', 'capability_matrix.rb')} " \
+       "--out #{File.join(__dir__, 'tests', 'capability-matrix.json')}"
+  end
+end
 
 namespace :corpus do
   desc "Regenerate tests/ from the moxml reference checkout (MOXML_PATH)"

@@ -1,0 +1,362 @@
+{
+  "schema": 1,
+  "generator": "tools/capability_matrix.rb",
+  "keys": [
+    "parse",
+    "dom",
+    "xpath",
+    "xpath2",
+    "css",
+    "xsd",
+    "xsd_set",
+    "relaxng",
+    "schematron",
+    "xslt",
+    "c14n",
+    "streaming",
+    "digest",
+    "html",
+    "signature",
+    "source_spans",
+    "parse_error_positions",
+    "recover_diagnostics",
+    "untrusted_profile",
+    "data_plane_rows",
+    "unified",
+    "yaml",
+    "json",
+    "toml"
+  ],
+  "features": [
+    {
+      "key": "parse",
+      "description": "Parse an XML document (strict or recovering)"
+    },
+    {
+      "key": "dom",
+      "description": "Mutable document tree: traversal, nodes, namespaces"
+    },
+    {
+      "key": "xpath",
+      "description": "XPath 1.0 evaluation over the model"
+    },
+    {
+      "key": "xpath2",
+      "description": "XPath 2.0/3.1 lane"
+    },
+    {
+      "key": "css",
+      "description": "CSS selector evaluation"
+    },
+    {
+      "key": "xsd",
+      "description": "XSD 1.0/1.1 schema compilation and validation"
+    },
+    {
+      "key": "xsd_set",
+      "description": "XSD schema sets (include/import composition)"
+    },
+    {
+      "key": "relaxng",
+      "description": "RELAX NG schema compilation and validation"
+    },
+    {
+      "key": "schematron",
+      "description": "ISO/IEC 19757-3 Schematron validation"
+    },
+    {
+      "key": "xslt",
+      "description": "XSLT transformation"
+    },
+    {
+      "key": "c14n",
+      "description": "Canonical XML (C14N 1.0/1.1 and exclusive)"
+    },
+    {
+      "key": "streaming",
+      "description": "Bounded-memory streaming C14N/digest"
+    },
+    {
+      "key": "digest",
+      "description": "SHA-256 canonical digest"
+    },
+    {
+      "key": "html",
+      "description": "WHATWG HTML5 parse and serialization"
+    },
+    {
+      "key": "signature",
+      "description": "XML Signature (XMLDSig/XAdES) processing"
+    },
+    {
+      "key": "source_spans",
+      "description": "Full node/attribute byte spans"
+    },
+    {
+      "key": "parse_error_positions",
+      "description": "1-based line/column and byte offset on parse errors"
+    },
+    {
+      "key": "recover_diagnostics",
+      "description": "Recovered-document diagnostics with positions"
+    },
+    {
+      "key": "untrusted_profile",
+      "description": "Safe parser policy: DOCTYPE/entity/depth limits"
+    },
+    {
+      "key": "data_plane_rows",
+      "description": "Element-rows batch contract"
+    },
+    {
+      "key": "unified",
+      "description": "Unified XML/HTML/JSON/YAML/TOML document model"
+    },
+    {
+      "key": "yaml",
+      "description": "YAML 1.2 format face"
+    },
+    {
+      "key": "json",
+      "description": "JSON format face"
+    },
+    {
+      "key": "toml",
+      "description": "TOML 1.1 format face"
+    }
+  ],
+  "runtimes": {
+    "ruby": {
+      "version": "0.6.96",
+      "capabilities": {
+        "parse": true,
+        "dom": true,
+        "xpath": true,
+        "xpath2": true,
+        "css": true,
+        "xsd": true,
+        "xsd_set": true,
+        "relaxng": true,
+        "schematron": false,
+        "xslt": true,
+        "c14n": true,
+        "streaming": true,
+        "digest": true,
+        "html": true,
+        "signature": true,
+        "source_spans": false,
+        "parse_error_positions": true,
+        "recover_diagnostics": true,
+        "untrusted_profile": true,
+        "data_plane_rows": false,
+        "unified": false,
+        "yaml": true,
+        "json": true,
+        "toml": true
+      }
+    },
+    "rust": {
+      "version": "0.1.23",
+      "capabilities": {
+        "parse": true,
+        "dom": true,
+        "xpath": true,
+        "xpath2": false,
+        "css": true,
+        "xsd": true,
+        "xsd_set": true,
+        "relaxng": true,
+        "schematron": true,
+        "xslt": true,
+        "c14n": true,
+        "streaming": true,
+        "digest": true,
+        "html": true,
+        "signature": true,
+        "source_spans": true,
+        "parse_error_positions": true,
+        "recover_diagnostics": true,
+        "untrusted_profile": true,
+        "data_plane_rows": true,
+        "unified": true,
+        "yaml": true,
+        "json": true,
+        "toml": true
+      }
+    },
+    "python": {
+      "version": "0.1.9",
+      "capabilities": {
+        "parse": true,
+        "dom": true,
+        "xpath": true,
+        "xpath2": false,
+        "css": true,
+        "xsd": true,
+        "xsd_set": true,
+        "relaxng": true,
+        "schematron": true,
+        "xslt": true,
+        "c14n": true,
+        "streaming": true,
+        "digest": true,
+        "html": true,
+        "signature": true,
+        "source_spans": true,
+        "parse_error_positions": true,
+        "recover_diagnostics": false,
+        "untrusted_profile": true,
+        "data_plane_rows": true,
+        "unified": false,
+        "yaml": true,
+        "json": true,
+        "toml": true
+      }
+    },
+    "typescript": {
+      "version": "0.1.18",
+      "capabilities": {
+        "parse": true,
+        "dom": true,
+        "xpath": true,
+        "xpath2": false,
+        "css": true,
+        "xsd": true,
+        "xsd_set": true,
+        "relaxng": false,
+        "schematron": false,
+        "xslt": false,
+        "c14n": true,
+        "streaming": false,
+        "digest": true,
+        "html": true,
+        "signature": false,
+        "source_spans": false,
+        "parse_error_positions": true,
+        "recover_diagnostics": false,
+        "untrusted_profile": true,
+        "data_plane_rows": true,
+        "unified": false,
+        "yaml": true,
+        "json": true,
+        "toml": true
+      }
+    }
+  },
+  "gaps": [
+    {
+      "runtime": "ruby",
+      "capability": "schematron",
+      "reason": "Ruby runtime has no ISO Schematron validator; Rust and Python serve the native schema validator.",
+      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+    },
+    {
+      "runtime": "ruby",
+      "capability": "source_spans",
+      "reason": "Ruby exposes Node#byte_offset on leptris but no complete node/attribute byte-span API (Node#source_span is nil).",
+      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+    },
+    {
+      "runtime": "ruby",
+      "capability": "data_plane_rows",
+      "reason": "Ruby exposes per-node access and lazy bulk XPath rows, not the element-rows batch contract.",
+      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+    },
+    {
+      "runtime": "ruby",
+      "capability": "unified",
+      "reason": "Unified five-format document model is Rust-only.",
+      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+    },
+    {
+      "runtime": "rust",
+      "capability": "xpath2",
+      "reason": "XPath 2.0/3.1 reference lane is Ruby-only (#897).",
+      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+    },
+    {
+      "runtime": "python",
+      "capability": "xpath2",
+      "reason": "XPath 2.0/3.1 reference lane is Ruby-only (#897).",
+      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+    },
+    {
+      "runtime": "python",
+      "capability": "recover_diagnostics",
+      "reason": "Python runtime does not expose recover-mode diagnostics.",
+      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+    },
+    {
+      "runtime": "python",
+      "capability": "unified",
+      "reason": "Unified five-format document model is Rust-only.",
+      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+    },
+    {
+      "runtime": "typescript",
+      "capability": "xpath2",
+      "reason": "XPath 2.0/3.1 reference lane is Ruby-only (#897).",
+      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+    },
+    {
+      "runtime": "typescript",
+      "capability": "relaxng",
+      "reason": "TypeScript binding does not expose the RELAX NG lane (engine/WASM export gap).",
+      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+    },
+    {
+      "runtime": "typescript",
+      "capability": "schematron",
+      "reason": "TypeScript binding does not expose the Schematron lane.",
+      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+    },
+    {
+      "runtime": "typescript",
+      "capability": "xslt",
+      "reason": "TypeScript binding does not expose the XSLT lane.",
+      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+    },
+    {
+      "runtime": "typescript",
+      "capability": "streaming",
+      "reason": "TypeScript binding has no bounded-memory streaming C14N/digest lane.",
+      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+    },
+    {
+      "runtime": "typescript",
+      "capability": "signature",
+      "reason": "TypeScript binding does not expose XML Signature processing.",
+      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+    },
+    {
+      "runtime": "typescript",
+      "capability": "source_spans",
+      "reason": "TypeScript binding does not expose node/attribute byte spans.",
+      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+    },
+    {
+      "runtime": "typescript",
+      "capability": "recover_diagnostics",
+      "reason": "TypeScript binding does not expose recover-mode diagnostics.",
+      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+    },
+    {
+      "runtime": "typescript",
+      "capability": "unified",
+      "reason": "Unified five-format document model is Rust-only.",
+      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+    }
+  ],
+  "evidence": {
+    "capability_reports": {
+      "ruby": "Moxml.capabilities (moxml-ruby spec/moxml/capabilities_spec.rb)",
+      "rust": "moxml::capabilities() via examples/capabilities.rs (moxml-rs tests/capabilities.rs)",
+      "python": "moxml.capabilities() (moxml-py tests/test_moxml.py)",
+      "typescript": "capabilities() (moxml-ts test/parity.test.ts)"
+    },
+    "identity_corpus": "tests/identity-corpus.json",
+    "conformance_reports": "https://www.moxml.org/reports",
+    "benchmarks": "https://www.moxml.org/benchmarks",
+    "roadmap": "https://github.com/moxml/moxml-ruby/issues/968"
+  }
+}
