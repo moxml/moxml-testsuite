@@ -126,6 +126,16 @@
         "strip_components": 1,
         "dir": "."
       }
+    },
+    "dtd-validation": {
+      "title": "W3C XMLTS DTD validation corpus (valid/invalid documents)",
+      "version": "xmlts20130923",
+      "url": "https://www.w3.org/XML/Test/xmlts20130923.tar.gz",
+      "sha256": "9b61db9f5dbffa545f4b8d78422167083a8568c59bd1129f94138f936cf6fc1f",
+      "extract": {
+        "strip_components": 0,
+        "dir": "xmlconf"
+      }
     }
   },
   "implementations": {
@@ -159,7 +169,7 @@
   "not_wired": [
     {
       "id": "xsd-1.1",
-      "title": "W3C XML Schema Test Suite — XSD 1.1 test sets (saxonMeta, ibmMeta, oracleMeta)",
+      "title": "W3C XML Schema Test Suite \u2014 XSD 1.1 test sets (saxonMeta, ibmMeta, oracleMeta)",
       "status": "not_yet_wired",
       "reason": "XSD 1.1 features (assertions, CTA, conditional type assignment, 1.1 datatypes) are outside the XSD 1.0 processing model; the report covers the XSD 1.0 test sets only. XSD 1.1 feature work is tracked in moxml#916."
     },

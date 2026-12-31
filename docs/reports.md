@@ -135,6 +135,7 @@ Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
 | Suite | moxml-ruby | moxml-rs |
 | --- | --- | --- |
 | xmlts | yes (`Moxml.parse`) | yes (`Document::parse_with` with `allow_doctype: true`) |
+| dtd-validation | yes (`Context#parse` + `Document#dtd_valid?`) | no DTD validator on the Rust runtime |
 | html5lib tree-construction | yes (`Context#parse_html` / `parse_html_fragment`) | yes (`Document::parse_html` / `parse_html_fragment_with_options`) |
 | wpt-html-parsing tree-construction | yes (same runner as html5lib) | yes (same runner as html5lib) |
 | XSD 1.0 | yes (`Context#xsd_file` / `#xsd_set` + `Schema#validate`) | yes (`Schema::compile_file` / `compile_set` + `Schema::validate`) |
@@ -176,6 +177,13 @@ Every suite's rules live in `reports/lib/scoring.rb`:
   it so undeclared named entities in DTD-less documents are rejected;
   releases without the keyword keep the default entity-preservation
   behaviour and the failure is reported rather than hidden.
+- **dtd-validation — DTD validity agreement.** Derived from the pinned XMLTS
+  `invalid` category (well-formed, DTD-invalid documents; matching `xmllint
+  --valid` parity scope): every instance must fail DTD validation. The
+  manifest applies the same legacy-edition and `NAMESPACE="no"` exclusions as
+  XMLTS; external subsets/entities are fixture-resolved relative to each
+  document. Only the Ruby runtime ships a DTD validator, so this suite
+  reports a Ruby-only baseline.
 - **html5lib / wpt-html-parsing tree-construction — exact tree match.** The
   runner parses each `.dat` input, serializes the resulting tree in
   html5lib's tree-dump format, and compares the full tree string exactly.

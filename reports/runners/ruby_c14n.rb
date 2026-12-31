@@ -46,7 +46,16 @@ def first_diff(expected, actual)
 end
 
 def canonicalize(context, test)
-  document = context.parse(File.binread(test["path"]))
+  # C14N known-answer vectors are fixture-scoped local files: resolve
+  # their external DTD/entities relative to the vector path and apply
+  # DTD attribute defaults (matching libxml2's test driver). Never used
+  # for untrusted input.
+  document = context.parse(
+    File.binread(test["path"]),
+    resolve_external: true,
+    base_uri: test["path"],
+  )
+  document.apply_dtd_defaults! if document.respond_to?(:apply_dtd_defaults!)
   algorithm = test.fetch("algorithm").to_sym
   with_comments = test.fetch("with_comments")
   inclusive = Array(test["inclusive_namespaces"])

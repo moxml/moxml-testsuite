@@ -59,7 +59,7 @@
     },
     "c14n": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.25,
+        "moxml-ruby": 0.315789,
         "moxml-rs": 0.184211
       }
     },
@@ -67,6 +67,11 @@
       "pass_rate_floor": {
         "moxml-ruby": 0.761006,
         "moxml-rs": 0.754717
+      }
+    },
+    "dtd-validation": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.962185
       }
     }
   }

@@ -349,6 +349,8 @@ WPT suite rather than scored as parser failures. See
 [`docs/reports.md`](docs/reports.md) for provenance, scoring rules, and how to
 run the WPT suite (`--suites wpt-html-parsing`).
 
+DTD validation uses the XMLTS valid/invalid corpus with the Ruby native DTD validator (`dtd-validation`).
+
 Cross-runtime latency and memory measurements live in [`benchmarks/`](benchmarks/):
 deterministic XML workloads, verified checks, `benchmarks/latest.json`
 (schema `moxml-bench/1`), and generated `benchmarks/RESULTS.md`. Run

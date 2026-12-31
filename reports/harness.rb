@@ -34,6 +34,7 @@ REPO_DIR = File.dirname(REPORTS_DIR)
 
 require_relative "lib/cache"
 require_relative "lib/xmlts"
+require_relative "lib/dtd"
 require_relative "lib/html5lib"
 require_relative "lib/wpt_html_parsing"
 require_relative "lib/xsd"
@@ -54,6 +55,7 @@ module Reports
 
   RUNNERS = {
     %w[xmlts moxml-ruby] => { type: :ruby, script: "runners/ruby_xmlts.rb" },
+    %w[dtd-validation moxml-ruby] => { type: :ruby, script: "runners/ruby_dtd.rb" },
     %w[xmlts moxml-rs] => { type: :cargo, bin: "rust-xmlts" },
     %w[html5lib-tree-construction moxml-ruby] => { type: :ruby, script: "runners/ruby_html5lib.rb" },
     %w[html5lib-tree-construction moxml-rs] => { type: :cargo, bin: "rust-html5lib" },
@@ -341,6 +343,13 @@ module Reports
         },
         payload: tests
       }
+    when "dtd-validation"
+      tests = Dtd.manifest(suite_dir)
+      {
+        info: Dtd.info(entry, tests),
+        runner_manifest: { "tests" => tests },
+        payload: tests
+      }
     when "html5lib-tree-construction"
       tests = Html5lib.manifest(suite_dir)
       {
@@ -467,6 +476,15 @@ module Reports
     case suite_id
     when "xmlts"
       Scoring.xmlts(suite[:payload], results)
+    when "dtd-validation"
+      tests = Dtd.manifest(suite_dir)
+      {
+        info: Dtd.info(entry, tests),
+        runner_manifest: { "tests" => tests },
+        payload: tests
+      }
+    when "dtd-validation"
+      Scoring.dtd(suite[:payload], results)
     when "html5lib-tree-construction", "wpt-html-parsing"
       Scoring.html5lib(suite[:payload], results)
     when "xsd"
