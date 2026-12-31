@@ -38,6 +38,7 @@ require_relative "lib/dtd"
 require_relative "lib/html5lib"
 require_relative "lib/html_encoding"
 require_relative "lib/html_serializer"
+require_relative "lib/html_tokenizer"
 require_relative "lib/wpt_html_parsing"
 require_relative "lib/xsd"
 require_relative "lib/schematron"
@@ -68,6 +69,7 @@ module Reports
     %w[wpt-html-parsing moxml-rs] => { type: :cargo, bin: "rust-html5lib" },
     %w[html5lib-encoding moxml-ruby] => { type: :ruby, script: "runners/ruby_html_encoding.rb" },
     %w[html5lib-serializer moxml-ruby] => { type: :ruby, script: "runners/ruby_html_serializer.rb" },
+    %w[html5lib-tokenizer moxml-ruby] => { type: :ruby, script: "runners/ruby_html_tokenizer.rb" },
     %w[xsd moxml-ruby] => { type: :ruby, script: "runners/ruby_xsd.rb" },
     %w[xsd moxml-rs] => { type: :cargo, bin: "rust-xsd" },
     %w[xsd-1.1 moxml-ruby] => { type: :ruby, script: "runners/ruby_xsd.rb" },
@@ -99,7 +101,7 @@ module Reports
   # with schema_version lands with the same release). Once the pins
   # advance they can move into WIRED_SUITES with committed baseline and
   # thresholds entries.
-  OPTIONAL_SUITES = %w[xsd-1.1 schematron xpath-qt3 xslt html5lib-encoding html5lib-serializer].freeze
+  OPTIONAL_SUITES = %w[xsd-1.1 schematron xpath-qt3 xslt html5lib-encoding html5lib-serializer html5lib-tokenizer].freeze
   SELECTABLE_SUITES = (WIRED_SUITES + OPTIONAL_SUITES).freeze
 
   module_function
@@ -392,6 +394,13 @@ module Reports
         runner_manifest: { "tests" => tests },
         payload: tests
       }
+    when "html5lib-tokenizer"
+      tests = HtmlTokenizer.manifest(suite_dir)
+      {
+        info: HtmlTokenizer.info(entry, tests),
+        runner_manifest: { "tests" => tests },
+        payload: tests
+      }
     when "xsd"
       manifest = Xsd.manifest(suite_dir, entry.fetch("test_sets"))
       {
@@ -540,6 +549,8 @@ module Reports
       Scoring.html_encoding(suite[:payload], results)
     when "html5lib-serializer"
       Scoring.html_serializer(suite[:payload], results)
+    when "html5lib-tokenizer"
+      Scoring.html_tokenizer(suite[:payload], results)
     when "xsd", "xsd-1.1"
       Scoring.xsd(suite[:payload]["groups"], results)
     when "schematron"

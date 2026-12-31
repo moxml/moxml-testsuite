@@ -66,6 +66,18 @@
         "dir": "serializer"
       }
     },
+    "html5lib-tokenizer": {
+      "title": "html5lib HTML tokenizer suite (tokenizer/*.test)",
+      "role": "primary",
+      "note": "Pinned html5lib-tests tokenizer vectors (contentModelFlags, domjs, entities, escapeFlag, namedEntities, numericEntities, pendingSpecChanges, test1-4, unicodeChars, unicodeCharsProblematic, xmlViolation) wired against moxml-ruby's Moxml::HtmlTokenizer event API; xmlViolation vectors run with the spec's optional XML infoset coercion option.",
+      "version": "html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9",
+      "url": "https://github.com/html5lib/html5lib-tests/archive/9329e64694e7835d0dcff9811e22856ef6ad16f9.tar.gz",
+      "sha256": "37d2a0619856234e0631cfb08cf77f32420cba07ad4f3b3871ea991126cc5b57",
+      "extract": {
+        "strip_components": 1,
+        "dir": "tokenizer"
+      }
+    },
     "xsd": {
       "title": "W3C XML Schema Test Suite (XSD 1.0 test sets)",
       "version": "xsdtests@7bc3365c652a322f3d762021b3879eb92dae7e30",
@@ -258,12 +270,6 @@
       "title": "W3C XML Signature interoperability vectors",
       "status": "not_yet_wired",
       "reason": "No pinned external XML Signature suite runner is wired; wire when the XML Signature track (moxml#920) lands."
-    },
-    {
-      "id": "wpt-html-tokenizer",
-      "title": "HTML tokenizer test suite (html5lib-tests tokenizer/*.test)",
-      "status": "not_yet_wired",
-      "reason": "Investigated at the pinned WPT commit 2d0609126d9c957eb411405e1efe136d0d3fe338: web-platform-tests html/ has no tokenizer .dat/.test vector suite (html/syntax/parsing/resources is tree construction only). The tokenizer vectors remain in html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9 under tokenizer/*.test (13 files). The moxml runtimes expose no standalone tokenizer event API yet (the leptris HTML tokenizer is fused into tree construction); wire a pinned tokenizer runner when a token-event API lands."
     }
   ]
 }

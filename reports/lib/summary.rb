@@ -74,6 +74,7 @@ module Reports
       render_html5lib(lines, latest)
       render_status_suite(lines, latest, "html5lib-encoding")
       render_status_suite(lines, latest, "html5lib-serializer")
+      render_status_suite(lines, latest, "html5lib-tokenizer")
       render_xsd(lines, latest)
       render_toml(lines, latest)
       render_yaml(lines, latest)
