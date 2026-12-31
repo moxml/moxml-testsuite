@@ -234,9 +234,9 @@
     "moxml-ruby": {
       "language": "ruby",
       "package": "moxml",
-      "pin": "0.6.95",
+      "pin": "0.6.97",
       "engines": {
-        "leptris": "1.10.31.0",
+        "leptris": "1.10.33.0",
         "yeptris": "0.6.124.0",
         "teptris": "0.3.42.0",
         "canon": "0.3.146"
@@ -245,7 +245,7 @@
     "moxml-rs": {
       "language": "rust",
       "crate": "moxml",
-      "pin": "0.1.23",
+      "pin": "0.1.26",
       "engines": {
         "yeptris": "0.6.126",
         "teptris": "0.3.42"

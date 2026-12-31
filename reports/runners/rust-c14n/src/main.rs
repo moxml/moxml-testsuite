@@ -20,7 +20,7 @@ use moxml::document::{Document, ParserPolicy};
 use moxml::xpath::{evaluate, XPathNode, XPathNodeKind};
 use serde::{Deserialize, Serialize};
 
-const IMPLEMENTATION_VERSION: &str = "0.1.23";
+const IMPLEMENTATION_VERSION: &str = "0.1.26";
 
 #[derive(Deserialize)]
 struct Manifest {

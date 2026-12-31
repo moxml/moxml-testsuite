@@ -14,7 +14,7 @@ use moxml::yaml::{Mapping, Number, Value};
 use serde::{Deserialize, Serialize};
 use serde_json::Value as Json;
 
-const IMPLEMENTATION_VERSION: &str = "0.1.23";
+const IMPLEMENTATION_VERSION: &str = "0.1.26";
 
 #[derive(Deserialize)]
 struct Manifest {
