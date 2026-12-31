@@ -136,6 +136,62 @@
         "strip_components": 0,
         "dir": "xmlconf"
       }
+    },
+    "xsd-1.1": {
+      "title": "W3C XML Schema Test Suite (XSD 1.1 test sets)",
+      "version": "xsdtests@7bc3365c652a322f3d762021b3879eb92dae7e30",
+      "url": "https://github.com/w3c/xsdtests/archive/7bc3365c652a322f3d762021b3879eb92dae7e30.tar.gz",
+      "sha256": "2aeff935632a3a13967fbe3d9a99a874de4bad7d9dde2987ac7adcc517b603ab",
+      "extract": {
+        "strip_components": 1,
+        "dir": "."
+      },
+      "test_sets": [
+        "ibmMeta",
+        "oracleMeta",
+        "saxonMeta"
+      ],
+      "note": "Optional suite: measured with native XSD 1.1 schema_version support; Rust runner landing follows moxml-rs 0.1.24."
+    },
+    "schematron": {
+      "title": "ISO Schematron conformance fixtures (Schematron/schematron-test XSpec expectations)",
+      "version": "schematron-test@efde643458073aa681b2dc4c3836b323af1da2ae",
+      "url": "https://github.com/Schematron/schematron-test/archive/efde643458073aa681b2dc4c3836b323af1da2ae.tar.gz",
+      "sha256": "e58d887de8505a0875144b1c0b6ed7bd87ad2f2ba77c51a5bee99b0994c09945",
+      "extract": {
+        "strip_components": 1,
+        "dir": "."
+      },
+      "note": "Optional suite: cases are parsed from the upstream XSpec expectations (universalTests.sch and universalTests-xslt2.sch); native Schematron is available in moxml-ruby main and in the next release. Rust runner is not wired yet."
+    },
+    "xpath-qt3": {
+      "title": "W3C QT3 XPath 3.1 test suite (function-library subset)",
+      "version": "qt3tests@201a6e466940cdfc727f4babfedcde5332b9f578",
+      "url": "https://github.com/w3c/qt3tests/archive/201a6e466940cdfc727f4babfedcde5332b9f578.tar.gz",
+      "sha256": "1b65f66069224fec92445f9d68f85df1f6cde3b75452f26bd4797d9006bd7b65",
+      "extract": {
+        "strip_components": 1,
+        "dir": "."
+      },
+      "note": "Optional suite: pinned representative subset — first 20 self-contained direct-assertion cases per selected fn file (no environments/dependencies). Complex QT3 environments, schema/variable dependencies and error-code assertions remain outside the subset."
+    },
+    "xslt": {
+      "title": "W3C XSLT 3.0 test suite (insn choose/element assert-xml subset)",
+      "version": "xslt30-test@fddf1cf920087e791f13315d68dfbe874d97dc56",
+      "url": "https://github.com/w3c/xslt30-test",
+      "commit": "fddf1cf920087e791f13315d68dfbe874d97dc56",
+      "fetch": {
+        "type": "git",
+        "depth": 1,
+        "paths": [
+          "tests/insn/choose",
+          "tests/insn/element"
+        ]
+      },
+      "extract": {
+        "dir": "."
+      },
+      "note": "Optional suite: pinned representative subset — single-stylesheet, single-source assert-xml cases from tests/insn/choose and tests/insn/element. Cases requiring packages, extra params, serialization options or error-code assertions remain outside the subset."
     }
   },
   "implementations": {
@@ -167,30 +223,6 @@
     }
   },
   "not_wired": [
-    {
-      "id": "xsd-1.1",
-      "title": "W3C XML Schema Test Suite \u2014 XSD 1.1 test sets (saxonMeta, ibmMeta, oracleMeta)",
-      "status": "not_yet_wired",
-      "reason": "XSD 1.1 features (assertions, CTA, conditional type assignment, 1.1 datatypes) are outside the XSD 1.0 processing model; the report covers the XSD 1.0 test sets only. XSD 1.1 feature work is tracked in moxml#916."
-    },
-    {
-      "id": "schematron",
-      "title": "ISO Schematron conformance suite (Schematron/schematron)",
-      "status": "not_yet_wired",
-      "reason": "A public conformance suite exists (Schematron/schematron conformance-xslt.txt), but the pinned moxml 0.6.95 / 0.1.23 releases ship no Schematron face; wire when the native Schematron validator lands."
-    },
-    {
-      "id": "xpath-qt3",
-      "title": "W3C XPath 3.1 / QT3 test suite",
-      "status": "not_yet_wired",
-      "reason": "The QT3 suite is large and targets XPath 3.1 with environment-dependent tests; the pinned runtimes expose XPath 1.0/2.0 subsets only. A pinned QT3 subset runner follows when full XPath 3.1 support lands."
-    },
-    {
-      "id": "xslt",
-      "title": "W3C XSLT test suite",
-      "status": "not_yet_wired",
-      "reason": "The W3C XSLT 2.0/3.0 test suite is not pinned and the pinned moxml 0.6.95 / 0.1.23 runtimes do not ship XSLT 2.0; wire when the XSLT track (moxml#919) lands."
-    },
     {
       "id": "xml-catalogs-xinclude",
       "title": "OASIS XML Catalogs 1.1 and W3C XInclude 1.0 test suites",

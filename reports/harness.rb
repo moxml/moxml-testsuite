@@ -38,6 +38,9 @@ require_relative "lib/dtd"
 require_relative "lib/html5lib"
 require_relative "lib/wpt_html_parsing"
 require_relative "lib/xsd"
+require_relative "lib/schematron"
+require_relative "lib/qt3"
+require_relative "lib/xslt"
 require_relative "lib/toml"
 require_relative "lib/yaml"
 require_relative "lib/json_tests"
@@ -63,6 +66,10 @@ module Reports
     %w[wpt-html-parsing moxml-rs] => { type: :cargo, bin: "rust-html5lib" },
     %w[xsd moxml-ruby] => { type: :ruby, script: "runners/ruby_xsd.rb" },
     %w[xsd moxml-rs] => { type: :cargo, bin: "rust-xsd" },
+    %w[xsd-1.1 moxml-ruby] => { type: :ruby, script: "runners/ruby_xsd.rb" },
+    %w[schematron moxml-ruby] => { type: :ruby, script: "runners/ruby_schematron.rb" },
+    %w[xpath-qt3 moxml-ruby] => { type: :ruby, script: "runners/ruby_qt3.rb" },
+    %w[xslt moxml-ruby] => { type: :ruby, script: "runners/ruby_xslt.rb" },
     %w[toml moxml-ruby] => { type: :ruby, script: "runners/ruby_toml.rb" },
     %w[toml moxml-rs] => { type: :cargo, bin: "rust-toml" },
     %w[yaml moxml-ruby] => { type: :ruby, script: "runners/ruby_yaml.rb" },
@@ -79,14 +86,17 @@ module Reports
 
   WIRED_SUITES = %w[
     xmlts html5lib-tree-construction wpt-html-parsing xsd toml yaml json json-jcs
-    c14n relaxng
+    c14n relaxng dtd-validation
   ].freeze
 
-  # The primary WPT HTML5 tree-construction suite is now part of the
-  # default report run. No optional suites remain; html5lib-tree-construction
-  # stays wired as the labelled legacy trend line.
-  OPTIONAL_SUITES = [].freeze
-  SELECTABLE_SUITES = WIRED_SUITES
+  # Suites wired and measured on demand while the default report pins
+  # the released runtimes that do not yet expose the required face
+  # (native Schematron lands in the next moxml-ruby release; XSD 1.1
+  # with schema_version lands with the same release). Once the pins
+  # advance they can move into WIRED_SUITES with committed baseline and
+  # thresholds entries.
+  OPTIONAL_SUITES = %w[xsd-1.1 schematron xpath-qt3 xslt].freeze
+  SELECTABLE_SUITES = (WIRED_SUITES + OPTIONAL_SUITES).freeze
 
   module_function
 
@@ -371,6 +381,34 @@ module Reports
         runner_manifest: manifest,
         payload: manifest
       }
+    when "xsd-1.1"
+      manifest = Xsd.manifest(suite_dir, entry.fetch("test_sets"), version: "1.1")
+      {
+        info: xsd_info(entry, manifest),
+        runner_manifest: manifest,
+        payload: manifest
+      }
+    when "schematron"
+      tests = Schematron.manifest(suite_dir)
+      {
+        info: Schematron.info(entry, tests),
+        runner_manifest: { "tests" => tests },
+        payload: tests
+      }
+    when "xpath-qt3"
+      tests = Qt3.manifest(suite_dir)
+      {
+        info: Qt3.info(entry, tests),
+        runner_manifest: { "tests" => tests },
+        payload: tests
+      }
+    when "xslt"
+      tests = Xslt.manifest(suite_dir)
+      {
+        info: Xslt.info(entry, tests),
+        runner_manifest: { "tests" => tests },
+        payload: tests
+      }
     when "toml"
       tests = Toml.manifest(suite_dir, entry)
       {
@@ -477,18 +515,17 @@ module Reports
     when "xmlts"
       Scoring.xmlts(suite[:payload], results)
     when "dtd-validation"
-      tests = Dtd.manifest(suite_dir)
-      {
-        info: Dtd.info(entry, tests),
-        runner_manifest: { "tests" => tests },
-        payload: tests
-      }
-    when "dtd-validation"
       Scoring.dtd(suite[:payload], results)
     when "html5lib-tree-construction", "wpt-html-parsing"
       Scoring.html5lib(suite[:payload], results)
-    when "xsd"
+    when "xsd", "xsd-1.1"
       Scoring.xsd(suite[:payload]["groups"], results)
+    when "schematron"
+      Scoring.schematron(suite[:payload], results)
+    when "xpath-qt3"
+      Scoring.qt3(suite[:payload], results)
+    when "xslt"
+      Scoring.xslt(suite[:payload], results)
     when "toml"
       Scoring.toml(suite[:payload], results)
     when "yaml"
@@ -573,7 +610,9 @@ module Reports
       "skipped_groups" => manifest.fetch("skipped_groups").length,
       "skipped_group_ids" => manifest.fetch("skipped_groups"),
       "missing_files" => missing_schema + missing_instances
-    }
+    }.tap do |info|
+      info["schema_version"] = manifest["schema_version"] if manifest["schema_version"] == "1.1"
+    end
   end
 
   # Deep merge for runtime metadata: successive runners report engine

@@ -728,6 +728,75 @@ module Reports
       )
     end
 
+    # ISO Schematron conformance fixture expectations derived from the
+    # official Schematron/schematron-test XSpec files: each XSpec
+    # expectation (assert/report raised or not raised) is one case with
+    # the expected finding id.
+    def schematron(manifest, results)
+      status_suite_result(
+        manifest, results,
+        group_of: ->(test) { test["category"] },
+        extra_groups_of: ->(test) { [test["expectation"]] },
+        by_kind: {
+          "assert" => "expected assert not raised",
+          "report" => "expected report not raised",
+          "not-assert" => "unexpected assert raised",
+          "not-report" => "unexpected report raised"
+        },
+        scoring: {
+          "method" => "ISO Schematron assertion/report expectation",
+          "notes" => "each case is one XSpec expectation from the pinned " \
+                     "Schematron/schematron-test fixtures: assert/report must " \
+                     "appear as a failed-assert/successful-report finding with " \
+                     "the expected id; not-assert/not-report must not appear."
+        }
+      )
+    end
+
+    # W3C QT3 XPath 3.1 function-library subset: self-contained direct
+    # assertions are compared by value (assert-eq/assert-true/false/
+    # assert-string-value).
+    def qt3(manifest, results)
+      status_suite_result(
+        manifest, results,
+        group_of: ->(test) { test["category"] },
+        extra_groups_of: ->(test) { [test["expectation"]] },
+        by_kind: {
+          "assert-eq" => "assert-eq mismatch",
+          "assert-true" => "assert-true mismatch",
+          "assert-false" => "assert-false mismatch",
+          "assert-string-value" => "assert-string-value mismatch"
+        },
+        scoring: {
+          "method" => "XPath 3.1 expression evaluation value equality",
+          "notes" => "each case evaluates a self-contained QT3 fn-file " \
+                     "expression through the XPath 2.0/3.1 lane and compares " \
+                     "the result with the catalog's direct assertion " \
+                     "(assert-eq/assert-true/assert-false/assert-string-value). " \
+                     "Cases with environments, dependencies or complex " \
+                     "result assertions are outside this subset."
+        }
+      )
+    end
+
+    # W3C XSLT 3.0 test-set subset: stylesheet applied to source document
+    # must produce XML equivalent to the catalog's assert-xml result.
+    def xslt(manifest, results)
+      status_suite_result(
+        manifest, results,
+        group_of: ->(test) { test["category"] },
+        by_kind: { "assert-xml" => "assert-xml mismatch" },
+        scoring: {
+          "method" => "XSLT assert-xml equivalence",
+          "notes" => "each case compiles and applies the catalog stylesheet " \
+                     "to its source document and compares the serialized result " \
+                     "with the assert-xml expectation (canonical XML equality). " \
+                     "Single-stylesheet, single-source assert-xml cases from the " \
+                     "pinned test-set subset only."
+        }
+      )
+    end
+
     # RELAX NG suite: valid instances must validate, invalid instances
     # must be rejected, schema_error instances require the schema to be
     # rejected at compile time.
