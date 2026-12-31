@@ -35,11 +35,12 @@ def error_text(errors)
   first.respond_to?(:message) ? first.message.to_s : first.to_s
 end
 
-def compile_schema(context, paths)
+def compile_schema(context, paths, schema_version = "1.0")
+  kwargs = schema_version == "1.1" ? { schema_version: "1.1" } : {}
   if paths.length == 1
-    context.xsd_file(paths[0])
+    context.xsd_file(paths[0], **kwargs)
   else
-    context.xsd_set(*paths)
+    context.xsd_set(*paths, **kwargs)
   end
 end
 
@@ -47,6 +48,14 @@ manifest_path, out_path = ARGV
 abort "usage: ruby_xsd.rb <manifest.json> <out.json>" unless manifest_path && out_path
 
 manifest = JSON.parse(File.read(manifest_path))
+schema_version = manifest["schema_version"] || "1.0"
+if schema_version == "1.1" && ENV["MOXML_XSD11_ENABLE_GC"] != "1"
+  # Workaround for leptris/leptris#2630: GC finalizers calling
+  # leptris_xsd_free abort after compiling a sequence of XSD 1.1 schemas.
+  # The runner is a short-lived process; the caller can re-enable GC via
+  # MOXML_XSD11_ENABLE_GC=1 once the engine fix lands.
+  GC.disable
+end
 context = Moxml.new
 results = []
 
@@ -70,7 +79,7 @@ manifest.fetch("groups").each do |group|
   end
 
   if expected.nil?
-    results << row(schema_test["id"], "schema", "not_scored", "no XSD 1.0 expectation in catalog")
+    results << row(schema_test["id"], "schema", "not_scored", "no XSD #{schema_version} expectation in catalog")
     group.fetch("instances").each do |instance|
       results << row(instance["id"], "instance", "not_scored", "schema expectation not applicable")
     end
@@ -79,7 +88,7 @@ manifest.fetch("groups").each do |group|
 
   if expected == "invalid"
     begin
-      compile_schema(context, paths)
+      compile_schema(context, paths, schema_version)
       results << row(schema_test["id"], "schema", "fail", "schema unexpectedly accepted")
     rescue StandardError
       results << row(schema_test["id"], "schema", "pass")
@@ -87,14 +96,14 @@ manifest.fetch("groups").each do |group|
     group.fetch("instances").each do |instance|
       results << row(
         instance["id"], "instance", "not_applicable",
-        "schema expected invalid under XSD 1.0"
+        "schema expected invalid under XSD #{schema_version}"
       )
     end
     next
   end
 
   begin
-    schema = compile_schema(context, paths)
+    schema = compile_schema(context, paths, schema_version)
     results << row(schema_test["id"], "schema", "pass")
   rescue StandardError => e
     reason = "schema compile failed: #{e.class}: #{e.message}"
@@ -121,7 +130,7 @@ manifest.fetch("groups").each do |group|
       next
     end
     if instance["expected"].nil?
-      results << row(instance["id"], "instance", "not_scored", "no XSD 1.0 expectation in catalog")
+      results << row(instance["id"], "instance", "not_scored", "no XSD #{schema_version} expectation in catalog")
       next
     end
 
@@ -162,3 +171,9 @@ payload = {
 }
 
 File.write(out_path, "#{JSON.pretty_generate(payload)}\n")
+if schema_version == "1.1" && ENV["MOXML_XSD11_ENABLE_GC"] != "1"
+  # Skip Ruby's at-exit finalizers while leptris/leptris#2630 is open.
+  STDOUT.flush
+  STDERR.flush
+  exit!(0)
+end

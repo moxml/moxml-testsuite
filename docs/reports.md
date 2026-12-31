@@ -17,8 +17,8 @@ Both are written by `reports/harness.rb` — do not edit them by hand.
 | `reports/suites.json` | Pinned suite sources (URL/tarball + SHA-256, or git repo + commit + content digest), implementation pins (moxml version + runtime engine pins), not-wired list. |
 | `reports/thresholds.json` | Per-suite regression-gate thresholds: pass-rate floors per implementation, targets, and the allowed max pass-rate drop. |
 | `reports/harness.rb` | Downloads/verifies suites, runs the wired runners, scores results, writes `latest.json` + summary + full failing-case sets, and appends a dated snapshot to `history.json`. |
-| `reports/lib/` | Suite catalog resolvers (`xmlts.rb`, `html5lib.rb`, `wpt_html_parsing.rb`, `xsd.rb`, `toml.rb`, `yaml.rb`, `json_tests.rb`, `c14n.rb`, `relaxng.rb`), cache, scoring, summary renderer, history store. |
-| `reports/runners/` | Ruby runners (`ruby_*.rb`) and the Rust workspace (`rust-xmlts`, `rust-html5lib`, `rust-xsd`, `rust-toml`, `rust-yaml`, `rust-json`, `rust-json-jcs`, `rust-c14n`, `rust-relaxng`) depending on crates.io `moxml = "=0.1.23"` and `canon-rs = "=0.1.4"`. |
+| `reports/lib/` | Suite catalog resolvers (`xmlts.rb`, `html5lib.rb`, `wpt_html_parsing.rb`, `dtd.rb`, `xsd.rb`, `schematron.rb`, `qt3.rb`, `xslt.rb`, `toml.rb`, `yaml.rb`, `json_tests.rb`, `c14n.rb`, `relaxng.rb`), cache, scoring, summary renderer, history store. |
+| `reports/runners/` | Ruby runners (`ruby_*.rb`, including `ruby_dtd.rb`, `ruby_schematron.rb`, `ruby_qt3.rb`, `ruby_xslt.rb`) and the Rust workspace (`rust-xmlts`, `rust-html5lib`, `rust-xsd`, `rust-toml`, `rust-yaml`, `rust-json`, `rust-json-jcs`, `rust-c14n`, `rust-relaxng`) depending on crates.io `moxml = "=0.1.23"` and `canon-rs = "=0.1.4"`. |
 | `reports/latest.json` | Machine-readable report, schema version 1: suite metadata, per-implementation metrics, failure buckets, breakdown, scoring notes, embedded thresholds, bounded failure samples. |
 | `reports/baseline.json` | Committed regression baseline: pass counts, scored/total counts, and the full failing-case allowlist. |
 | `reports/history.json` | Dated report snapshots (commit, runtime/engine versions, per-suite pass counts and pass rates) for trend rendering. |
@@ -44,6 +44,11 @@ content digest over the checked-out files), and never committed.
 | `json-jcs` | RFC 8785 JCS test vectors | `json-canonicalization@32a48195b9b20fe67b1795e39e4509f14d860b45`, sha256 `98240864…452cae` |
 | `c14n` | W3C C14N / Exc-C14N / C14N 1.1 known-answer vectors | `libxml2@83ef3a465137a5cbddd9a41a3f426ffb105d6510`, sha256 `51e136be…341040` |
 | `relaxng` | RELAX NG validation test suite | `libxml2@83ef3a465137a5cbddd9a41a3f426ffb105d6510`, sha256 `51e136be…341040` |
+| `dtd-validation` | W3C XMLTS DTD validation corpus | `xmlts20130923.tar.gz`, sha256 `9b61db9f…cf6fc1f` |
+| `xsd-1.1` (optional) | W3C XML Schema Test Suite, XSD 1.1 sets (`ibmMeta`, `oracleMeta`, `saxonMeta`) | `xsdtests@7bc3365c652a322f3d762021b3879eb92dae7e30`, sha256 `2aeff935…b603ab` |
+| `schematron` (optional) | Schematron/schematron-test XSpec expectations | `schematron-test@efde643458073aa681b2dc4c3836b323af1da2ae`, sha256 `e58d887d…c09945` |
+| `xpath-qt3` (optional) | W3C QT3 XPath 3.1 function-library subset | `qt3tests@201a6e466940cdfc727f4babfedcde5332b9f578`, sha256 `1b65f660…bd7b65` |
+| `xslt` (optional) | W3C XSLT 3.0 `tests/insn/choose` + `tests/insn/element` assert-xml subset | `xslt30-test@fddf1cf920087e791f13315d68dfbe874d97dc56`, shallow sparse fetch |
 
 Notes on the sources:
 
@@ -139,6 +144,10 @@ Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
 | html5lib tree-construction | yes (`Context#parse_html` / `parse_html_fragment`) | yes (`Document::parse_html` / `parse_html_fragment_with_options`) |
 | wpt-html-parsing tree-construction | yes (same runner as html5lib) | yes (same runner as html5lib) |
 | XSD 1.0 | yes (`Context#xsd_file` / `#xsd_set` + `Schema#validate`) | yes (`Schema::compile_file` / `compile_set` + `Schema::validate`) |
+| XSD 1.1 (optional) | yes (`Context#xsd_file`/`#xsd_set` with `schema_version: "1.1"`) | runner not wired yet (requires 0.1.24 `compile_file_with_version`) |
+| ISO Schematron (optional) | yes (`Context#schematron_file` + `Schema#validate`, main/next release) | runner not wired yet (native face exists; runner pending) |
+| XPath 3.1 QT3 subset (optional) | yes (`Moxml::XPath2`) | runner not wired yet |
+| XSLT 3.0 subset (optional) | yes (`Context#xslt_file` + `Stylesheet#apply_to_string`) | runner not wired yet |
 | TOML 1.0 | yes (`Teptris::TOML.load(..., strict: :toml_1_0)`) | yes (`teptris::Document::parse_with(..., LoadOptions::strict_toml_1_0(true))`) |
 | YAML 1.2 | yes (`Yeptris::Document.parse(..., schema: :core_12)`) | yes (`moxml::yeptris::parse_stream`) |
 | JSON (RFC 8259) | yes (`Yeptris::JSON.load`) | yes (`moxml::json::parse`) |
@@ -206,7 +215,49 @@ Every suite's rules live in `reports/lib/scoring.rb`:
   expectation; instances of a schema expected invalid under XSD 1.0 are
   reported as `not_applicable`. Groups without a `schemaTest` and schema
   tests with no XSD 1.0 expectation are reported as `not_scored`. XSD
-  1.1-only groups (`version="1.1"`) are skipped.
+  1.1-only groups (`version="1.1"`) are skipped by the XSD 1.0 suite and are
+  covered by the optional `xsd-1.1` suite (`version: "1.1"` manifest,
+  expected validity selected by the group's version/profile token, including
+  Saxon's `full-xpath-in-CTA` profile).
+- **XSD 1.1 (optional) — same schema/instance scoring as XSD 1.0.** Selected
+  by the catalog's `@version` metadata (nil, `1.1`, or `full-xpath-in-CTA`)
+  and `@expected` version/profile; uses `schema_version: "1.1"`. The Ruby
+  runner disables GC and skips at-exit finalizers while leptris/leptris#2630
+  (SIGABRT in `leptris_xsd_free` across a sequence of XSD 1.1 schemas) is
+  open; set `MOXML_XSD11_ENABLE_GC=1` to measure with GC enabled once fixed.
+  First measured baseline (moxml-ruby main 0.6.96 + leptris 1.10.31.0):
+  1714/2319 scored (73.91%) — schema 789/1028, instances 925/1291; failures
+  include facade XSD 1.0-only structural constraints rejecting valid XSD 1.1
+  constructs and XSD 1.1 engine gaps. The Rust runner needs
+  `compile_file_with_version` (0.1.24) and is not wired yet.
+- **Schematron (optional) — XSpec expectation agreement.** The manifest is
+  derived from the official `Schematron/schematron-test` XSpec files
+  (`universalTests.xspec`, `universalTests-xslt2.xspec`): every
+  `expect-assert`/`expect-report`/`expect-not-assert`/`expect-not-report`
+  becomes a case with the expected finding id. The runner compiles the
+  schema once, validates the context document, and checks failed-assert /
+  successful-report ids. First measured baseline (moxml-ruby main 0.6.96 +
+  leptris 1.10.31.0 native Schematron): 20/20 (100%) across both query
+  bindings (`xslt`, `xslt2`). Rust runner not wired yet.
+- **XPath QT3 subset (optional) — value equality against catalog assertions.**
+  Manifest selects the first 20 self-contained direct-assertion cases per
+  selected `fn` test file (no environment, no dependency; assert-eq /
+  assert-true / assert-false / assert-string-value only). For `assert-eq` the
+  expected expression is evaluated in the same context and compared
+  semantically (numeric tolerance, booleans, strings). First measured
+  baseline (moxml-ruby main 0.6.96): 275/280 (98.21%); the five failures are
+  xs:double-to-string formatting (`E+308` vs canonical `E308`) in
+  `concat.xml`. Complex env/variable/error-code QT3 cases remain outside the
+  subset.
+- **XSLT 3.0 subset (optional) — assert-xml equivalence.** Manifest selects
+  single-stylesheet, single-source `assert-xml` cases from pinned
+  `tests/insn/choose` and `tests/insn/element`; the result is parsed and
+  canonicalized against the expected XML. First measured baseline (moxml-ruby
+  main 0.6.96): 50/64 scored (78.12%) — choose 42/43, element 8/21; failures
+  expose `xsl:where-populated` (XSLT 3.0) support, `xpath-default-namespace`
+  on choose, non-`xsl:` instruction namespace prefix handling, base-URI
+  resolution and element/namespace tests. Cases requiring packages, params,
+  serialization options or error codes remain outside the subset.
 - **TOML 1.0 — parsed value equality + validity.** A valid document passes
   when it parses under the engine's strict TOML 1.0 grammar and the parsed
   value equals the toml-test typed-JSON wire value, compared semantically
@@ -373,18 +424,48 @@ for methodology, prerequisites, and limitations. Python `moxml-py` and
 TypeScript `@moxml/moxml` rows are not yet wired and are reported via
 `not_measured` when absent.
 
+## Optional suites
+
+These suites are wired and selectable via `--suites` but are not part of the
+default report while `reports/suites.json` pins the released runtimes that do
+not yet expose the required faces (native Schematron and `schema_version:
+"1.1"` land in the next moxml-ruby release; XSD 1.1 Rust runner follows
+moxml-rs 0.1.24). They therefore have no committed `baseline.json` or
+`thresholds.json` entry yet; measured baselines on current reference main are
+recorded below and should be re-measured and wired into the default report
+when the pins advance.
+
+```bash
+MOXML_PATH=/path/to/moxml-ruby ruby reports/harness.rb \
+  --suites schematron,xpath-qt3,xslt,xsd-1.1 \
+  --cache /path/to/cache --out /tmp/optional-latest.json \
+  --summary /tmp/optional-README.md --full-out /tmp/optional-full.json --no-history
+```
+
+Measured reference baseline (moxml-ruby main source 0.6.96, leptris
+1.10.31.0 pinned): Schematron 20/20 (100%); XPath QT3 subset 275/280
+(98.21%); XSLT 3.0 subset 50/64 (78.12%); XSD 1.1 1714/2319 (73.91%,
+schema 789/1028, instances 925/1291). The XSD 1.1 runner applies a
+documented GC/exit workaround for leptris/leptris#2630. The same snapshot
+is stored machine-readably in `reports/optional-baseline.json` (with
+suggested floors and failing-id allowlists) so it can be merged into
+`baseline.json`/`thresholds.json` once the pinned release exposes the
+faces and the suites move into `WIRED_SUITES`.
+
 ## Not yet wired
 
 These suites are deliberately listed in `latest.json` and the summary with
 `status: not_yet_wired` and a reason; no results are fabricated for them:
 
-- W3C XML Schema Test Suite XSD 1.1 contributor sets (`saxonMeta`,
-  `ibmMeta`, `oracleMeta`) — XSD 1.1 feature work is tracked in moxml#916;
-- ISO Schematron conformance suite (`Schematron/schematron`) — the pinned
-  releases ship no Schematron face;
-- W3C XPath 3.1 / QT3 test suite — the pinned runtimes expose XPath
-  1.0/2.0 subsets only;
-- W3C XSLT test suite — XSLT 2.0/3.0 is not in the pinned runtimes;
+- Full W3C XSD 1.1 suite in the default report / Rust XSD 1.1 lane — wired
+  as optional pending a pinned release and leptris/leptris#2630;
+- Full ISO Schematron conformance (`Schematron/schematron` conformance log) —
+  a pinned representative XSpec subset is wired as optional;
+- Full W3C XPath 3.1 QT3 suite — a pinned self-contained function-library
+  subset is wired as optional; environments, schema/variable dependencies
+  and error-code assertions remain outside the subset;
+- Full W3C XSLT 3.0 test suite — a pinned `choose`/`element` assert-xml
+  subset is wired as optional;
 - OASIS XML Catalogs 1.1 and W3C XInclude 1.0 test suites — not implemented
   in the pinned runtimes;
 - W3C XML Signature interoperability vectors;

@@ -5,11 +5,18 @@ require "rexml/document"
 module Reports
   # Resolves the W3C XML Schema Test Suite catalogs (suite.xml ->
   # .testSet -> testGroup -> schemaTest/instanceTest) for the configured
-  # XSD 1.0 contributor directories.
+  # contributor directories, filtered to the requested XSD version
+  # (1.0 or 1.1) using the catalog's group/expected version metadata.
   module Xsd
+    SUPPORTED_VERSIONS = %w[1.0 1.1].freeze
+
     module_function
 
-    def manifest(suite_dir, test_set_dirs)
+    def manifest(suite_dir, test_set_dirs, version: "1.0")
+      version = version.to_s
+      unless SUPPORTED_VERSIONS.include?(version)
+        raise ArgumentError, "unsupported XSD version #{version.inspect}"
+      end
       refs = test_set_refs(suite_dir, test_set_dirs)
       groups = []
       ids = []
@@ -27,13 +34,17 @@ module Reports
           next unless group.name == "testGroup"
 
           group_name = group.attributes["name"]
-          if group_skipped_for_xsd10?(group)
+          group_version = group.attributes["version"]
+          if group_skipped_for_xsd?(group, version)
             skipped_groups << "#{ref}:#{group_name}"
             next
           end
 
           schema_tests = children(group, "schemaTest")
-          schema_test = build_schema_test(ref, group_name, schema_tests.first, base_dir)
+          schema_test = build_schema_test(
+            ref, group_name, schema_tests.first, base_dir,
+            version: version, group_version: group_version
+          )
           ids << schema_test["id"] if schema_test
 
           instances = children(group, "instanceTest").each_with_index.map do |inst, index|
@@ -44,7 +55,9 @@ module Reports
               "id" => "#{ref}:#{group_name}:#{name}",
               "path" => path,
               "exists" => !path.nil? && File.file?(path),
-              "expected" => expected_validity(inst)
+              "expected" => expected_validity(
+                inst, version: version, group_version: group_version
+              )
             }
           end
           ids.concat(instances.map { |i| i["id"] })
@@ -63,6 +76,7 @@ module Reports
       end
 
       {
+        "schema_version" => version,
         "test_sets" => refs,
         "skipped_groups" => skipped_groups,
         "groups" => groups
@@ -79,14 +93,24 @@ module Reports
       refs.select { |ref| allowed_dirs.include?(ref.split("/").first) }
     end
 
-    def group_skipped_for_xsd10?(group)
-      version = group.attributes["version"]
-      return false if version.nil?
+    # A testGroup's @version lists the schema versions it targets
+    # (e.g. "1.0", "1.1", "1.0 1.1"). Saxon's CTA groups use the
+    # profile tokens full-xpath-in-CTA / restricted-xpath-in-CTA; those
+    # are XSD 1.1 groups using the full XPath subset profile.
+    def group_skipped_for_xsd?(group, version)
+      group_version = group.attributes["version"]
+      return false if group_version.nil? || group_version.empty?
 
-      !version.split.include?("1.0")
+      tokens = group_version.split
+      if version == "1.1"
+        !(tokens.include?("1.1") || tokens.include?("full-xpath-in-CTA"))
+      else
+        !tokens.include?("1.0")
+      end
     end
 
-    def build_schema_test(ref, group_name, schema_test, base_dir)
+    def build_schema_test(ref, group_name, schema_test, base_dir,
+                          version: "1.0", group_version: nil)
       return nil if schema_test.nil?
 
       name = schema_test.attributes["name"] || "schema"
@@ -98,7 +122,9 @@ module Reports
         "id" => "#{ref}:#{group_name}:#{name}",
         "paths" => paths,
         "exists" => paths.all? { |path| path && File.file?(path) },
-        "expected" => expected_validity(schema_test)
+        "expected" => expected_validity(
+          schema_test, version: version, group_version: group_version
+        )
       }
     end
 
@@ -112,13 +138,25 @@ module Reports
     end
 
     # The suite can carry version-specific expectations: valid under
-    # XSD 1.1 and invalid under 1.0. Pick the entry that applies to 1.0
-    # (an entry with no version applies to both).
-    def expected_validity(element)
+    # XSD 1.1 and invalid under 1.0. Pick the entry that applies to the
+    # requested version (an entry with no version applies to all).
+    # CTA groups carry profile-specific expectations keyed by the group
+    # profile token (full-xpath-in-CTA / restricted-xpath-in-CTA).
+    def expected_validity(element, version: "1.0", group_version: nil)
+      profile = group_version.to_s.split.find do |token|
+        token == "full-xpath-in-CTA" || token == "restricted-xpath-in-CTA"
+      end
       expectations = children(element, "expected")
       chosen = expectations.find do |expected|
-        version = expected.attributes["version"]
-        version.nil? || version.split.include?("1.0")
+        expected_version = expected.attributes["version"]
+        next true if expected_version.nil? || expected_version.empty?
+
+        tokens = expected_version.split
+        if version == "1.1" && profile
+          tokens.include?(profile)
+        else
+          tokens.include?(version)
+        end
       end
       return nil if chosen.nil?
 
