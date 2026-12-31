@@ -32,6 +32,30 @@ def namespace_prefix(namespace)
   NAMESPACE_PREFIXES[uri]
 end
 
+XML_ADJUSTED_ATTRS = %w[lang space].freeze
+XLINK_ADJUSTED_ATTRS = %w[actuate arcrole href role show title type].freeze
+
+def adjusted_foreign_attr_name(attr, qualified)
+  local = attr.name.to_s
+  attr_prefix = namespace_prefix(attr.namespace)
+  if attr_prefix == "xml"
+    return XML_ADJUSTED_ATTRS.include?(local) ? "xml #{local}" : qualified
+  elsif attr_prefix == "xlink"
+    return XLINK_ADJUSTED_ATTRS.include?(local) ? "xlink #{local}" : qualified
+  elsif attr_prefix
+    return "#{attr_prefix} #{local}"
+  end
+  if (m = qualified.match(/\A(xlink|xml|xmlns):(.+)\z/))
+    if m[1] == "xml"
+      return XML_ADJUSTED_ATTRS.include?(m[2]) ? "xml #{m[2]}" : qualified
+    elsif m[1] == "xlink"
+      return XLINK_ADJUSTED_ATTRS.include?(m[2]) ? "xlink #{m[2]}" : qualified
+    end
+    return "#{m[1]} #{m[2]}"
+  end
+  qualified
+end
+
 def serialize_node(node, level, out)
   pad = " " * level
   case node.node_type
@@ -51,17 +75,11 @@ def serialize_node(node, level, out)
     out << "#{pad}<#{tag}>"
     foreign = node.namespace && namespace_prefix(node.namespace)
     attributes = node.attributes.map do |attr|
+      qualified = attr.qualified_name.to_s
       attr_name = if foreign
-                    attr_prefix = namespace_prefix(attr.namespace)
-                    if attr_prefix
-                      "#{attr_prefix} #{attr.name}"
-                    elsif (m = attr.qualified_name.to_s.match(/\A(xlink|xml|xmlns):(.+)\z/))
-                      "#{m[1]} #{m[2]}"
-                    else
-                      attr.qualified_name.to_s
-                    end
+                    adjusted_foreign_attr_name(attr, qualified)
                   else
-                    attr.qualified_name.to_s
+                    qualified
                   end
       [attr_name, attr.value.to_s]
     end
