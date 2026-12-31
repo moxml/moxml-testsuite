@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "generated_at": "2026-12-31T17:17:22Z",
-  "note": "Optional XML/HTML conformance suites measured on moxml-ruby main source 0.6.96 with pinned leptris 1.10.31.0; move these suites into WIRED_SUITES and merge entries into baseline.json/thresholds.json after the pinned release exposes the required faces.",
+  "note": "Optional XML/HTML conformance suites measured on moxml-ruby main source 0.6.96 with pinned leptris 1.10.31.0; move these suites into WIRED_SUITES and merge entries into baseline.json/thresholds.json after the pinned release exposes the required faces. moxml-rs tokenizer vectors measured on moxml-rs source 0.1.25 (7036/7036; pending crates release pin).",
   "implementations": {
     "moxml-ruby": {
       "version": "0.6.96",
@@ -691,6 +691,20 @@
           "allowed_failures": [],
           "note": "html5lib-tests serializer/*.test token streams (core, options, whitespace, injectmeta, optionaltags); secondary xhtml expected variants not scored."
         },
+        "html5lib-tokenizer": {
+          "total": 7036,
+          "scored": 7036,
+          "passed": 7036,
+          "failed": 0,
+          "pass_rate": 1.0,
+          "allowed_failures": [],
+          "note": "html5lib-tests tokenizer/*.test run once per initial state (7036 state runs across 14 files, including xmlViolation coercion vectors and doubleEscaped fixtures); exact token-stream match."
+        }
+      }
+    },
+    "moxml-rs": {
+      "version": "0.1.25",
+      "suites": {
         "html5lib-tokenizer": {
           "total": 7036,
           "scored": 7036,

@@ -877,6 +877,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "rust-tokenizer"
+version = "0.1.0"
+dependencies = [
+ "moxml",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "rust-toml"
 version = "0.1.0"
 dependencies = [

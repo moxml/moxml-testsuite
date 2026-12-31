@@ -70,6 +70,7 @@ module Reports
     %w[html5lib-encoding moxml-ruby] => { type: :ruby, script: "runners/ruby_html_encoding.rb" },
     %w[html5lib-serializer moxml-ruby] => { type: :ruby, script: "runners/ruby_html_serializer.rb" },
     %w[html5lib-tokenizer moxml-ruby] => { type: :ruby, script: "runners/ruby_html_tokenizer.rb" },
+    %w[html5lib-tokenizer moxml-rs] => { type: :cargo, bin: "rust-tokenizer" },
     %w[xsd moxml-ruby] => { type: :ruby, script: "runners/ruby_xsd.rb" },
     %w[xsd moxml-rs] => { type: :cargo, bin: "rust-xsd" },
     %w[xsd-1.1 moxml-ruby] => { type: :ruby, script: "runners/ruby_xsd.rb" },

@@ -51,7 +51,7 @@ content digest over the checked-out files), and never committed.
 | `xslt` (optional) | W3C XSLT 3.0 `tests/insn/choose` + `tests/insn/element` assert-xml subset | `xslt30-test@fddf1cf920087e791f13315d68dfbe874d97dc56`, shallow sparse fetch |
 | `html5lib-encoding` (optional) | html5lib-tests HTML encoding sniffing (`encoding/*.dat`) via `Moxml::HtmlEncoding.sniff` (BOM > transport > 1024-byte meta prescan > windows-1252) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
 | `html5lib-serializer` (optional) | html5lib-tests token-stream serializer (`serializer/*.test`: core, options, whitespace, injectmeta, optionaltags) via `Moxml::HtmlSerializer.serialize` | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
-| `html5lib-tokenizer` (optional) | html5lib-tests tokenizer (`tokenizer/*.test`: entities, numericEntities, test1-4, domjs, contentModelFlags, escapeFlag, unicodeChars, xmlViolation) via `Moxml::HtmlTokenizer.tokenize` | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
+| `html5lib-tokenizer` (optional) | html5lib-tests tokenizer (`tokenizer/*.test`: entities, numericEntities, test1-4, domjs, contentModelFlags, escapeFlag, unicodeChars, xmlViolation) via `Moxml::HtmlTokenizer.tokenize` (Ruby) and `moxml::html_tokenizer::tokenize` (Rust) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
 
 Notes on the sources:
 
@@ -156,7 +156,7 @@ Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
 | XSLT 3.0 subset (optional) | yes (`Context#xslt_file` + `Stylesheet#apply_to_string`) | runner not wired yet |
 | HTML encoding sniffing (optional) | yes (`Moxml::HtmlEncoding.sniff` / `.decode`, byte-oriented BOM/meta prescan) | not yet exposed |
 | HTML token-stream serializer (optional) | yes (`Moxml::HtmlSerializer.serialize`, html5lib options + optional-tag/whitespace/meta filters) | not yet exposed |
-| HTML tokenizer events (optional) | yes (`Moxml::HtmlTokenizer.tokenize`, WHATWG states + html5lib token shapes; 7036/7036 vectors) | not yet exposed |
+| HTML tokenizer events (optional) | yes (`Moxml::HtmlTokenizer.tokenize`, WHATWG states + html5lib token shapes; 7036/7036 vectors) | yes (`moxml::html_tokenizer::tokenize`, WHATWG states + html5lib token shapes; 7036/7036 vectors) |
 | TOML 1.0 | yes (`Teptris::TOML.load(..., strict: :toml_1_0)`) | yes (`teptris::Document::parse_with(..., LoadOptions::strict_toml_1_0(true))`) |
 | YAML 1.2 | yes (`Yeptris::Document.parse(..., schema: :core_12)`) | yes (`moxml::yeptris::parse_stream`) |
 | JSON (RFC 8259) | yes (`Yeptris::JSON.load`) | yes (`moxml::json::parse`) |
