@@ -42,6 +42,18 @@
         "dir": "html/syntax/parsing/resources"
       }
     },
+    "html5lib-encoding": {
+      "title": "html5lib HTML encoding-sniffing suite (encoding/*.dat)",
+      "role": "primary",
+      "note": "Pinned html5lib-tests encoding vectors, wired against moxml-ruby's byte-oriented Moxml::HtmlEncoding.sniff (BOM > transport > 1024-byte meta prescan > windows-1252 default). Seven legacy vectors expect detection of a meta tag past the 1024-byte prescan limit; WHATWG and html5lib 1.1 return the default there and are recorded as known failures.",
+      "version": "html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9",
+      "url": "https://github.com/html5lib/html5lib-tests/archive/9329e64694e7835d0dcff9811e22856ef6ad16f9.tar.gz",
+      "sha256": "37d2a0619856234e0631cfb08cf77f32420cba07ad4f3b3871ea991126cc5b57",
+      "extract": {
+        "strip_components": 1,
+        "dir": "encoding"
+      }
+    },
     "xsd": {
       "title": "W3C XML Schema Test Suite (XSD 1.0 test sets)",
       "version": "xsdtests@7bc3365c652a322f3d762021b3879eb92dae7e30",
@@ -239,19 +251,13 @@
       "id": "wpt-html-tokenizer",
       "title": "HTML tokenizer test suite (html5lib-tests tokenizer/*.test)",
       "status": "not_yet_wired",
-      "reason": "Investigated at the pinned WPT commit 2d0609126d9c957eb411405e1efe136d0d3fe338: web-platform-tests html/ has no tokenizer .dat/.test vector suite (html/syntax/parsing/resources is tree construction only). The tokenizer vectors remain in html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9 under tokenizer/*.test (13 files). The moxml runtimes expose no tokenizer event API yet; wire a pinned tokenizer runner when one lands."
-    },
-    {
-      "id": "wpt-html-encoding",
-      "title": "HTML encoding sniffing / decoding suite",
-      "status": "not_yet_wired",
-      "reason": "Investigated at the pinned WPT commit: WPT html/syntax/charset and html/syntax/parsing-html-fragments are browser DOM/JS tests (not standalone vector suites), and WPT encoding/ tests the Encoding Standard browser API. The only standalone HTML encoding vectors are html5lib-tests encoding/*.dat (pinned html5lib commit), which require an encoding-sniffing entry point; the moxml parse_html faces take decoded strings. Wire when byte-oriented encoding sniffing is exposed."
+      "reason": "Investigated at the pinned WPT commit 2d0609126d9c957eb411405e1efe136d0d3fe338: web-platform-tests html/ has no tokenizer .dat/.test vector suite (html/syntax/parsing/resources is tree construction only). The tokenizer vectors remain in html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9 under tokenizer/*.test (13 files). The moxml runtimes expose no standalone tokenizer event API yet (the leptris HTML tokenizer is fused into tree construction); wire a pinned tokenizer runner when a token-event API lands."
     },
     {
       "id": "wpt-html-serializer",
       "title": "HTML fragment serialization suite",
       "status": "not_yet_wired",
-      "reason": "Investigated at the pinned WPT commit: WPT html/syntax/serializing-html-fragments contains browser DOM tests (JS harness + innerHTML/outerHTML expectations), not standalone vector fixtures. The standalone serializer vectors remain in html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9 under serializer/*.test (230 tests), but their inputs are token streams and moxml exposes no tokenizer-to-tree serializer input API. Wire a pinned serializer runner when the token-stream/serializer API lands."
+      "reason": "Investigated at the pinned WPT commit: WPT html/syntax/serializing-html-fragments contains browser DOM tests (JS harness + innerHTML/outerHTML expectations), not standalone vector fixtures. The standalone serializer vectors remain in html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9 under serializer/*.test (230 tests), but their inputs are token streams and moxml exposes no token-stream serializer input API yet; wire a pinned serializer runner when that API lands."
     }
   ]
 }

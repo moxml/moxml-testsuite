@@ -664,6 +664,23 @@
             "element:element-0310",
             "element:element-0311"
           ]
+        },
+        "html5lib-encoding": {
+          "total": 82,
+          "scored": 82,
+          "passed": 75,
+          "failed": 7,
+          "pass_rate": 0.914634,
+          "allowed_failures": [
+            "tests1.dat#0048",
+            "tests1.dat#0049",
+            "tests1.dat#0050",
+            "tests1.dat#0051",
+            "tests1.dat#0052",
+            "tests1.dat#0053",
+            "tests1.dat#0054"
+          ],
+          "note": "html5lib-tests encoding/*.dat: BOM > transport > 1024-byte meta prescan > windows-1252 default; 7 legacy vectors expect meta past 1024 bytes, matching html5lib 1.1 behavior."
         }
       }
     }
