@@ -108,13 +108,27 @@ module Reports
       paths = Array(entry.dig("fetch", "paths"))
       FileUtils.rm_rf(dir)
       FileUtils.mkdir_p(dir)
-      run_git(entry, nil, "clone", "--quiet", "--no-checkout", "--filter=blob:none",
-              entry.fetch("url"), dir)
-      unless paths.empty?
-        run_git(entry, dir, "sparse-checkout", "set", "--cone", *paths)
+      if entry.dig("fetch", "depth")
+        fetch_git_shallow(entry, dir, commit, paths)
+      else
+        run_git(entry, nil, "clone", "--quiet", "--no-checkout", "--filter=blob:none",
+                entry.fetch("url"), dir)
+        run_git(entry, dir, "sparse-checkout", "set", "--cone", *paths) unless paths.empty?
+        run_git(entry, dir, "checkout", "--quiet", commit)
       end
-      run_git(entry, dir, "checkout", "--quiet", commit)
       verify_content!(entry, dir, paths)
+    end
+
+    # Shallow fetch of one exact commit, for very large repositories
+    # (web-platform-tests) where a history clone is impractical.
+    def fetch_git_shallow(entry, dir, commit, paths)
+      depth = entry.dig("fetch", "depth").to_s
+      run_git(entry, nil, "init", "--quiet", dir)
+      run_git(entry, dir, "remote", "add", "origin", entry.fetch("url"))
+      run_git(entry, dir, "fetch", "--quiet", "--depth", depth,
+              "--filter=blob:none", "origin", commit)
+      run_git(entry, dir, "sparse-checkout", "set", "--cone", *paths) unless paths.empty?
+      run_git(entry, dir, "checkout", "--quiet", "FETCH_HEAD")
     end
 
     def run_git(entry, dir, *args)

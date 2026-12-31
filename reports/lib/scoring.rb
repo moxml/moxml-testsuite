@@ -60,12 +60,24 @@ module Reports
       check_ids!("xmlts", manifest.map { |t| t["id"] }, results)
       by_id = results.each_with_object({}) { |row, hash| hash[row["id"]] = row }
 
+      expectations = {
+        "valid" => "accepted",
+        "error" => "accepted",
+        "not-wf" => "rejected",
+        "invalid" => "not_scored"
+      }
       categories = Hash.new do |hash, key|
         hash[key] = {
           "total" => 0,
           "accepted" => 0,
           "rejected" => 0,
-          "missing" => 0
+          "missing" => 0,
+          "scored" => 0,
+          "passed" => 0,
+          "failed" => 0,
+          "not_scored" => 0,
+          "skipped" => 0,
+          "exclusions" => Hash.new(0)
         }
       end
       scored = 0
@@ -94,21 +106,29 @@ module Reports
 
         if outcome == "missing"
           missing += 1
+          cat["skipped"] += 1
+          cat["exclusions"]["missing file"] += 1
           next
         end
 
         unless XMLTS_SCORED_TYPES.include?(type)
           not_scored += 1
+          cat["not_scored"] += 1
+          cat["skipped"] += 1
+          cat["exclusions"]["DTD validity not evaluated"] += 1
           next
         end
 
         scored += 1
+        cat["scored"] += 1
         expected_accept = type != "not-wf"
         ok = expected_accept ? outcome == "accepted" : outcome == "rejected"
         if ok
           passed += 1
+          cat["passed"] += 1
         else
           failed += 1
+          cat["failed"] += 1
           failing << test["id"]
           reason = if outcome == "accepted"
                      "accepted malformed XML (expected rejection)"
@@ -134,14 +154,35 @@ module Reports
         "total" => 0,
         "accepted" => 0,
         "rejected" => 0,
-        "missing" => 0
+        "missing" => 0,
+        "scored" => 0,
+        "passed" => 0,
+        "failed" => 0,
+        "not_scored" => 0,
+        "skipped" => 0,
+        "exclusions" => Hash.new(0)
       }
       categories["invalid"]["dtd_validity"] = "not_evaluated"
       categories["invalid"]["wf_accepted"] = categories["invalid"]["accepted"]
       categories["invalid"]["wf_rejected"] = categories["invalid"]["rejected"]
 
       ordered = XMLTS_CATEGORY_ORDER.each_with_object({}) do |type, hash|
-        hash[type] = categories[type] if categories.key?(type)
+        next unless categories.key?(type)
+
+        cat = categories[type]
+        cat["expectation"] = expectations.fetch(type, "accepted")
+        cat["pass_rate"] = rate(cat["passed"], cat["scored"])
+        exclusions = cat["exclusions"].sort.to_h
+        if exclusions.empty?
+          cat.delete("exclusions")
+        else
+          cat["exclusions"] = exclusions
+        end
+        hash[type] = cat
+      end
+      exclusions = Hash.new(0)
+      ordered.each_value do |cat|
+        (cat["exclusions"] || {}).each { |reason, count| exclusions[reason] += count }
       end
 
       {
@@ -150,9 +191,11 @@ module Reports
           "scored" => scored,
           "passed" => passed,
           "failed" => failed,
+          "skipped" => not_scored + missing,
           "not_scored" => not_scored,
           "missing" => missing,
           "pass_rate" => rate(passed, scored),
+          "exclusions" => exclusions.sort.to_h,
           "failure_buckets" => failure_buckets.sort.to_h,
           "categories" => ordered,
           "scoring" => {
@@ -185,6 +228,16 @@ module Reports
         "document" => Hash.new(0),
         "fragment" => Hash.new(0)
       }
+      categories = Hash.new do |hash, key|
+        hash[key] = {
+          "total" => 0,
+          "passed" => 0,
+          "failed" => 0,
+          "unsupported" => 0,
+          "missing" => 0,
+          "exclusions" => Hash.new(0)
+        }
+      end
       failing = []
       failed_entries = []
       unsupported_entries = []
@@ -195,11 +248,17 @@ module Reports
         row = by_id[test["id"]]
         status = row["status"]
         kind = test["fragment"] ? "fragment" : "document"
+        category = test["category"] || "tree-construction"
+        cat = categories[category]
         totals[status] += 1
         by_kind[kind][status] += 1
+        cat["total"] += 1
 
         case status
+        when "pass"
+          cat["passed"] += 1
         when "fail"
+          cat["failed"] += 1
           failing << test["id"]
           diff = row["first_diff"].to_s
           reason = row["reason"] || diff
@@ -214,25 +273,41 @@ module Reports
           failure_buckets[bucket] += 1
           failed_entries << {
             "id" => test["id"],
+            "category" => category,
             "bucket" => bucket,
             "reason" => reason
           }
         when "unsupported"
           reason = row["reason"].to_s
-          bucket = if reason.start_with?("script-on")
-                     "script-on (no scripting flag)"
-                   elsif reason.include?("foreign fragment context")
-                     "foreign fragment context (svg/math)"
-                   elsif reason.include?("fragment context")
-                     "fragment context not exposed by fragment API"
-                   else
-                     "other"
-                   end
+          bucket = html5lib_unsupported_bucket(reason)
+          cat["unsupported"] += 1
+          cat["exclusions"][bucket] += 1
           unsupported_buckets[bucket] += 1
           unsupported_entries << {
             "id" => test["id"],
+            "category" => category,
             "reason" => reason
           }
+        when "missing"
+          cat["missing"] += 1
+          cat["exclusions"]["missing"] += 1
+        when "skipped"
+          cat["exclusions"]["skipped"] += 1
+        else
+          cat["exclusions"]["other (#{status})"] += 1
+        end
+      end
+
+      categories = categories.sort.to_h
+      categories.each_value do |cat|
+        cat["scored"] = cat["passed"] + cat["failed"]
+        cat["skipped"] = cat["total"] - cat["scored"]
+        cat["pass_rate"] = rate(cat["passed"], cat["scored"])
+        exclusions = cat["exclusions"].sort.to_h
+        if exclusions.empty?
+          cat.delete("exclusions")
+        else
+          cat["exclusions"] = exclusions
         end
       end
 
@@ -245,9 +320,11 @@ module Reports
           "failed" => totals["fail"],
           "unsupported" => totals["unsupported"],
           "missing" => totals["missing"],
+          "skipped" => manifest.length - scored,
           "pass_rate" => rate(totals["pass"], scored),
           "failure_buckets" => failure_buckets.sort.to_h,
           "unsupported_buckets" => unsupported_buckets.sort.to_h,
+          "categories" => categories,
           "by_kind" => by_kind.transform_values do |counts|
             passed = counts["pass"]
             failed = counts["fail"]
@@ -276,6 +353,18 @@ module Reports
           "sample" => unsupported_entries.sort_by { |e| e["id"] }.first(SAMPLE_LIMIT)
         }
       }
+    end
+
+    def html5lib_unsupported_bucket(reason)
+      if reason.start_with?("script-on")
+        "script-on (no scripting flag)"
+      elsif reason.include?("foreign fragment context")
+        "foreign fragment context (svg/math)"
+      elsif reason.include?("fragment context")
+        "fragment context not exposed by fragment API"
+      else
+        "other"
+      end
     end
 
     # XSD 1.0 suite: schemaTest (compile validity) + instanceTest

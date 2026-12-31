@@ -141,18 +141,57 @@ module Reports
                  "#{result["metrics"]["passed"]} passed " \
                  "(#{fmt_rate(result["metrics"]["pass_rate"])})"
         lines << ""
-        lines << "| Category | Total | Accepted | Rejected | Missing | WF result |"
-        lines << "| --- | ---: | ---: | ---: | ---: | --- |"
+        lines << "| Category | Total | Accepted | Rejected | Scored | Passed | Failed | " \
+                 "Skipped | Pass rate | Exclusion reasons |"
+        lines << "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |"
         result["metrics"]["categories"].each do |type, cat|
-          wf_result = if type == "invalid"
-                        "N/A (DTD validity not evaluated)"
-                      elsif type == "not-wf"
-                        "pass = rejected (#{cat["rejected"]})"
+          total = cat["total"].to_i
+          missing = cat["missing"].to_i
+          cat_scored = if cat.key?("scored")
+                         cat["scored"].to_i
+                       elsif type == "invalid"
+                         0
+                       else
+                         total - missing
+                       end
+          passed = if cat.key?("passed")
+                     cat["passed"].to_i
+                   elsif type == "not-wf"
+                     cat["rejected"].to_i
+                   else
+                     cat["accepted"].to_i
+                   end
+          failed = if cat.key?("failed")
+                     cat["failed"].to_i
+                   else
+                     [cat_scored - passed, 0].max
+                   end
+          skipped = if cat.key?("skipped")
+                      cat["skipped"].to_i
+                    else
+                      total - cat_scored
+                    end
+          exclusions = cat["exclusions"]
+          if exclusions.nil? && type == "invalid"
+            excluded = total - missing
+            exclusions = { "DTD validity not evaluated" => excluded } if excluded.positive?
+          end
+          exclusions = (exclusions || {}).select { |_, count| count.to_i.positive? }
+          exclusion_text = if exclusions.empty?
+                             "—"
+                           else
+                             exclusions.map { |reason, count| "#{reason}: #{count}" }.join("; ")
+                           end
+          rate_text = if cat_scored.zero?
+                        "—"
+                      elsif cat.key?("pass_rate")
+                        fmt_rate(cat["pass_rate"])
                       else
-                        "pass = accepted (#{cat["accepted"]})"
+                        fmt_rate(passed.to_f / cat_scored)
                       end
-          lines << "| #{CATEGORY_LABELS[type] || type} | #{cat["total"]} | #{cat["accepted"]} | " \
-                   "#{cat["rejected"]} | #{cat["missing"]} | #{wf_result} |"
+          lines << "| #{CATEGORY_LABELS[type] || type} | #{total} | #{cat["accepted"]} | " \
+                   "#{cat["rejected"]} | #{cat_scored} | #{passed} | #{failed} | " \
+                   "#{skipped} | #{rate_text} | #{exclusion_text} |"
         end
         lines << ""
         render_buckets(lines, "Failure breakdown", result["metrics"]["failure_buckets"])
@@ -161,33 +200,74 @@ module Reports
     end
 
     def render_html5lib(lines, latest)
-      return unless latest["suites"].key?("html5lib-tree-construction")
+      render_html5_suite(lines, latest, "wpt-html-parsing")
+      render_html5_suite(lines, latest, "html5lib-tree-construction")
+    end
 
-      lines << "## html5lib tree-construction tests"
+    def render_html5_suite(lines, latest, suite_id)
+      return unless latest["suites"].key?(suite_id)
+
+      suite = latest["suites"][suite_id]
+      legacy = suite_id == "html5lib-tree-construction"
+      heading = if legacy
+                  "## html5lib tree-construction tests (legacy trend line)"
+                else
+                  "## web-platform-tests HTML parsing tree-construction suite"
+                end
+      lines << heading
       lines << ""
-      suite = latest["suites"]["html5lib-tree-construction"]
-      lines << "Source: <#{suite["source_url"]}> (SHA-256 `#{suite["sha256"]}`); " \
-               "`#{suite["version"]}` is the last html5lib-tests commit carrying " \
-               "`tree-construction/` before the tests moved to web-platform-tests. " \
-               "Tests: #{suite["total"]} (#{suite["fragment"]} fragment tests, " \
-               "#{suite["script_on"]} marked `#script-on`)."
+      source = +"Source: <#{suite["source_url"]}>"
+      source << " (commit `#{suite["commit"]}`)" if suite["commit"]
+      source << " (SHA-256 `#{suite["sha256"]}`)" if suite["sha256"]
+      source << " `#{suite["version"]}`" if suite["version"]
+      source << "; tests: #{suite["total"]} (#{suite["fragment"]} fragment tests, " \
+                "#{suite["script_on"]} marked `#script-on`)"
+      if suite["categories"].is_a?(Hash) && !suite["categories"].empty?
+        cats = suite["categories"].map { |name, count| "#{name}: #{count}" }.join(", ")
+        source << "; categories: #{cats}"
+      end
+      lines << "#{source}."
       lines << ""
+      lines << suite["note"] if suite["note"]
+      lines << "" if suite["note"]
       lines << "Exact-match comparison against the tree-dump in each `.dat` file (parser " \
                "errors are not compared). HTML elements are compared in the void-namespace " \
                "form (`<div>`, matching moxml's HTML model); foreign elements carry their " \
                "namespace prefix (`<svg svg>`, `<math math>`); `<template>` children are " \
                "emitted under html5lib's `content` pseudo-node. `#script-on` tests parse " \
                "with the scripting flag and foreign/table/raw-text fragment contexts are " \
-               "scored; only cases a runtime explicitly reports as unsupported are excluded."
+               "scored; only cases a runtime explicitly reports as unsupported are excluded. " \
+               "Category rows report total/scored/passed/failed/skipped with exclusion reasons."
       lines << ""
-      each_result(latest) do |suite_id, _suite, impl_id, impl, result|
-        next unless suite_id == "html5lib-tree-construction"
+      each_result(latest) do |result_suite_id, _suite, impl_id, impl, result|
+        next unless result_suite_id == suite_id
 
         lines << "### #{impl_id} #{impl["version"]} — #{result["metrics"]["scored"]} scored, " \
                  "#{result["metrics"]["passed"]} passed " \
                  "(#{fmt_rate(result["metrics"]["pass_rate"])}); " \
-                 "#{result["metrics"]["unsupported"]} unsupported"
+                 "#{result["metrics"]["unsupported"].to_i} unsupported"
         lines << ""
+        categories = result.dig("metrics", "categories") || {}
+        unless categories.empty?
+          lines << "| Category | Total | Scored | Passed | Failed | Skipped | Unsupported | " \
+                   "Missing | Pass rate | Exclusion reasons |"
+          lines << "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |"
+          categories.each do |category, counts|
+            scored = counts["scored"].to_i
+            rate_text = scored.zero? ? "—" : fmt_rate(counts["pass_rate"])
+            exclusions = counts["exclusions"] || {}
+            exclusion_text = if exclusions.empty?
+                               "—"
+                             else
+                               exclusions.map { |reason, count| "#{reason}: #{count}" }.join("; ")
+                             end
+            lines << "| #{category} | #{counts["total"]} | #{scored} | #{counts["passed"]} | " \
+                     "#{counts["failed"]} | #{counts["skipped"]} | " \
+                     "#{counts["unsupported"].to_i} | #{counts["missing"].to_i} | " \
+                     "#{rate_text} | #{exclusion_text} |"
+          end
+          lines << ""
+        end
         lines << "| Kind | Scored | Passed | Failed | Unsupported | Pass rate |"
         lines << "| --- | ---: | ---: | ---: | ---: | ---: |"
         result["metrics"]["by_kind"].each do |kind, counts|
