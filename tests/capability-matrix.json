@@ -248,97 +248,97 @@
       "runtime": "ruby",
       "capability": "source_spans",
       "reason": "Ruby exposes Node#byte_offset on leptris but no complete node/attribute byte-span API (Node#source_span is nil).",
-      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+      "issue": "https://github.com/moxml/moxml-ruby/issues/983"
     },
     {
       "runtime": "ruby",
       "capability": "data_plane_rows",
       "reason": "Ruby exposes per-node access and lazy bulk XPath rows, not the element-rows batch contract.",
-      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+      "issue": "https://github.com/moxml/moxml-ruby/issues/983"
     },
     {
       "runtime": "ruby",
       "capability": "unified",
       "reason": "Unified five-format document model is Rust-only.",
-      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+      "issue": "https://github.com/moxml/moxml-ruby/issues/983"
     },
     {
       "runtime": "rust",
       "capability": "xpath2",
       "reason": "XPath 2.0/3.1 reference lane is Ruby-only (#897).",
-      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+      "issue": "https://github.com/moxml/moxml-ruby/issues/983"
     },
     {
       "runtime": "python",
       "capability": "xpath2",
       "reason": "XPath 2.0/3.1 reference lane is Ruby-only (#897).",
-      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+      "issue": "https://github.com/moxml/moxml-ruby/issues/983"
     },
     {
       "runtime": "python",
       "capability": "recover_diagnostics",
       "reason": "Python runtime does not expose recover-mode diagnostics.",
-      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+      "issue": "https://github.com/moxml/moxml-ruby/issues/983"
     },
     {
       "runtime": "python",
       "capability": "unified",
       "reason": "Unified five-format document model is Rust-only.",
-      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+      "issue": "https://github.com/moxml/moxml-ruby/issues/983"
     },
     {
       "runtime": "typescript",
       "capability": "xpath2",
       "reason": "XPath 2.0/3.1 reference lane is Ruby-only (#897).",
-      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+      "issue": "https://github.com/moxml/moxml-ruby/issues/983"
     },
     {
       "runtime": "typescript",
       "capability": "relaxng",
       "reason": "TypeScript binding does not expose the RELAX NG lane (engine/WASM export gap).",
-      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+      "issue": "https://github.com/moxml/moxml-ruby/issues/983"
     },
     {
       "runtime": "typescript",
       "capability": "schematron",
       "reason": "TypeScript binding does not expose the Schematron lane.",
-      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+      "issue": "https://github.com/moxml/moxml-ruby/issues/983"
     },
     {
       "runtime": "typescript",
       "capability": "xslt",
       "reason": "TypeScript binding does not expose the XSLT lane.",
-      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+      "issue": "https://github.com/moxml/moxml-ruby/issues/983"
     },
     {
       "runtime": "typescript",
       "capability": "streaming",
       "reason": "TypeScript binding has no bounded-memory streaming C14N/digest lane.",
-      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+      "issue": "https://github.com/moxml/moxml-ruby/issues/983"
     },
     {
       "runtime": "typescript",
       "capability": "signature",
       "reason": "TypeScript binding does not expose XML Signature processing.",
-      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+      "issue": "https://github.com/moxml/moxml-ruby/issues/983"
     },
     {
       "runtime": "typescript",
       "capability": "source_spans",
       "reason": "TypeScript binding does not expose node/attribute byte spans.",
-      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+      "issue": "https://github.com/moxml/moxml-ruby/issues/983"
     },
     {
       "runtime": "typescript",
       "capability": "recover_diagnostics",
       "reason": "TypeScript binding does not expose recover-mode diagnostics.",
-      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+      "issue": "https://github.com/moxml/moxml-ruby/issues/983"
     },
     {
       "runtime": "typescript",
       "capability": "unified",
       "reason": "Unified five-format document model is Rust-only.",
-      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
+      "issue": "https://github.com/moxml/moxml-ruby/issues/983"
     }
   ],
   "evidence": {

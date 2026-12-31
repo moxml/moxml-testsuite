@@ -67,7 +67,7 @@ module CapabilityMatrix
     "toml" => "TOML 1.1 format face",
   }.freeze
 
-  ISSUE = "https://github.com/moxml/moxml-ruby/issues/965"
+  ISSUE = "https://github.com/moxml/moxml-ruby/issues/983"
 
   # Every false cell must be explained here. Keys are "runtime.key".
   # The generator rejects missing notes and stale notes alike.
