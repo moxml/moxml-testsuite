@@ -18,7 +18,8 @@
 #   --no-history     do not record a history snapshot
 #   --thresholds PATH  thresholds.json embedded in the report
 #                      (default reports/thresholds.json)
-#   --suites LIST    comma-separated suites (default: all wired suites)
+#   --suites LIST    comma-separated suites (default: all wired suites;
+#                    wpt-html-parsing is selectable as an optional suite)
 #   --no-build       do not run cargo build for the Rust runners
 #   --help
 
@@ -35,6 +36,7 @@ REPO_DIR = File.dirname(REPORTS_DIR)
 require_relative "lib/cache"
 require_relative "lib/xmlts"
 require_relative "lib/html5lib"
+require_relative "lib/wpt_html_parsing"
 require_relative "lib/xsd"
 require_relative "lib/toml"
 require_relative "lib/yaml"
@@ -56,6 +58,8 @@ module Reports
     %w[xmlts moxml-rs] => { type: :cargo, bin: "rust-xmlts" },
     %w[html5lib-tree-construction moxml-ruby] => { type: :ruby, script: "runners/ruby_html5lib.rb" },
     %w[html5lib-tree-construction moxml-rs] => { type: :cargo, bin: "rust-html5lib" },
+    %w[wpt-html-parsing moxml-ruby] => { type: :ruby, script: "runners/ruby_html5lib.rb" },
+    %w[wpt-html-parsing moxml-rs] => { type: :cargo, bin: "rust-html5lib" },
     %w[xsd moxml-ruby] => { type: :ruby, script: "runners/ruby_xsd.rb" },
     %w[xsd moxml-rs] => { type: :cargo, bin: "rust-xsd" },
     %w[toml moxml-ruby] => { type: :ruby, script: "runners/ruby_toml.rb" },
@@ -75,6 +79,14 @@ module Reports
   WIRED_SUITES = %w[
     xmlts html5lib-tree-construction xsd toml yaml json json-jcs c14n relaxng
   ].freeze
+
+  # Suites that are wired and runnable on demand but are not yet part of
+  # the default report/baseline (their baseline is recorded after the
+  # first measured CI run). wpt-html-parsing is the primary HTML5
+  # tree-construction suite; html5lib-tree-construction remains the
+  # labelled legacy trend line until the WPT baseline is committed.
+  OPTIONAL_SUITES = %w[wpt-html-parsing].freeze
+  SELECTABLE_SUITES = (WIRED_SUITES + OPTIONAL_SUITES).freeze
 
   module_function
 
@@ -233,7 +245,7 @@ module Reports
       opts.on("--thresholds PATH", "thresholds.json path") do |v|
         options[:thresholds] = File.expand_path(v)
       end
-      opts.on("--suites LIST", "comma-separated suites") do |v|
+      opts.on("--suites LIST", "comma-separated suites (default: all wired; wpt-html-parsing optional)") do |v|
         options[:suites] = v.split(",").map(&:strip).reject(&:empty?)
       end
       opts.on("--no-build", "skip cargo build") { options[:no_build] = true }
@@ -244,7 +256,7 @@ module Reports
     end
     parser.parse!(argv)
     options[:full_out] ||= File.join(options[:cache], "run", "latest-full.json")
-    unknown = options[:suites] - WIRED_SUITES
+    unknown = options[:suites] - SELECTABLE_SUITES
     raise "unknown suite(s): #{unknown.join(", ")}" unless unknown.empty?
 
     # Partial runs (--suites) do not record a history snapshot: a
@@ -338,6 +350,13 @@ module Reports
         runner_manifest: { "tests" => tests },
         payload: tests
       }
+    when "wpt-html-parsing"
+      tests = WptHtmlParsing.manifest(suite_dir)
+      {
+        info: WptHtmlParsing.info(entry, tests),
+        runner_manifest: { "tests" => tests },
+        payload: tests
+      }
     when "xsd"
       manifest = Xsd.manifest(suite_dir, entry.fetch("test_sets"))
       {
@@ -412,6 +431,8 @@ module Reports
       "total" => 0
     }
     info["commit"] = entry["commit"] if entry["commit"]
+    info["role"] = entry["role"] if entry["role"]
+    info["note"] = entry["note"] if entry["note"]
     info
   end
 
@@ -448,7 +469,7 @@ module Reports
     case suite_id
     when "xmlts"
       Scoring.xmlts(suite[:payload], results)
-    when "html5lib-tree-construction"
+    when "html5lib-tree-construction", "wpt-html-parsing"
       Scoring.html5lib(suite[:payload], results)
     when "xsd"
       Scoring.xsd(suite[:payload]["groups"], results)
@@ -493,18 +514,23 @@ module Reports
 
   def html5lib_info(entry, tests)
     files = tests.map { |test| test["id"].split("#").first }.uniq
+    categories = tests.group_by { |test| test["category"] || "tree-construction" }
+                      .transform_values(&:length)
     {
       "title" => entry["title"],
       "version" => entry["version"],
       "source_url" => entry["url"],
       "sha256" => entry["sha256"],
+      "role" => entry["role"],
+      "note" => entry["note"],
       "status" => "wired",
       "total" => tests.length,
       "files" => files.length,
+      "categories" => categories,
       "fragment" => tests.count { |test| test["fragment"] },
       "script_on" => tests.count { |test| test["script_on"] },
       "script_off" => tests.count { |test| test["script_off"] }
-    }
+    }.compact
   end
 
   def xsd_info(entry, manifest)

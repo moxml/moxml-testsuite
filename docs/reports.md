@@ -17,7 +17,7 @@ Both are written by `reports/harness.rb` — do not edit them by hand.
 | `reports/suites.json` | Pinned suite sources (URL/tarball + SHA-256, or git repo + commit + content digest), implementation pins (moxml version + runtime engine pins), not-wired list. |
 | `reports/thresholds.json` | Per-suite regression-gate thresholds: pass-rate floors per implementation, targets, and the allowed max pass-rate drop. |
 | `reports/harness.rb` | Downloads/verifies suites, runs the wired runners, scores results, writes `latest.json` + summary + full failing-case sets, and appends a dated snapshot to `history.json`. |
-| `reports/lib/` | Suite catalog resolvers (`xmlts.rb`, `html5lib.rb`, `xsd.rb`, `toml.rb`, `yaml.rb`, `json_tests.rb`, `c14n.rb`, `relaxng.rb`), cache, scoring, summary renderer, history store. |
+| `reports/lib/` | Suite catalog resolvers (`xmlts.rb`, `html5lib.rb`, `wpt_html_parsing.rb`, `xsd.rb`, `toml.rb`, `yaml.rb`, `json_tests.rb`, `c14n.rb`, `relaxng.rb`), cache, scoring, summary renderer, history store. |
 | `reports/runners/` | Ruby runners (`ruby_*.rb`) and the Rust workspace (`rust-xmlts`, `rust-html5lib`, `rust-xsd`, `rust-toml`, `rust-yaml`, `rust-json`, `rust-json-jcs`, `rust-c14n`, `rust-relaxng`) depending on crates.io `moxml = "=0.1.23"` and `canon-rs = "=0.1.4"`. |
 | `reports/latest.json` | Machine-readable report, schema version 1: suite metadata, per-implementation metrics, failure buckets, breakdown, scoring notes, embedded thresholds, bounded failure samples. |
 | `reports/baseline.json` | Committed regression baseline: pass counts, scored/total counts, and the full failing-case allowlist. |
@@ -35,7 +35,8 @@ content digest over the checked-out files), and never committed.
 | Suite id | Source | Pin |
 | --- | --- | --- |
 | `xmlts` | W3C XML Conformance Test Suite | `xmlts20130923.tar.gz`, sha256 `9b61db9f…cf6fc1f` |
-| `html5lib-tree-construction` | html5lib tree-construction `*.dat` | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
+| `html5lib-tree-construction` | html5lib tree-construction `*.dat` (legacy snapshot) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
+| `wpt-html-parsing` | web-platform-tests `html/syntax/parsing/resources` tree-construction `.dat` (primary) | `wpt@2d0609126d9c957eb411405e1efe136d0d3fe338`, shallow sparse fetch, content sha256 `cecd9c33…4ca800` |
 | `xsd` | W3C XML Schema Test Suite, XSD 1.0 sets | `xsdtests@7bc3365c652a322f3d762021b3879eb92dae7e30`, sha256 `2aeff935…b603ab` |
 | `toml` | toml-lang/toml-test, TOML 1.0 file list | `toml-test@v2.2.0`, sha256 `fdab2779…63c232` |
 | `yaml` | yaml-test-suite (data variant) | `yaml-test-suite@data-2022-01-17`, sha256 `ccae49c1…bb0256` |
@@ -47,7 +48,20 @@ content digest over the checked-out files), and never committed.
 Notes on the sources:
 
 - The html5lib pin is the last commit of `html5lib/html5lib-tests` carrying
-  `tree-construction/` before those tests moved to web-platform-tests.
+  `tree-construction/` before those tests moved to web-platform-tests. It is
+  marked `role: "legacy_trend"` and kept only as a labelled historical trend
+  line; it is not the primary HTML5 conformance denominator.
+- `wpt-html-parsing` is the primary HTML5 tree-construction suite: the pinned
+  web-platform-tests revision's `html/syntax/parsing/resources/*.dat`
+  resources, fetched with a shallow sparse git checkout (`fetch.depth: 1`,
+  verified by `content_sha256`). WPT `.dat` files may start a test with
+  `#description` before `#data`; `wpt_html_parsing.rb` handles that extension
+  and records the category `tree-construction`. The suite is selectable with
+  `--suites wpt-html-parsing` but is not yet in the default baseline: its
+  baseline/threshold entries are added after the first measured CI run.
+  WPT is a huge repository, so the shallow fetch is deliberate; tokenizer,
+  encoding, and serializer suites are future categories under the same suite
+  framework.
 - The XSD run covers the XSD 1.0 contributor sets (`common`, `nistMeta`,
   `sunMeta`, `msMeta`, `boeingMeta`, `wgMeta`); XSD 1.1-only contributor
   sets are listed as not yet wired.
@@ -101,6 +115,7 @@ Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
 | --- | --- | --- |
 | xmlts | yes (`Moxml.parse`) | yes (`Document::parse_with` with `allow_doctype: true`) |
 | html5lib tree-construction | yes (`Context#parse_html` / `parse_html_fragment`) | yes (`Document::parse_html` / `parse_html_fragment_with_options`) |
+| wpt-html-parsing tree-construction | yes (same runner as html5lib) | yes (same runner as html5lib) |
 | XSD 1.0 | yes (`Context#xsd_file` / `#xsd_set` + `Schema#validate`) | yes (`Schema::compile_file` / `compile_set` + `Schema::validate`) |
 | TOML 1.0 | yes (`Teptris::TOML.load(..., strict: :toml_1_0)`) | yes (`teptris::Document::parse_with(..., LoadOptions::strict_toml_1_0(true))`) |
 | YAML 1.2 | yes (`Yeptris::Document.parse(..., schema: :core_12)`) | yes (`moxml::yeptris::parse_stream`) |
@@ -119,18 +134,26 @@ Every suite's rules live in `reports/lib/scoring.rb`:
   DTD-invalid: DTD validity is not evaluated, so they are counted as not
   scored (N/A), not as passes. The 9 catalog entries whose files are absent
   from the tarball (`hst-bh-001`–`hst-bh-006`, `hst-lhs-007`–`hst-lhs-009`)
-  are reported as missing and excluded from the pass rate.
-- **html5lib tree-construction — exact tree match.** The runner parses each
-  `.dat` input, serializes the resulting tree in html5lib's tree-dump format,
-  and compares the full tree string exactly. HTML elements are compared in
-  the void-namespace form (`<div>`, matching moxml's model where HTML
-  elements carry no XML namespace); foreign elements carry their namespace
-  prefix (`<svg svg>`, `<math math>`); `<template>` children serialize under
-  html5lib's `content` pseudo-node. Parser errors are not compared (the
-  HTML faces do not expose the error list). `#script-on` tests parse with
-  the scripting flag and all fragment contexts (including foreign `svg`/
-  `math`, table and raw-text contexts) are scored; a case is excluded as
-  `unsupported` only when the runtime runner reports it so.
+  are reported as missing and excluded from the pass rate. Each category in
+  `metrics.categories` carries `total`, `accepted`, `rejected`, `scored`,
+  `passed`, `failed`, `skipped`, `pass_rate`, `expectation`, and (when
+  non-empty) `exclusions` such as `"DTD validity not evaluated"` or
+  `"missing file"`; `metrics.exclusions` aggregates those reasons.
+- **html5lib / wpt-html-parsing tree-construction — exact tree match.** The
+  runner parses each `.dat` input, serializes the resulting tree in
+  html5lib's tree-dump format, and compares the full tree string exactly.
+  HTML elements are compared in the void-namespace form (`<div>`, matching
+  moxml's model where HTML elements carry no XML namespace); foreign
+  elements carry their namespace prefix (`<svg svg>`, `<math math>`);
+  `<template>` children serialize under html5lib's `content` pseudo-node.
+  Parser errors are not compared (the HTML faces do not expose the error
+  list). `#script-on` tests parse with the scripting flag and all fragment
+  contexts (including foreign `svg`/`math`, table and raw-text contexts) are
+  scored; a case is excluded as `unsupported` only when the runtime runner
+  reports it so. Results expose per-category `total`, `scored`, `passed`,
+  `failed`, `skipped`, `unsupported`, `missing`, `pass_rate`, and
+  `exclusions` (reason-bucket counts) alongside the legacy `by_kind`
+  document/fragment table.
 - **XSD 1.0 — schema compile + instance validity.** A `schemaTest` passes when
   compilation accepts a schema expected valid or rejects a schema expected
   invalid. An `instanceTest` passes when validation's valid/invalid verdict
@@ -190,8 +213,13 @@ Every suite's rules live in `reports/lib/scoring.rb`:
 Every suite shares the same `latest.json` metric shape: `total`, `scored`,
 `passed`, `failed`, `pass_rate`, `failure_buckets`, `breakdown` (per
 category/variant/verdict), `scoring` (method + notes), plus
-`not_scored`/`unsupported`/`missing` where non-zero, and a bounded
-`known_failures.sample`.
+`not_scored`/`unsupported`/`missing`/`skipped` where non-zero, and a bounded
+`known_failures.sample`. XMLTS and HTML5 suites additionally expose a
+`categories` hash whose entries include `total`, `scored`, `passed`, `failed`,
+`skipped`, `pass_rate`, and `exclusions` (reason-bucket counts) so the
+report distinguishes tree-construction from tokenizer/other categories and
+records why cases were excluded (missing file, DTD validity not evaluated,
+unsupported scripting/fragment context, etc.).
 
 ## Report history
 
@@ -320,6 +348,20 @@ To run a subset of suites (no history snapshot is recorded):
 ruby reports/harness.rb --suites toml,yaml,json,json-jcs,c14n,relaxng \
   --out /tmp/latest.json --summary /tmp/README.md --full-out /tmp/full.json
 ```
+
+To run the primary WPT HTML tree-construction suite before it has a committed
+baseline (it is wired but optional until the first measured CI run):
+
+```bash
+ruby reports/harness.rb --suites wpt-html-parsing \
+  --out /tmp/wpt-latest.json --summary /tmp/wpt-README.md \
+  --full-out /tmp/wpt-full.json
+```
+
+The first run shallow-fetches the pinned WPT revision's
+`html/syntax/parsing/resources` subtree into `reports/.cache/wpt-html-parsing/`
+and verifies its `content_sha256`; subsequent runs reuse the cache. The
+legacy `html5lib-tree-construction` suite remains the labelled trend line.
 
 A suite whose archive cannot be downloaded or verified, or whose runner
 reports a missing optional engine gem, is recorded with

@@ -12,13 +12,34 @@
       }
     },
     "html5lib-tree-construction": {
-      "title": "html5lib tree-construction tests",
+      "title": "html5lib tree-construction tests (legacy snapshot)",
+      "role": "legacy_trend",
+      "note": "Frozen html5lib-tests 1,792-case tree-construction snapshot retained as a trend line for historical comparison; the primary HTML5 tree-construction suite is wpt-html-parsing.",
       "version": "html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9",
       "url": "https://github.com/html5lib/html5lib-tests/archive/9329e64694e7835d0dcff9811e22856ef6ad16f9.tar.gz",
       "sha256": "37d2a0619856234e0631cfb08cf77f32420cba07ad4f3b3871ea991126cc5b57",
       "extract": {
         "strip_components": 1,
         "dir": "tree-construction"
+      }
+    },
+    "wpt-html-parsing": {
+      "title": "web-platform-tests HTML parsing tree-construction suite",
+      "role": "primary",
+      "note": "Pinned web-platform-tests html/syntax/parsing/resources tree-construction .dat suite (the upstream continuation of html5lib-tests). Run explicitly with --suites wpt-html-parsing until its baseline is recorded in reports/baseline.json; tokenizer/encoding/serializer suites are future categories.",
+      "version": "wpt@2d0609126d9c957eb411405e1efe136d0d3fe338",
+      "url": "https://github.com/web-platform-tests/wpt",
+      "commit": "2d0609126d9c957eb411405e1efe136d0d3fe338",
+      "content_sha256": "cecd9c332ba8ff432656f71c57bb93c4789d9a0efef15893532c79556a4ca800",
+      "fetch": {
+        "type": "git",
+        "depth": 1,
+        "paths": [
+          "html/syntax/parsing/resources"
+        ]
+      },
+      "extract": {
+        "dir": "html/syntax/parsing/resources"
       }
     },
     "xsd": {

@@ -300,3 +300,16 @@ identity corpus follows the same chain: moxml-ruby exports
 moxml-ts).
 
 Point the tooling at a non-sibling checkout with `MOXML_PATH`.
+
+## External conformance reports
+
+`reports/` measures the runtimes against pinned external suites (W3C XMLTS,
+XSD, RELAX NG, C14N, TOML, YAML, JSON, JCS, and HTML5 tree construction).
+HTML5 conformance is split into the primary `wpt-html-parsing` suite
+(web-platform-tests `html/syntax/parsing/resources` `.dat` tree-construction
+resources, pinned by commit and content SHA-256) and the frozen
+`html5lib-tree-construction` legacy snapshot, which is kept only as a labelled
+trend line. XMLTS and HTML5 results expose per-category `total`/`scored`/
+`passed`/`failed`/`skipped` counts and exclusion reasons. See
+[`docs/reports.md`](docs/reports.md) for provenance, scoring rules, and how to
+run the WPT suite (`--suites wpt-html-parsing`).
