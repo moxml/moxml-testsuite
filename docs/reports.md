@@ -241,7 +241,10 @@ Every suite's rules live in `reports/lib/scoring.rb`:
   include facade XSD 1.0-only structural constraints rejecting valid XSD 1.1
   constructs and XSD 1.1 engine gaps. Measured with the leptris PR #2640
   engine and the XSD 1.1 facade acceptances on moxml-ruby main: 2198/2319
-  scored (94.78%) — schema 956/1028, instances 1242/1291. The Rust runner needs
+  scored (94.78%) — schema 956/1028, instances 1242/1291. With the pass-2
+  fixes (leptris PR #2654 and moxml-ruby PR #999; facade PR #996 and engine
+  PR #2640 already on main): 2296/2319 scored (99.01%) — schema 1020/1028,
+  instances 1276/1291. The Rust runner needs
   `compile_file_with_version` (0.1.24) and is not wired yet.
 - **Schematron (optional) — XSpec expectation agreement.** The manifest is
   derived from the official `Schematron/schematron-test` XSpec files
