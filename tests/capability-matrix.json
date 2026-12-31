@@ -137,7 +137,7 @@
         "xsd": true,
         "xsd_set": true,
         "relaxng": true,
-        "schematron": false,
+        "schematron": true,
         "xslt": true,
         "c14n": true,
         "streaming": true,
@@ -244,12 +244,6 @@
     }
   },
   "gaps": [
-    {
-      "runtime": "ruby",
-      "capability": "schematron",
-      "reason": "Ruby runtime has no ISO Schematron validator; Rust and Python serve the native schema validator.",
-      "issue": "https://github.com/moxml/moxml-ruby/issues/965"
-    },
     {
       "runtime": "ruby",
       "capability": "source_spans",
