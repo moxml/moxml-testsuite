@@ -73,67 +73,67 @@ module CapabilityMatrix
   # The generator rejects missing notes and stale notes alike.
   GAP_NOTES = {
     "ruby.source_spans" => {
-      "reason" => "Ruby exposes Node#byte_offset on leptris but no complete node/attribute byte-span API (Node#source_span is nil).",
+      "reason" => "Explicit decision: unsupported in the Ruby layer. Leptris exposes Node#byte_offset but no end offset, so Node#source_span stays nil (use moxml-rs/moxml-py/moxml-ts for full spans; docs/_pages/capabilities.adoc).",
       "issue" => ISSUE,
     },
     "ruby.data_plane_rows" => {
-      "reason" => "Ruby exposes per-node access and lazy bulk XPath rows, not the element-rows batch contract.",
+      "reason" => "Explicit decision: the batch element-rows contract is the Rust/Python/TypeScript data-plane export; Ruby serves per-node access and lazy bulk XPath rows (docs/_pages/capabilities.adoc).",
       "issue" => ISSUE,
     },
     "ruby.unified" => {
-      "reason" => "Unified five-format document model is Rust-only.",
+      "reason" => "Explicit decision: the unified five-format model is served by moxml-rs and moxml-py; Ruby keeps dedicated YAML/JSON/TOML format faces (docs/_pages/capabilities.adoc).",
       "issue" => ISSUE,
     },
     "rust.xpath2" => {
-      "reason" => "XPath 2.0/3.1 reference lane is Ruby-only (#897).",
-      "issue" => ISSUE,
+      "reason" => "Intentional: XPath 2.0/3.1 reference lane is Ruby-only by design (#897); Rust serves XPath 1.0.",
+      "issue" => "https://github.com/moxml/moxml-ruby/issues/897",
     },
     "python.xpath2" => {
-      "reason" => "XPath 2.0/3.1 reference lane is Ruby-only (#897).",
-      "issue" => ISSUE,
+      "reason" => "Intentional: XPath 2.0/3.1 reference lane is Ruby-only by design (#897); Python serves XPath 1.0.",
+      "issue" => "https://github.com/moxml/moxml-ruby/issues/897",
     },
     "python.recover_diagnostics" => {
-      "reason" => "Python runtime does not expose recover-mode diagnostics.",
+      "reason" => "Implemented in moxml-py source (parse_recover / Document.parse_diagnostics); matrix snapshot remains false until the next moxml-py release is published and probed.",
       "issue" => ISSUE,
     },
     "python.unified" => {
-      "reason" => "Unified five-format document model is Rust-only.",
+      "reason" => "Implemented in moxml-py source (UnifiedDocument over moxml::unified); matrix snapshot remains false until the next moxml-py release is published and probed.",
       "issue" => ISSUE,
     },
     "typescript.xpath2" => {
-      "reason" => "XPath 2.0/3.1 reference lane is Ruby-only (#897).",
-      "issue" => ISSUE,
+      "reason" => "Intentional: XPath 2.0/3.1 reference lane is Ruby-only by design (#897); TypeScript serves XPath 1.0.",
+      "issue" => "https://github.com/moxml/moxml-ruby/issues/897",
     },
     "typescript.relaxng" => {
-      "reason" => "TypeScript binding does not expose the RELAX NG lane (engine/WASM export gap).",
+      "reason" => "Explicit decision: RELAX NG is a native-engine lane not exported by the WASM bundle (moxml-ts docs/acceptance-gap.md).",
       "issue" => ISSUE,
     },
     "typescript.schematron" => {
-      "reason" => "TypeScript binding does not expose the Schematron lane.",
+      "reason" => "Explicit decision: ISO Schematron is a native-engine lane not exported by the WASM bundle (moxml-ts docs/acceptance-gap.md).",
       "issue" => ISSUE,
     },
     "typescript.xslt" => {
-      "reason" => "TypeScript binding does not expose the XSLT lane.",
+      "reason" => "Explicit decision: XSLT is a native-engine lane not exported by the WASM bundle (moxml-ts docs/acceptance-gap.md).",
       "issue" => ISSUE,
     },
     "typescript.streaming" => {
-      "reason" => "TypeScript binding has no bounded-memory streaming C14N/digest lane.",
+      "reason" => "Explicit decision: bounded-memory streaming C14N/digest needs the native IO pipeline, not available in browser/Node WASM string APIs (moxml-ts docs/acceptance-gap.md).",
       "issue" => ISSUE,
     },
     "typescript.signature" => {
-      "reason" => "TypeScript binding does not expose XML Signature processing.",
+      "reason" => "Explicit decision: XML Signature/Encryption/XAdES is a native moxml-rs module (non-WASM crypto) not bridged into WASM (moxml-ts docs/acceptance-gap.md).",
       "issue" => ISSUE,
     },
     "typescript.source_spans" => {
-      "reason" => "TypeScript binding does not expose node/attribute byte spans.",
+      "reason" => "Explicit decision: node/attribute byte spans are not exposed by the shipped WASM engine tier (moxml-ts docs/acceptance-gap.md).",
       "issue" => ISSUE,
     },
     "typescript.recover_diagnostics" => {
-      "reason" => "TypeScript binding does not expose recover-mode diagnostics.",
+      "reason" => "Explicit decision: recover-mode diagnostics exist in moxml-rs/moxml-py; the WASM DocumentFace exports policy options only (moxml-ts docs/acceptance-gap.md).",
       "issue" => ISSUE,
     },
     "typescript.unified" => {
-      "reason" => "Unified five-format document model is Rust-only.",
+      "reason" => "Deferred: unified five-format model is not exported by the WASM bundle; TS serves dedicated YAML/JSON/TOML format faces (moxml-ts docs/acceptance-gap.md).",
       "issue" => ISSUE,
     },
   }.freeze
