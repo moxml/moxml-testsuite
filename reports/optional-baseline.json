@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "generated_at": "2026-12-31T17:17:22Z",
-  "note": "Optional XML/HTML conformance suites measured on moxml-ruby main source 0.6.96 with pinned leptris 1.10.31.0; move these suites into WIRED_SUITES and merge entries into baseline.json/thresholds.json after the pinned release exposes the required faces.",
+  "note": "Optional XML/HTML conformance suites measured on moxml-ruby main source 0.6.96 with pinned leptris 1.10.31.0; move these suites into WIRED_SUITES and merge entries into baseline.json/thresholds.json after the pinned release exposes the required faces. moxml-rs html5lib encoding/serializer vectors measured on moxml-rs source 0.1.26 (75/82 and 230/230; pending crates release pin).",
   "implementations": {
     "moxml-ruby": {
       "version": "0.6.96",
@@ -699,6 +699,37 @@
           "pass_rate": 1.0,
           "allowed_failures": [],
           "note": "html5lib-tests tokenizer/*.test run once per initial state (7036 state runs across 14 files, including xmlViolation coercion vectors and doubleEscaped fixtures); exact token-stream match."
+        }
+      }
+    },
+    "moxml-rs": {
+      "version": "0.1.26",
+      "suites": {
+        "html5lib-encoding": {
+          "total": 82,
+          "scored": 82,
+          "passed": 75,
+          "failed": 7,
+          "pass_rate": 0.914634,
+          "allowed_failures": [
+            "tests1.dat#0048",
+            "tests1.dat#0049",
+            "tests1.dat#0050",
+            "tests1.dat#0051",
+            "tests1.dat#0052",
+            "tests1.dat#0053",
+            "tests1.dat#0054"
+          ],
+          "note": "html5lib-tests encoding/*.dat: BOM > transport > 1024-byte meta prescan > windows-1252 default; 7 legacy vectors expect meta past 1024 bytes, matching html5lib 1.1 behavior."
+        },
+        "html5lib-serializer": {
+          "total": 230,
+          "scored": 230,
+          "passed": 230,
+          "failed": 0,
+          "pass_rate": 1.0,
+          "allowed_failures": [],
+          "note": "html5lib-tests serializer/*.test token streams (core, options, whitespace, injectmeta, optionaltags); secondary xhtml expected variants not scored."
         }
       }
     }
