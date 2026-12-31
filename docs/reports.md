@@ -56,12 +56,21 @@ Notes on the sources:
   resources, fetched with a shallow sparse git checkout (`fetch.depth: 1`,
   verified by `content_sha256`). WPT `.dat` files may start a test with
   `#description` before `#data`; `wpt_html_parsing.rb` handles that extension
-  and records the category `tree-construction`. The suite is selectable with
-  `--suites wpt-html-parsing` but is not yet in the default baseline: its
-  baseline/threshold entries are added after the first measured CI run.
-  WPT is a huge repository, so the shallow fetch is deliberate; tokenizer,
-  encoding, and serializer suites are future categories under the same suite
-  framework.
+  and records the category `tree-construction`. The suite is wired into the
+  default report run (and remains selectable with
+  `--suites wpt-html-parsing`); its baseline/threshold entries come from the
+  measured run recorded in `reports/latest.json`/`reports/baseline.json`.
+  WPT is a huge repository, so the shallow fetch is deliberate. Suites for
+  HTML tokenization, encoding sniffing, and fragment serialization were
+  investigated at the pinned WPT commit: WPT's `html/syntax/parsing/resources`
+  is the only `.dat` vector suite; WPT's `html/syntax/serializing-html-fragments`,
+  `html/syntax/charset`, and `html/syntax/parsing-html-fragments` are browser
+  DOM/JS tests, and `encoding/` tests the Encoding Standard API rather than
+  HTML parsing. The standalone tokenizer (`tokenizer/*.test`, 13 files) and
+  serializer (`serializer/*.test`, 230 tests) vectors remain in the frozen
+  html5lib-tests repository; they are listed under `not_yet_wired` with the
+  API prerequisites (tokenizer event stream / serializer token-input API),
+  not reported with invented numbers.
 - The XSD run covers the XSD 1.0 contributor sets (`common`, `nistMeta`,
   `sunMeta`, `msMeta`, `boeingMeta`, `wgMeta`); XSD 1.1-only contributor
   sets are listed as not yet wired.
@@ -312,6 +321,22 @@ its target is the reverse operation) and commit `thresholds.json`,
 When a new suite is wired, add its floor to `thresholds.json` before
 updating the baseline.
 
+## Cross-runtime benchmarks
+
+`benchmarks/` is the companion measurement platform for issue #20. It
+generates deterministic XML workloads (small = 250 records, large = 12,000
+records; recorded byte lengths and SHA-256), runs each available engine
+(`moxml-ruby`, `moxml-rs`, Nokogiri, lxml, quick-xml) on parse / serialize /
+XPath / walk, verifies element and XPath-match checks against the workload,
+and writes `benchmarks/latest.json` (schema `moxml-bench/1`) plus
+`benchmarks/RESULTS.md`. Process CPU time is used where available; peak RSS
+comes from a separate memory-mode invocation. A load gate marks results
+`publishable=false` when the 1-minute load average exceeds half the CPU count
+(override with `--force` for smoke runs). See [`benchmarks/README.md`](../benchmarks/README.md)
+for methodology, prerequisites, and limitations. Python `moxml-py` and
+TypeScript `@moxml/moxml` rows are not yet wired and are reported via
+`not_measured` when absent.
+
 ## Not yet wired
 
 These suites are deliberately listed in `latest.json` and the summary with
@@ -326,7 +351,16 @@ These suites are deliberately listed in `latest.json` and the summary with
 - W3C XSLT test suite — XSLT 2.0/3.0 is not in the pinned runtimes;
 - OASIS XML Catalogs 1.1 and W3C XInclude 1.0 test suites — not implemented
   in the pinned runtimes;
-- W3C XML Signature interoperability vectors.
+- W3C XML Signature interoperability vectors;
+- HTML tokenizer vectors (`html5lib-tests` `tokenizer/*.test`) — WPT has no
+  tokenizer suite at the pinned commit and the moxml runtimes expose no
+  tokenizer event API yet;
+- HTML encoding sniffing vectors (`html5lib-tests` `encoding/*.dat`) — WPT
+  charset/encoding tests are browser tests and moxml `parse_html` takes
+  decoded strings, not raw bytes with sniffing;
+- HTML fragment serializer vectors (`html5lib-tests` `serializer/*.test`) —
+  WPT serializer tests are browser DOM tests and moxml has no token-stream
+  tree input API for serializer vectors.
 
 ## Reproduce
 

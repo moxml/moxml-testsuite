@@ -18,8 +18,7 @@
 #   --no-history     do not record a history snapshot
 #   --thresholds PATH  thresholds.json embedded in the report
 #                      (default reports/thresholds.json)
-#   --suites LIST    comma-separated suites (default: all wired suites;
-#                    wpt-html-parsing is selectable as an optional suite)
+#   --suites LIST    comma-separated suites (default: all wired suites)
 #   --no-build       do not run cargo build for the Rust runners
 #   --help
 
@@ -77,16 +76,15 @@ module Reports
   }.freeze
 
   WIRED_SUITES = %w[
-    xmlts html5lib-tree-construction xsd toml yaml json json-jcs c14n relaxng
+    xmlts html5lib-tree-construction wpt-html-parsing xsd toml yaml json json-jcs
+    c14n relaxng
   ].freeze
 
-  # Suites that are wired and runnable on demand but are not yet part of
-  # the default report/baseline (their baseline is recorded after the
-  # first measured CI run). wpt-html-parsing is the primary HTML5
-  # tree-construction suite; html5lib-tree-construction remains the
-  # labelled legacy trend line until the WPT baseline is committed.
-  OPTIONAL_SUITES = %w[wpt-html-parsing].freeze
-  SELECTABLE_SUITES = (WIRED_SUITES + OPTIONAL_SUITES).freeze
+  # The primary WPT HTML5 tree-construction suite is now part of the
+  # default report run. No optional suites remain; html5lib-tree-construction
+  # stays wired as the labelled legacy trend line.
+  OPTIONAL_SUITES = [].freeze
+  SELECTABLE_SUITES = WIRED_SUITES
 
   module_function
 
@@ -245,7 +243,7 @@ module Reports
       opts.on("--thresholds PATH", "thresholds.json path") do |v|
         options[:thresholds] = File.expand_path(v)
       end
-      opts.on("--suites LIST", "comma-separated suites (default: all wired; wpt-html-parsing optional)") do |v|
+      opts.on("--suites LIST", "comma-separated suites (default: all wired)") do |v|
         options[:suites] = v.split(",").map(&:strip).reject(&:empty?)
       end
       opts.on("--no-build", "skip cargo build") { options[:no_build] = true }

@@ -86,15 +86,35 @@ fn serialize_element(doc: &Document, id: NodeId, level: usize, out: &mut Vec<Str
     };
     out.push(format!("{}<{tag}>", indent(level)));
 
+    let foreign = matches!(
+        name.namespace.as_deref(),
+        Some("http://www.w3.org/2000/svg") | Some("http://www.w3.org/1998/Math/MathML")
+    );
     let mut attributes: Vec<(String, String)> = doc
         .attributes(id)
         .map(|attrs| {
             attrs
                 .iter()
                 .map(|attr| {
-                    let attr_name = match namespace_prefix(attr.name.namespace.as_deref()) {
-                        Some(prefix) => format!("{prefix} {}", attr.name.local),
-                        None => attr.name.qualified(),
+                    let attr_name = if foreign {
+                        match namespace_prefix(attr.name.namespace.as_deref()) {
+                            Some(prefix) => format!("{prefix} {}", attr.name.local),
+                            None => {
+                                let qualified = attr.name.qualified();
+                                if let Some((prefix, local)) = qualified.split_once(':') {
+                                    match prefix {
+                                        "xlink" | "xml" | "xmlns" => {
+                                            format!("{prefix} {local}")
+                                        }
+                                        _ => qualified,
+                                    }
+                                } else {
+                                    qualified
+                                }
+                            }
+                        }
+                    } else {
+                        attr.name.qualified()
                     };
                     (attr_name, attr.value.clone())
                 })
@@ -135,7 +155,7 @@ fn serialize_element(doc: &Document, id: NodeId, level: usize, out: &mut Vec<Str
                 }
                 Child::ProcessingInstruction { target, data } => {
                     out.push(format!(
-                        "{}<!-- ?{target} {data}? -->",
+                        "{}<?{target} {data}?>",
                         indent(child_level)
                     ));
                 }
@@ -159,8 +179,9 @@ fn serialize_node(doc: &Document, id: NodeId, level: usize, out: &mut Vec<String
             out.push(format!("{}\"{text}\"", indent(level)));
         }
         Ok(NodeKind::ProcessingInstruction) => {
-            let text = doc.content(id).unwrap_or_default();
-            out.push(format!("{}<!-- {text} -->", indent(level)));
+            let target = doc.node_name(id).unwrap_or_default();
+            let data = doc.content(id).unwrap_or_default();
+            out.push(format!("{}<?{target} {data}?>", indent(level)));
         }
         Ok(NodeKind::EntityReference) => {
             let text = doc.content(id).unwrap_or_default();
@@ -172,12 +193,12 @@ fn serialize_node(doc: &Document, id: NodeId, level: usize, out: &mut Vec<String
 
 fn doctype_line(doc: &Document) -> Option<String> {
     let dt = doc.doctype()?;
-    if dt.external_id.is_some() || dt.system_id.is_some() {
+    let external = dt.external_id.as_deref().unwrap_or("");
+    let system = dt.system_id.as_deref().unwrap_or("");
+    if !external.is_empty() || !system.is_empty() {
         Some(format!(
-            "<!DOCTYPE {} \"{}\" \"{}\">",
-            dt.name,
-            dt.external_id.as_deref().unwrap_or(""),
-            dt.system_id.as_deref().unwrap_or("")
+            "<!DOCTYPE {} \"{external}\" \"{system}\">",
+            dt.name
         ))
     } else {
         Some(format!("<!DOCTYPE {}>", dt.name))
@@ -242,6 +263,18 @@ fn main() {
 
     let mut results = Vec::with_capacity(manifest.tests.len());
     for test in manifest.tests {
+        if test.id.starts_with("wpt/scripted_") {
+            results.push(ResultRow {
+                id: test.id,
+                status: "unsupported",
+                reason: Some(
+                    "script-on: requires host JavaScript execution (document.write/DOM mutation)"
+                        .to_string(),
+                ),
+                first_diff: None,
+            });
+            continue;
+        }
         if let Some(context) = test.fragment.as_deref() {
             match Document::parse_html_fragment_with_options(
                 test.data.as_bytes(),

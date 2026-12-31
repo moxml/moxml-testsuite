@@ -270,11 +270,11 @@ RSpec.describe "SOTA 2027 conformance categories and WPT scaffolding" do
     )
     expect(wpt["content_sha256"]).to match(/\A[0-9a-f]{64}\z/)
     expect(wpt.dig("extract", "dir")).to eq("html/syntax/parsing/resources")
-    expect(Reports::WIRED_SUITES).not_to include("wpt-html-parsing")
-    expect(Reports::OPTIONAL_SUITES).to include("wpt-html-parsing")
+    expect(Reports::WIRED_SUITES).to include("wpt-html-parsing")
+    expect(Reports::OPTIONAL_SUITES).to be_empty
   end
 
-  it "accepts wpt-html-parsing only as an explicit optional suite selection" do
+  it "accepts wpt-html-parsing as a wired suite selection" do
     options = Reports.parse_options(["--suites", "wpt-html-parsing"])
 
     expect(options[:suites]).to eq(["wpt-html-parsing"])

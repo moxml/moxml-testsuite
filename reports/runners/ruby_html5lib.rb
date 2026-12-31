@@ -37,9 +37,9 @@ def serialize_node(node, level, out)
   case node.node_type
   when :doctype
     name = node.name.to_s
-    external = node.external_id
-    system = node.system_id
-    line = if external || system
+    external = node.external_id.to_s
+    system = node.system_id.to_s
+    line = if !external.empty? || !system.empty?
              "<!DOCTYPE #{name} \"#{external}\" \"#{system}\">"
            else
              "<!DOCTYPE #{name}>"
@@ -49,10 +49,17 @@ def serialize_node(node, level, out)
     prefix = namespace_prefix(node.namespace)
     tag = prefix ? "#{prefix} #{node.name}" : node.name.to_s
     out << "#{pad}<#{tag}>"
+    foreign = node.namespace && namespace_prefix(node.namespace)
     attributes = node.attributes.map do |attr|
-      attr_prefix = namespace_prefix(attr.namespace)
-      attr_name = if attr_prefix
-                    "#{attr_prefix} #{attr.name}"
+      attr_name = if foreign
+                    attr_prefix = namespace_prefix(attr.namespace)
+                    if attr_prefix
+                      "#{attr_prefix} #{attr.name}"
+                    elsif (m = attr.qualified_name.to_s.match(/\A(xlink|xml|xmlns):(.+)\z/))
+                      "#{m[1]} #{m[2]}"
+                    else
+                      attr.qualified_name.to_s
+                    end
                   else
                     attr.qualified_name.to_s
                   end
@@ -72,7 +79,9 @@ def serialize_node(node, level, out)
   when :comment
     out << "#{pad}<!-- #{node.text} -->"
   when :processing_instruction
-    out << "#{pad}<!-- #{node.text} -->"
+    target = node.respond_to?(:target) ? node.target.to_s : ""
+    data = node.respond_to?(:content) ? node.content.to_s : node.text.to_s
+    out << "#{pad}<?#{target} #{data}?>"
   else
     out << "#{pad}\"#{node.text}\""
   end
@@ -99,6 +108,13 @@ abort "usage: ruby_html5lib.rb <manifest.json> <out.json>" unless manifest_path 
 manifest = JSON.parse(File.read(manifest_path))
 context = Moxml.new
 results = manifest.fetch("tests").map do |test|
+  if test["id"].start_with?("wpt/scripted_")
+    next {
+      "id" => test["id"],
+      "status" => "unsupported",
+      "reason" => "script-on: requires host JavaScript execution (document.write/DOM mutation)"
+    }
+  end
   fragment_context = test["fragment"]
   scripting = test["script_on"] ? true : false
   out = []

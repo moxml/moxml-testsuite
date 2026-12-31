@@ -310,6 +310,14 @@ HTML5 conformance is split into the primary `wpt-html-parsing` suite
 resources, pinned by commit and content SHA-256) and the frozen
 `html5lib-tree-construction` legacy snapshot, which is kept only as a labelled
 trend line. XMLTS and HTML5 results expose per-category `total`/`scored`/
-`passed`/`failed`/`skipped` counts and exclusion reasons. See
-[`docs/reports.md`](docs/reports.md) for provenance, scoring rules, and how to
-run the WPT suite (`--suites wpt-html-parsing`).
+`passed`/`failed`/`skipped` counts and exclusion reasons. Both HTML5 suites
+are wired into the default report run; `#script-on` tests that require host
+JavaScript execution are reported as unsupported in the WPT suite rather than
+scored as parser failures. See [`docs/reports.md`](docs/reports.md) for
+provenance, scoring rules, and the investigation of WPT tokenizer/encoding/
+serializer suites.
+
+Cross-runtime latency and memory measurements live in [`benchmarks/`](benchmarks/):
+deterministic XML workloads, verified checks, `benchmarks/latest.json`
+(schema `moxml-bench/1`), and generated `benchmarks/RESULTS.md`. Run
+`ruby benchmarks/run.rb` (see [`benchmarks/README.md`](benchmarks/README.md)).
