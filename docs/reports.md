@@ -18,7 +18,7 @@ Both are written by `reports/harness.rb` — do not edit them by hand.
 | `reports/thresholds.json` | Per-suite regression-gate thresholds: pass-rate floors per implementation, targets, and the allowed max pass-rate drop. |
 | `reports/harness.rb` | Downloads/verifies suites, runs the wired runners, scores results, writes `latest.json` + summary + full failing-case sets, and appends a dated snapshot to `history.json`. |
 | `reports/lib/` | Suite catalog resolvers (`xmlts.rb`, `html5lib.rb`, `xsd.rb`, `toml.rb`, `yaml.rb`, `json_tests.rb`, `c14n.rb`, `relaxng.rb`), cache, scoring, summary renderer, history store. |
-| `reports/runners/` | Ruby runners (`ruby_*.rb`) and the Rust workspace (`rust-xmlts`, `rust-html5lib`, `rust-xsd`, `rust-toml`, `rust-yaml`, `rust-json`, `rust-json-jcs`, `rust-c14n`, `rust-relaxng`) depending on crates.io `moxml = "=0.1.19"` and `canon-rs = "=0.1.4"`. |
+| `reports/runners/` | Ruby runners (`ruby_*.rb`) and the Rust workspace (`rust-xmlts`, `rust-html5lib`, `rust-xsd`, `rust-toml`, `rust-yaml`, `rust-json`, `rust-json-jcs`, `rust-c14n`, `rust-relaxng`) depending on crates.io `moxml = "=0.1.22"` and `canon-rs = "=0.1.4"`. |
 | `reports/latest.json` | Machine-readable report, schema version 1: suite metadata, per-implementation metrics, failure buckets, breakdown, scoring notes, embedded thresholds, bounded failure samples. |
 | `reports/baseline.json` | Committed regression baseline: pass counts, scored/total counts, and the full failing-case allowlist. |
 | `reports/history.json` | Dated report snapshots (commit, runtime/engine versions, per-suite pass counts and pass rates) for trend rendering. |
@@ -74,23 +74,23 @@ Each implementation runs every suite through one lane:
 
 | Implementation | Lanes |
 | --- | --- |
-| `moxml-ruby` | XML/HTML/XSD/RELAX NG/C14N via the `moxml` gem (leptris adapter); YAML/JSON via `yeptris-ruby`; TOML via `teptris-ruby`; JCS via the `canon` gem. `moxml-ruby` 0.6.88 has no data-format face of its own, so the format lanes drive the same engine family bindings directly. |
+| `moxml-ruby` | XML/HTML/XSD/RELAX NG/C14N via the `moxml` gem (leptris adapter); YAML/JSON via `yeptris-ruby`; TOML via `teptris-ruby`; JCS via the `canon` gem. `moxml-ruby` 0.6.93 ships the YAML/JSON/TOML format faces over the same engines; the format lanes drive the engine family bindings directly. |
 | `moxml-rs` | XML/HTML/XSD/RELAX NG/C14N via the `moxml` crate; YAML/JSON/TOML via `moxml`'s re-exported `yeptris`/`teptris` engines (`moxml::yaml`, `moxml::json`, `moxml::teptris`); JCS via `canon-rs`. |
 
 Implementation versions are recorded from the runtime itself (the Ruby lane
-reports `Moxml::VERSION`; the Rust runners pin `moxml = "=0.1.19"`).
+reports `Moxml::VERSION`; the Rust runners pin `moxml = "=0.1.22"`).
 `pin_match` in `latest.json` notes whether the measured moxml version
 matches the pin in `reports/suites.json`.
 
 Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
 `engine_pin_match` in `latest.json`):
 
-- Ruby gems: `moxml 0.6.88`, `leptris 1.10.22.0`, `yeptris 0.6.123.0`,
-  `teptris 0.3.40.0`, `canon 0.3.146`. The harness generates a prelude
+- Ruby gems: `moxml 0.6.93`, `leptris 1.10.31.0`, `yeptris 0.6.124.0`,
+  `teptris 0.3.42.0`, `canon 0.3.146`. The harness generates a prelude
   (`pins.rb`) and activates these exact gem versions in every Ruby runner
   process before the runner loads them, so local measurements match CI.
 - Rust crates (locked by the committed `reports/runners/Cargo.lock`):
-  `moxml 0.1.19`, `leptris 1.10.28`, `yeptris 0.6.121`, `teptris 0.4.7`,
+  `moxml 0.1.22`, `leptris 1.10.34`, `yeptris 0.6.126`, `teptris 0.4.9`,
   `canon-rs 0.1.4`. The runners report the vendored engine version strings
   they execute (`yeptris::version()`, `teptris::engine_version()`) under
   `runtime.engines`; Cargo.lock is the enforcement for the crate pins.
@@ -100,7 +100,7 @@ Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
 | Suite | moxml-ruby | moxml-rs |
 | --- | --- | --- |
 | xmlts | yes (`Moxml.parse`) | yes (`Document::parse_with` with `allow_doctype: true`) |
-| html5lib tree-construction | yes (`Context#parse_html` / `parse_html_fragment`) | yes (`Document::parse_html` / `parse_html_fragment_with`) |
+| html5lib tree-construction | yes (`Context#parse_html` / `parse_html_fragment`) | yes (`Document::parse_html` / `parse_html_fragment_with_options`) |
 | XSD 1.0 | yes (`Context#xsd_file` / `#xsd_set` + `Schema#validate`) | yes (`Schema::compile_file` / `compile_set` + `Schema::validate`) |
 | TOML 1.0 | yes (`Teptris::TOML.load(..., strict: :toml_1_0)`) | yes (`teptris::Document::parse_with(..., LoadOptions::strict_toml_1_0(true))`) |
 | YAML 1.2 | yes (`Yeptris::Document.parse(..., schema: :core_12)`) | yes (`moxml::yeptris::parse_stream`) |
@@ -208,9 +208,9 @@ Every full harness run (all wired suites) appends a snapshot to
       "environment": { "ruby": "4.1.0", "platform": "darwin23" },
       "implementations": {
         "moxml-ruby": {
-          "version": "0.6.88",
-          "pin": "0.6.88",
-          "engines": { "leptris": "1.10.22.0", "...": "..." },
+          "version": "0.6.93",
+          "pin": "0.6.93",
+          "engines": { "leptris": "1.10.31.0", "...": "..." },
           "suites": {
             "xmlts": { "total": 2585, "scored": 2336, "passed": 1074, "failed": 1262, "pass_rate": 0.45976 }
           }
@@ -308,8 +308,8 @@ ruby reports/regression_gate.rb reports/latest.json reports/baseline.json
 ```
 
 Prerequisites: Ruby (the reference lane requires the pinned gems from
-`reports/suites.json`: `moxml 0.6.88`, `leptris 1.10.22.0`,
-`yeptris 0.6.123.0`, `teptris 0.3.40.0`, `canon 0.3.146`; or `MOXML_PATH`
+`reports/suites.json`: `moxml 0.6.93`, `leptris 1.10.31.0`,
+`yeptris 0.6.124.0`, `teptris 0.3.42.0`, `canon 0.3.146`; or `MOXML_PATH`
 pointing at a moxml-ruby checkout), Rust/Cargo (the harness builds the
 runner workspace with `cargo build --release`), `curl`/`tar` for the pinned
 suite archives, and `git` for the sparse-clone JSONTestSuite corpus.
