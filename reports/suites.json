@@ -69,7 +69,7 @@
     "html5lib-tokenizer": {
       "title": "html5lib HTML tokenizer suite (tokenizer/*.test)",
       "role": "primary",
-      "note": "Pinned html5lib-tests tokenizer vectors (contentModelFlags, domjs, entities, escapeFlag, namedEntities, numericEntities, pendingSpecChanges, test1-4, unicodeChars, unicodeCharsProblematic, xmlViolation) wired against moxml-ruby's Moxml::HtmlTokenizer event API; xmlViolation vectors run with the spec's optional XML infoset coercion option.",
+      "note": "Pinned html5lib-tests tokenizer vectors (contentModelFlags, domjs, entities, escapeFlag, namedEntities, numericEntities, pendingSpecChanges, test1-4, unicodeChars, unicodeCharsProblematic, xmlViolation) wired against moxml-ruby's Moxml::HtmlTokenizer and moxml-rs's moxml::html_tokenizer event APIs; xmlViolation vectors run with the spec's optional XML infoset coercion option.",
       "version": "html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9",
       "url": "https://github.com/html5lib/html5lib-tests/archive/9329e64694e7835d0dcff9811e22856ef6ad16f9.tar.gz",
       "sha256": "37d2a0619856234e0631cfb08cf77f32420cba07ad4f3b3871ea991126cc5b57",

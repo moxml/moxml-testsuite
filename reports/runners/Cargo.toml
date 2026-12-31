@@ -13,6 +13,7 @@ members = [
     "rust-bench",
     "rust-html-encoding",
     "rust-html-serializer",
+    "rust-tokenizer",
 ]
 
 [workspace.package]
