@@ -125,7 +125,7 @@
       "pin": "0.1.22",
       "engines": {
         "yeptris": "0.6.126",
-        "teptris": "0.4.9"
+        "teptris": "0.3.42"
       },
       "crates": {
         "leptris": "1.10.34",
