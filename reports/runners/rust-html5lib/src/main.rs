@@ -10,9 +10,7 @@
 
 use std::fs;
 
-use moxml::document::{
-    Child, Document, HtmlFragment, HtmlParseOptions, NodeId, NodeKind,
-};
+use moxml::document::{Child, Document, HtmlFragment, HtmlParseOptions, NodeId, NodeKind};
 use serde::{Deserialize, Serialize};
 
 const IMPLEMENTATION_VERSION: &str = "0.1.23";
@@ -110,8 +108,13 @@ fn serialize_element(doc: &Document, id: NodeId, level: usize, out: &mut Vec<Str
                             Some("xlink") => {
                                 if matches!(
                                     local,
-                                    "actuate" | "arcrole" | "href" | "role"
-                                        | "show" | "title" | "type"
+                                    "actuate"
+                                        | "arcrole"
+                                        | "href"
+                                        | "role"
+                                        | "show"
+                                        | "title"
+                                        | "type"
                                 ) {
                                     format!("xlink {local}")
                                 } else {
@@ -125,8 +128,13 @@ fn serialize_element(doc: &Document, id: NodeId, level: usize, out: &mut Vec<Str
                                         "xml" => matches!(local, "lang" | "space"),
                                         "xlink" => matches!(
                                             local,
-                                            "actuate" | "arcrole" | "href" | "role"
-                                                | "show" | "title" | "type"
+                                            "actuate"
+                                                | "arcrole"
+                                                | "href"
+                                                | "role"
+                                                | "show"
+                                                | "title"
+                                                | "type"
                                         ),
                                         "xmlns" => true,
                                         _ => false,
@@ -182,10 +190,7 @@ fn serialize_element(doc: &Document, id: NodeId, level: usize, out: &mut Vec<Str
                     out.push(format!("{}<!-- {text} -->", indent(child_level)));
                 }
                 Child::ProcessingInstruction { target, data } => {
-                    out.push(format!(
-                        "{}<?{target} {data}?>",
-                        indent(child_level)
-                    ));
+                    out.push(format!("{}<?{target} {data}?>", indent(child_level)));
                 }
                 Child::EntityReference(name) => {
                     out.push(format!("{}\"{name}\"", indent(child_level)));
@@ -235,11 +240,11 @@ fn doctype_line(doc: &Document) -> Option<String> {
 
 fn serialize_document(doc: &Document) -> String {
     let mut out = Vec::new();
-    for id in doc.prolog() {
-        serialize_node(doc, *id, 0, &mut out);
-    }
     if let Some(line) = doctype_line(doc) {
         out.push(line);
+    }
+    for id in doc.prolog() {
+        serialize_node(doc, *id, 0, &mut out);
     }
     serialize_element(doc, doc.root(), 0, &mut out);
     for id in doc.epilog() {
@@ -266,12 +271,7 @@ fn first_diff(expected: &str, actual: &str) -> String {
         let got = actual_lines.get(index).copied();
         if want != got {
             return truncate(
-                &format!(
-                    "line {}: expected {:?}, got {:?}",
-                    index + 1,
-                    want,
-                    got
-                ),
+                &format!("line {}: expected {:?}, got {:?}", index + 1, want, got),
                 300,
             );
         }
