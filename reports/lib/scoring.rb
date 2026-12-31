@@ -265,6 +265,19 @@ module Reports
       nil
     end
 
+    # DTD validation corpus derived from XMLTS valid/invalid categories.
+    def dtd(manifest, results)
+      status_suite_result(
+        manifest, results,
+        group_of: ->(test) { test["type"] },
+        by_kind: { "valid" => "valid rejected", "invalid" => "invalid accepted" },
+        scoring: {
+          "method" => "DTD validation verdict (valid documents validate, invalid documents fail)",
+          "notes" => "valid XMLTS documents must validate against their DOCTYPE; invalid documents are well-formed but must fail DTD validation. Legacy XML 1.0 editions and NAMESPACE=no tests are excluded by the manifest."
+        }
+      )
+    end
+
     # html5lib tree-construction: exact match of the serialized tree.
     # Tests that require the scripting flag or a foreign fragment context
     # are reported as unsupported, not scored.

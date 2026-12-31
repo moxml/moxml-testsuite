@@ -1,9 +1,8 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-31T14:14:52Z",
+  "updated_at": "2026-12-31T16:02:33Z",
   "source_commit": "0bdcbfbd9379f6df35694f9ee2fa007812bbe2ba",
   "source_generated_at": "2026-12-31T14:11:15Z",
-
   "implementations": {
     "moxml-ruby": {
       "version": "0.6.95",
@@ -1162,13 +1161,12 @@
         "c14n": {
           "total": 76,
           "scored": 76,
-          "passed": 20,
-          "failed": 56,
-          "pass_rate": 0.263158,
+          "passed": 24,
+          "failed": 52,
+          "pass_rate": 0.315789,
           "allowed_failures": [
             "1-1-without-comments/example-3",
             "1-1-without-comments/example-4",
-            "1-1-without-comments/example-5",
             "1-1-without-comments/example-7",
             "1-1-without-comments/example-8",
             "1-1-without-comments/xmlbase-c14n11spec-102",
@@ -1206,11 +1204,8 @@
             "exc-without-comments/test-2",
             "with-comments/example-3",
             "with-comments/example-4",
-            "with-comments/example-5",
             "with-comments/example-7",
-            "without-comments/example-3",
             "without-comments/example-4",
-            "without-comments/example-5",
             "without-comments/example-7",
             "without-comments/merlin-c14n-two-00",
             "without-comments/merlin-c14n-two-01",
@@ -1248,6 +1243,24 @@
             "tutor7_3/tutor7_3_5",
             "tutor9_2/tutor9_2_1",
             "tutor9_2/tutor9_2_2"
+          ]
+        },
+        "dtd-validation": {
+          "total": 238,
+          "scored": 238,
+          "passed": 229,
+          "failed": 9,
+          "pass_rate": 0.962185,
+          "allowed_failures": [
+            "ibm-invalid-P32-ibm32i01.xml",
+            "ibm-invalid-P56-ibm56i03.xml",
+            "ibm-invalid-P56-ibm56i05.xml",
+            "id04",
+            "id05",
+            "invalid-bo-1",
+            "invalid-bo-2",
+            "invalid-bo-4",
+            "invalid-bo-5"
           ]
         }
       }

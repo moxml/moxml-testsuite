@@ -18,8 +18,9 @@ These are measured results from pinned copies of official external conformance s
 | yaml | moxml-ruby | 0.6.95 | 399 | 402 | 3 | 0 | 99.25% |
 | json | moxml-ruby | 0.6.95 | 281 | 283 | 2 | 35 | 99.29% |
 | json-jcs | moxml-ruby | 0.6.95 | 6 | 6 | 0 | 0 | 100.00% |
-| c14n | moxml-ruby | 0.6.95 | 20 | 76 | 56 | 0 | 26.32% |
+| c14n | moxml-ruby | 0.6.95 | 24 | 76 | 52 | 0 | 31.58% |
 | relaxng | moxml-ruby | 0.6.95 | 142 | 159 | 17 | 0 | 89.31% |
+| dtd-validation | moxml-ruby | 0.6.95 | 229 | 238 | 9 | 0 | 96.22% |
 | xmlts | moxml-rs | 0.1.23 | 1265 | 1904 | 639 | 681 | 66.44% |
 | html5lib-tree-construction | moxml-rs | 0.1.23 | 1732 | 1792 | 60 | 0 | 96.65% |
 | wpt-html-parsing | moxml-rs | 0.1.23 | 1801 | 1967 | 166 | 6 | 91.56% |
@@ -47,8 +48,9 @@ Per-suite pass-rate floors and targets live in [`reports/thresholds.json`](thres
 | yaml | moxml-ruby 99.25%; moxml-rs 99.00% | 95.00% |
 | json | moxml-ruby 99.29%; moxml-rs 100.00% | — |
 | json-jcs | moxml-ruby 100.00%; moxml-rs 100.00% | — |
-| c14n | moxml-ruby 25.00%; moxml-rs 18.42% | — |
+| c14n | moxml-ruby 31.58%; moxml-rs 18.42% | — |
 | relaxng | moxml-ruby 76.10%; moxml-rs 75.47% | — |
+| dtd-validation | moxml-ruby 96.22% | — |
 
 ## W3C XML Conformance Test Suite (xmlts20130923)
 
@@ -376,29 +378,29 @@ Source: <https://github.com/GNOME/libxml2/archive/83ef3a465137a5cbddd9a41a3f426f
 
 Variant directories select the algorithm and comment handling: `without-comments` and `with-comments` (inclusive 1.0), `exc-without-comments` (exclusive 1.0) and `1-1-without-comments` (inclusive 1.1). Each canonical form is compared byte-for-byte with the expected output.
 
-### moxml-ruby 0.6.95 — 76 scored, 20 passed (26.32%)
+### moxml-ruby 0.6.95 — 76 scored, 24 passed (31.58%)
 
 | Kind | Scored | Passed | Failed | Not scored | Pass rate |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| inclusive 1.1, without comments | 28 | 3 | 25 | 0 | 10.71% |
-| full document | 18 | 9 | 9 | 0 | 50.00% |
+| inclusive 1.1, without comments | 28 | 4 | 24 | 0 | 14.29% |
+| full document | 18 | 13 | 5 | 0 | 72.22% |
 | subset (XPath node-set) | 58 | 11 | 47 | 0 | 18.97% |
 | exclusive 1.0, without comments | 21 | 8 | 13 | 0 | 38.10% |
-| inclusive 1.0, with comments | 7 | 3 | 4 | 0 | 42.86% |
-| inclusive 1.0, without comments | 20 | 6 | 14 | 0 | 30.00% |
+| inclusive 1.0, with comments | 7 | 4 | 3 | 0 | 57.14% |
+| inclusive 1.0, without comments | 20 | 8 | 12 | 0 | 40.00% |
 
-Failure breakdown: canonical form mismatch: 47; canonicalization error: 3; subset evaluation error: 6.
+Failure breakdown: canonical form mismatch: 46; subset evaluation error: 6.
 
-Known failures: 56 (showing up to 8 of 40 sampled; full summary in `reports/latest.json`, full failing-case allowlist in `reports/baseline.json` and the CI artifact).
+Known failures: 52 (showing up to 8 of 40 sampled; full summary in `reports/latest.json`, full failing-case allowlist in `reports/baseline.json` and the CI artifact).
 
 - `1-1-without-comments/example-3` — byte 268: expected ":a=\"http://www.w3.org\">\n       <e7 xmlns", got "=\"\" xmlns:a=\"http://www.w3.org\">\n       "
-- `1-1-without-comments/example-5` — Moxml::Error: external entity &ent2; cannot be expanded
 - `1-1-without-comments/example-7` — NoMethodError: undefined method 'type' for nil
 - `1-1-without-comments/example-4` — byte 340: expected "' &#xD;&#xA;&#x9; '\"></normId>\n</doc>", got " '    &#xD;&#xA;&#x9;   ' \"></normId>\n</"
-- `with-comments/example-5` — Moxml::Error: external entity &ent2; cannot be expanded
 - `1-1-without-comments/example-8` — NoMethodError: undefined method 'type' for nil
 - `1-1-without-comments/xmlbase-c14n11spec3-102` — length differs: expected 58 byte(s), got 0 byte(s); expected "<a xml:base=\"foo/bar\"><d xml:base=\"../..", got ""
-- `without-comments/example-5` — Moxml::Error: external entity &ent2; cannot be expanded
+- `1-1-without-comments/xmlbase-c14n11spec-102` — NoMethodError: undefined method 'type' for nil
+- `1-1-without-comments/xmlbase-prop-1` — length differs: expected 493 byte(s), got 0 byte(s); expected "<ietf:c14n11XmlBaseDoc1 xmlns:ietf=\"http", got ""
+- `1-1-without-comments/xmlbase-c14n11spec2-102` — NoMethodError: undefined method 'type' for nil
 
 ### moxml-rs 0.1.23 — 76 scored, 16 passed (21.05%)
 

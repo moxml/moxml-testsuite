@@ -628,9 +628,9 @@
             "c14n": {
               "total": 76,
               "scored": 76,
-              "passed": 20,
-              "failed": 56,
-              "pass_rate": 0.263158
+              "passed": 24,
+              "failed": 52,
+              "pass_rate": 0.315789
             },
             "relaxng": {
               "total": 159,
@@ -638,6 +638,13 @@
               "passed": 142,
               "failed": 17,
               "pass_rate": 0.893082
+            },
+            "dtd-validation": {
+              "total": 238,
+              "scored": 238,
+              "passed": 229,
+              "failed": 9,
+              "pass_rate": 0.962185
             }
           }
         },

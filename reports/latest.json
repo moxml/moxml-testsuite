@@ -214,6 +214,18 @@
         "schema_error": 5
       },
       "missing": 0
+    },
+    "dtd-validation": {
+      "title": "W3C XMLTS DTD validation corpus (valid/invalid documents)",
+      "version": "xmlts20130923",
+      "source_url": "https://www.w3.org/XML/Test/xmlts20130923.tar.gz",
+      "sha256": "9b61db9f5dbffa545f4b8d78422167083a8568c59bd1129f94138f936cf6fc1f",
+      "status": "wired",
+      "total": 238,
+      "categories": {
+        "invalid": 238
+      },
+      "missing": 0
     }
   },
   "implementations": {
@@ -1461,28 +1473,27 @@
           "metrics": {
             "total": 76,
             "scored": 76,
-            "passed": 20,
-            "failed": 56,
-            "pass_rate": 0.263158,
+            "passed": 24,
+            "failed": 52,
+            "pass_rate": 0.315789,
             "failure_buckets": {
-              "canonical form mismatch": 47,
-              "canonicalization error": 3,
+              "canonical form mismatch": 46,
               "subset evaluation error": 6
             },
             "breakdown": {
               "1-1-without-comments": {
                 "total": 28,
                 "scored": 28,
-                "passed": 3,
-                "failed": 25,
-                "pass_rate": 0.107143
+                "passed": 4,
+                "failed": 24,
+                "pass_rate": 0.142857
               },
               "full": {
                 "total": 18,
                 "scored": 18,
-                "passed": 9,
-                "failed": 9,
-                "pass_rate": 0.5
+                "passed": 13,
+                "failed": 5,
+                "pass_rate": 0.722222
               },
               "subset": {
                 "total": 58,
@@ -1501,16 +1512,16 @@
               "with-comments": {
                 "total": 7,
                 "scored": 7,
-                "passed": 3,
-                "failed": 4,
-                "pass_rate": 0.428571
+                "passed": 4,
+                "failed": 3,
+                "pass_rate": 0.571429
               },
               "without-comments": {
                 "total": 20,
                 "scored": 20,
-                "passed": 6,
-                "failed": 14,
-                "pass_rate": 0.3
+                "passed": 8,
+                "failed": 12,
+                "pass_rate": 0.4
               }
             },
             "scoring": {
@@ -1519,19 +1530,13 @@
             }
           },
           "known_failures": {
-            "count": 56,
+            "count": 52,
             "sample": [
               {
                 "id": "1-1-without-comments/example-3",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
                 "reason": "byte 268: expected \":a=\\\"http://www.w3.org\\\">\\n       <e7 xmlns\", got \"=\\\"\\\" xmlns:a=\\\"http://www.w3.org\\\">\\n       \""
-              },
-              {
-                "id": "1-1-without-comments/example-5",
-                "kind": "1-1-without-comments",
-                "bucket": "canonicalization error",
-                "reason": "Moxml::Error: external entity &ent2; cannot be expanded"
               },
               {
                 "id": "1-1-without-comments/example-7",
@@ -1546,12 +1551,6 @@
                 "reason": "byte 340: expected \"' &#xD;&#xA;&#x9; '\\\"></normId>\\n</doc>\", got \" '    &#xD;&#xA;&#x9;   ' \\\"></normId>\\n</\""
               },
               {
-                "id": "with-comments/example-5",
-                "kind": "with-comments",
-                "bucket": "canonicalization error",
-                "reason": "Moxml::Error: external entity &ent2; cannot be expanded"
-              },
-              {
                 "id": "1-1-without-comments/example-8",
                 "kind": "1-1-without-comments",
                 "bucket": "subset evaluation error",
@@ -1562,12 +1561,6 @@
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
                 "reason": "length differs: expected 58 byte(s), got 0 byte(s); expected \"<a xml:base=\\\"foo/bar\\\"><d xml:base=\\\"../..\", got \"\""
-              },
-              {
-                "id": "without-comments/example-5",
-                "kind": "without-comments",
-                "bucket": "canonicalization error",
-                "reason": "Moxml::Error: external entity &ent2; cannot be expanded"
               },
               {
                 "id": "1-1-without-comments/xmlbase-c14n11spec-102",
@@ -1760,6 +1753,24 @@
                 "kind": "exc-without-comments",
                 "bucket": "canonical form mismatch",
                 "reason": "byte 29: expected \" xmlns=\\\"http://www.ietf.org\\\">\\n          \", got \">\\n           <e8 a:foo=\\\"bar\\\">\\n          \""
+              },
+              {
+                "id": "exc-without-comments/test-1",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 4: expected \"xmlns:a=\\\"http://www.w3.org\\\" test=\\\"../baz\", got \"test=\\\"../baz\\\">\\n       <e7>\\n           <e\""
+              },
+              {
+                "id": "exc-without-comments/test-2",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 11: expected \" xmlns=\\\"http://www.w3.org/2000/09/xmldsi\", got \">\\n    <ds:CanonicalizationMethod Algorit\""
+              },
+              {
+                "id": "with-comments/example-3",
+                "kind": "with-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 268: expected \":a=\\\"http://www.w3.org\\\">\\n       <e7 xmlns\", got \"=\\\"\\\" xmlns:a=\\\"http://www.w3.org\\\">\\n       \""
               }
             ]
           }
@@ -1909,6 +1920,91 @@
                 "kind": "valid",
                 "bucket": "schema compile failed",
                 "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: externalRef pattern1.rng: root element is not in the RELAX NG namespace"
+              }
+            ]
+          }
+        },
+        "dtd-validation": {
+          "metrics": {
+            "total": 238,
+            "scored": 238,
+            "passed": 229,
+            "failed": 9,
+            "pass_rate": 0.962185,
+            "failure_buckets": {
+              "invalid accepted": 1,
+              "parse error": 8
+            },
+            "breakdown": {
+              "invalid": {
+                "total": 238,
+                "scored": 238,
+                "passed": 229,
+                "failed": 9,
+                "pass_rate": 0.962185
+              }
+            },
+            "scoring": {
+              "method": "DTD validation verdict (valid documents validate, invalid documents fail)",
+              "notes": "valid XMLTS documents must validate against their DOCTYPE; invalid documents are well-formed but must fail DTD validation. Legacy XML 1.0 editions and NAMESPACE=no tests are excluded by the manifest."
+            }
+          },
+          "known_failures": {
+            "count": 9,
+            "sample": [
+              {
+                "id": "ibm-invalid-P32-ibm32i01.xml",
+                "kind": "invalid",
+                "bucket": "invalid accepted",
+                "reason": "expected invalid, got valid"
+              },
+              {
+                "id": "ibm-invalid-P56-ibm56i03.xml",
+                "kind": "invalid",
+                "bucket": "parse error",
+                "reason": "Moxml::ParseError: XML parse error at byte 189: ID attribute UniqueName must have #IMPLIED or #REQUIRED default (rule: attlist_decl)"
+              },
+              {
+                "id": "ibm-invalid-P56-ibm56i05.xml",
+                "kind": "invalid",
+                "bucket": "parse error",
+                "reason": "Moxml::ParseError: XML parse error at byte 181: ID attribute UniqueName must have #IMPLIED or #REQUIRED default (rule: attlist_decl)"
+              },
+              {
+                "id": "id04",
+                "kind": "invalid",
+                "bucket": "parse error",
+                "reason": "Moxml::ParseError: XML parse error at byte 49: ID attribute id2 must have #IMPLIED or #REQUIRED default (rule: attlist_decl)"
+              },
+              {
+                "id": "id05",
+                "kind": "invalid",
+                "bucket": "parse error",
+                "reason": "Moxml::ParseError: XML parse error at byte 80: ID attribute id2 must have #IMPLIED or #REQUIRED default (rule: attlist_decl)"
+              },
+              {
+                "id": "invalid-bo-1",
+                "kind": "invalid",
+                "bucket": "parse error",
+                "reason": "ArgumentError: invalid byte sequence in UTF-8"
+              },
+              {
+                "id": "invalid-bo-2",
+                "kind": "invalid",
+                "bucket": "parse error",
+                "reason": "ArgumentError: invalid byte sequence in UTF-8"
+              },
+              {
+                "id": "invalid-bo-4",
+                "kind": "invalid",
+                "bucket": "parse error",
+                "reason": "ArgumentError: invalid byte sequence in UTF-8"
+              },
+              {
+                "id": "invalid-bo-5",
+                "kind": "invalid",
+                "bucket": "parse error",
+                "reason": "ArgumentError: invalid byte sequence in UTF-8"
               }
             ]
           }
@@ -3956,7 +4052,7 @@
     },
     "c14n": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.25,
+        "moxml-ruby": 0.315789,
         "moxml-rs": 0.184211
       }
     },
@@ -3964,6 +4060,11 @@
       "pass_rate_floor": {
         "moxml-ruby": 0.761006,
         "moxml-rs": 0.754717
+      }
+    },
+    "dtd-validation": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.962185
       }
     }
   },
