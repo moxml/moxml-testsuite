@@ -128,7 +128,7 @@ manifest.fetch("groups").each do |group|
     end
 
     begin
-      document = context.parse(File.binread(path))
+      document = context.parse(File.binread(path), base_uri: path)
       errors = schema.validate(document)
       actual_valid = errors.empty?
       expected_valid = instance["expected"] == "valid"
