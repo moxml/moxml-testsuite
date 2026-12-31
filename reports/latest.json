@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T08:08:36Z",
-  "commit": "9ef45a6",
+  "generated_at": "2026-12-31T14:11:15Z",
+  "commit": "0bdcbfbd9379f6df35694f9ee2fa007812bbe2ba",
   "environment": {
     "ruby": "4.1.0",
-    "cargo": "cargo 1.94.0 (85eff7c80 2026-01-15)",
-    "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
-    "platform": "darwin23"
+    "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "platform": "linux"
   },
   "suites": {
     "xmlts": {
@@ -36,16 +36,40 @@
       ]
     },
     "html5lib-tree-construction": {
-      "title": "html5lib tree-construction tests",
+      "title": "html5lib tree-construction tests (legacy snapshot)",
       "version": "html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9",
       "source_url": "https://github.com/html5lib/html5lib-tests/archive/9329e64694e7835d0dcff9811e22856ef6ad16f9.tar.gz",
       "sha256": "37d2a0619856234e0631cfb08cf77f32420cba07ad4f3b3871ea991126cc5b57",
+      "role": "legacy_trend",
+      "note": "Frozen html5lib-tests 1,792-case tree-construction snapshot retained as a trend line for historical comparison; the primary HTML5 tree-construction suite is wpt-html-parsing.",
       "status": "wired",
       "total": 1792,
       "files": 57,
+      "categories": {
+        "tree-construction": 1792
+      },
       "fragment": 192,
       "script_on": 8,
       "script_off": 27
+    },
+    "wpt-html-parsing": {
+      "title": "web-platform-tests HTML parsing tree-construction suite",
+      "version": "wpt@2d0609126d9c957eb411405e1efe136d0d3fe338",
+      "source_url": "https://github.com/web-platform-tests/wpt",
+      "sha256": "cecd9c332ba8ff432656f71c57bb93c4789d9a0efef15893532c79556a4ca800",
+      "commit": "2d0609126d9c957eb411405e1efe136d0d3fe338",
+      "path": "html/syntax/parsing/resources",
+      "role": "primary",
+      "note": "Pinned web-platform-tests html/syntax/parsing/resources tree-construction .dat suite (the upstream continuation of html5lib-tests), wired into the default report run. WPT has no standalone tokenizer/encoding/serializer .dat vectors at this commit; those are tracked in not_wired with the html5lib-tests equivalents.",
+      "status": "wired",
+      "total": 1973,
+      "files": 62,
+      "categories": {
+        "tree-construction": 1973
+      },
+      "fragment": 206,
+      "script_on": 14,
+      "script_off": 28
     },
     "xsd": {
       "title": "W3C XML Schema Test Suite (XSD 1.0 test sets)",
@@ -203,9 +227,14 @@
             "scored": 2336,
             "passed": 1931,
             "failed": 405,
+            "skipped": 249,
             "not_scored": 240,
             "missing": 9,
             "pass_rate": 0.826627,
+            "exclusions": {
+              "DTD validity not evaluated": 240,
+              "missing file": 9
+            },
             "failure_buckets": {
               "not-wf accepted": 394,
               "valid rejected": 11
@@ -215,28 +244,63 @@
                 "total": 812,
                 "accepted": 801,
                 "rejected": 11,
-                "missing": 0
+                "missing": 0,
+                "scored": 812,
+                "passed": 801,
+                "failed": 11,
+                "not_scored": 0,
+                "skipped": 0,
+                "expectation": "accepted",
+                "pass_rate": 0.986453
               },
               "not-wf": {
                 "total": 1498,
                 "accepted": 394,
                 "rejected": 1097,
-                "missing": 7
+                "missing": 7,
+                "scored": 1491,
+                "passed": 1097,
+                "failed": 394,
+                "not_scored": 0,
+                "skipped": 7,
+                "exclusions": {
+                  "missing file": 7
+                },
+                "expectation": "rejected",
+                "pass_rate": 0.735748
               },
               "error": {
                 "total": 33,
                 "accepted": 33,
                 "rejected": 0,
-                "missing": 0
+                "missing": 0,
+                "scored": 33,
+                "passed": 33,
+                "failed": 0,
+                "not_scored": 0,
+                "skipped": 0,
+                "expectation": "accepted",
+                "pass_rate": 1.0
               },
               "invalid": {
                 "total": 242,
                 "accepted": 234,
                 "rejected": 6,
                 "missing": 2,
+                "scored": 0,
+                "passed": 0,
+                "failed": 0,
+                "not_scored": 240,
+                "skipped": 242,
+                "exclusions": {
+                  "DTD validity not evaluated": 240,
+                  "missing file": 2
+                },
                 "dtd_validity": "not_evaluated",
                 "wf_accepted": 234,
-                "wf_rejected": 6
+                "wf_rejected": 6,
+                "expectation": "not_scored",
+                "pass_rate": 0.0
               }
             },
             "scoring": {
@@ -499,23 +563,36 @@
           "metrics": {
             "total": 1792,
             "scored": 1792,
-            "passed": 1727,
-            "failed": 65,
+            "passed": 1737,
+            "failed": 55,
             "unsupported": 0,
             "missing": 0,
-            "pass_rate": 0.963728,
+            "skipped": 0,
+            "pass_rate": 0.969308,
             "failure_buckets": {
               "DOCTYPE mismatch": 3,
-              "tree mismatch": 62
+              "tree mismatch": 52
             },
             "unsupported_buckets": {},
+            "categories": {
+              "tree-construction": {
+                "total": 1792,
+                "passed": 1737,
+                "failed": 55,
+                "unsupported": 0,
+                "missing": 0,
+                "scored": 1792,
+                "skipped": 0,
+                "pass_rate": 0.969308
+              }
+            },
             "by_kind": {
               "document": {
                 "scored": 1600,
-                "passed": 1557,
-                "failed": 43,
+                "passed": 1567,
+                "failed": 33,
                 "unsupported": 0,
-                "pass_rate": 0.973125
+                "pass_rate": 0.979375
               },
               "fragment": {
                 "scored": 192,
@@ -531,207 +608,247 @@
             }
           },
           "known_failures": {
-            "count": 65,
+            "count": 55,
             "sample": [
               {
                 "id": "doctype01.dat#0017",
+                "category": "tree-construction",
                 "bucket": "DOCTYPE mismatch",
                 "reason": "line 1: expected \"<!DOCTYPE potato>\", got \"<!DOCTYPE potato \\\"\\\" \\\"ddd\\\">\""
               },
               {
                 "id": "adoption02.dat#0003",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected \"      <table>\", got \"        <nobr>\""
               },
               {
                 "id": "doctype01.dat#0024",
+                "category": "tree-construction",
                 "bucket": "DOCTYPE mismatch",
                 "reason": "line 1: expected \"<!DOCTYPE potato \\\"go\\\" \\\"\\\">\", got \"<!DOCTYPE potato \\\"go\\\" \\\">Hello\\\">\""
               },
               {
                 "id": "foreign-fragment.dat#0004",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 2: expected \"  \\\"X\\\"\", got \"\\\"X\\\"\""
               },
               {
                 "id": "doctype01.dat#0031",
+                "category": "tree-construction",
                 "bucket": "DOCTYPE mismatch",
                 "reason": "line 1: expected \"<!DOCTYPE root-element>\", got \"<!DOCTYPE root-element \\\"uri\\\" \\\"\\\">\""
               },
               {
                 "id": "foreign-fragment.dat#0052",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 1: expected \"\\\"X\\\"\", got nil"
               },
               {
                 "id": "foreign-fragment.dat#0062",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 2: expected \"<svg foo>\", got \"<foo>\""
               },
               {
                 "id": "foreign-fragment.dat#0063",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 2: expected \"<svg foo>\", got \"<foo>\""
               },
               {
                 "id": "foreign-fragment.dat#0066",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 2: expected \"<svg foo>\", got \"<foo>\""
               },
               {
                 "id": "menuitem-element.dat#0014",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected \"      <menuitem>\", got nil"
               },
               {
                 "id": "plain-text-unsafe.dat#0001",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 4: expected \"    \\\"FOO\\rZOO\\\"\", got \"    \\\"FOO\""
               },
               {
                 "id": "quirks01.dat#0001",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected \"    <table>\", got \"      <table>\""
               },
               {
                 "id": "tests1.dat#0030",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 5: expected \"      <b>\", got \"      <option>\""
               },
               {
                 "id": "tests1.dat#0100",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 5: expected \"      <b>\", got \"      <option>\""
               },
               {
                 "id": "tests10.dat#0004",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected \"      <svg svg>\", got nil"
               },
               {
                 "id": "tests10.dat#0005",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 7: expected \"        <svg svg>\", got nil"
               },
               {
                 "id": "tests10.dat#0017",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 10: expected \"              <svg svg>\", got \"              \\\"foobarbaz\\\"\""
               },
               {
                 "id": "tests10.dat#0018",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected \"      <svg svg>\", got \"      \\\"foobarbaz\\\"\""
               },
               {
-                "id": "tests10.dat#0023",
-                "bucket": "tree mismatch",
-                "reason": "line 7: expected \"      xlink href=\\\"foo\\\"\", got \"      xlink:href=\\\"foo\\\"\""
-              },
-              {
-                "id": "tests10.dat#0024",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"    xml:lang=\\\"en\\\"\", got \"    xml lang=\\\"en\\\"\""
-              },
-              {
-                "id": "tests10.dat#0025",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"    xml:lang=\\\"en\\\"\", got \"    xml lang=\\\"en\\\"\""
-              },
-              {
-                "id": "tests10.dat#0026",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"    xml:lang=\\\"en\\\"\", got \"    xml lang=\\\"en\\\"\""
-              },
-              {
-                "id": "tests14.dat#0004",
-                "bucket": "tree mismatch",
-                "reason": "line 3: expected \"  xml:lang=\\\"bar\\\"\", got \"  xml lang=\\\"bar\\\"\""
-              },
-              {
                 "id": "tests18.dat#0014",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected \"      <plaintext>\", got \"      \\\"X\\\"\""
               },
               {
                 "id": "tests18.dat#0015",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected \"      <plaintext>\", got \"      \\\"a\\\"\""
               },
               {
                 "id": "tests4.dat#0009",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 1: expected \"\\\"<!-- inside </script> -->\\\"\", got \"\\\"<!-- inside \\\"\""
               },
               {
                 "id": "tests6.dat#0027",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 1: expected \"<col>\", got \"\\\"foo\\\"\""
               },
               {
                 "id": "tests6.dat#0030",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 1: expected \"<frame>\", got nil"
               },
               {
                 "id": "tests6.dat#0037",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 1: expected \"<tr>\", got nil"
               },
               {
                 "id": "tests6.dat#0039",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 1: expected \"<tr>\", got nil"
               },
               {
                 "id": "tests6.dat#0044",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 1: expected \"<tbody>\", got nil"
               },
               {
                 "id": "tests7.dat#0034",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 5: expected \"      <keygen>\", got \"    <keygen>\""
               },
               {
                 "id": "tests9.dat#0005",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected \"      <math math>\", got nil"
               },
               {
                 "id": "tests9.dat#0006",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 7: expected \"        <math math>\", got nil"
               },
               {
                 "id": "tests9.dat#0018",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 10: expected \"              <math math>\", got \"              \\\"foobarbaz\\\"\""
               },
               {
                 "id": "tests9.dat#0019",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected \"      <math math>\", got \"      \\\"foobarbaz\\\"\""
               },
               {
-                "id": "tests9.dat#0024",
+                "id": "tests_innerHTML_1.dat#0009",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
-                "reason": "line 7: expected \"      xlink href=\\\"foo\\\"\", got \"      xlink:href=\\\"foo\\\"\""
+                "reason": "line 1: expected \"<tbody>\", got \"<table>\""
               },
               {
-                "id": "tests9.dat#0025",
+                "id": "tests_innerHTML_1.dat#0010",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
-                "reason": "line 6: expected \"    xml:lang=\\\"en\\\"\", got \"    xml lang=\\\"en\\\"\""
+                "reason": "line 1: expected \"<tbody>\", got nil"
               },
               {
-                "id": "tests9.dat#0026",
+                "id": "tests_innerHTML_1.dat#0028",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
-                "reason": "line 6: expected \"    xml:lang=\\\"en\\\"\", got \"    xml lang=\\\"en\\\"\""
+                "reason": "line 2: expected \"  <span>\", got \"  <html>\""
               },
               {
-                "id": "tests9.dat#0027",
+                "id": "tests_innerHTML_1.dat#0036",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
-                "reason": "line 6: expected \"    xml:lang=\\\"en\\\"\", got \"    xml lang=\\\"en\\\"\""
+                "reason": "line 1: expected \"<col>\", got nil"
+              },
+              {
+                "id": "tests_innerHTML_1.dat#0037",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected \"<col>\", got \"<a>\""
+              },
+              {
+                "id": "tests_innerHTML_1.dat#0045",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 2: expected \"<tr>\", got nil"
+              },
+              {
+                "id": "tests_innerHTML_1.dat#0046",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 2: expected \"<tr>\", got nil"
+              },
+              {
+                "id": "tests_innerHTML_1.dat#0047",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected \"<tr>\", got \"<a>\""
+              },
+              {
+                "id": "tests_innerHTML_1.dat#0057",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected \"<td>\", got nil"
               }
             ]
           },
@@ -740,20 +857,354 @@
             "sample": []
           }
         },
+        "wpt-html-parsing": {
+          "metrics": {
+            "total": 1973,
+            "scored": 1967,
+            "passed": 1806,
+            "failed": 161,
+            "unsupported": 6,
+            "missing": 0,
+            "skipped": 6,
+            "pass_rate": 0.918149,
+            "failure_buckets": {
+              "DOCTYPE mismatch": 3,
+              "tree mismatch": 158
+            },
+            "unsupported_buckets": {
+              "script-on (no scripting flag)": 6
+            },
+            "categories": {
+              "tree-construction": {
+                "total": 1973,
+                "passed": 1806,
+                "failed": 161,
+                "unsupported": 6,
+                "missing": 0,
+                "exclusions": {
+                  "script-on (no scripting flag)": 6
+                },
+                "scored": 1967,
+                "skipped": 6,
+                "pass_rate": 0.918149
+              }
+            },
+            "by_kind": {
+              "document": {
+                "scored": 1761,
+                "passed": 1624,
+                "failed": 137,
+                "unsupported": 6,
+                "pass_rate": 0.922203
+              },
+              "fragment": {
+                "scored": 206,
+                "passed": 182,
+                "failed": 24,
+                "unsupported": 0,
+                "pass_rate": 0.883495
+              }
+            },
+            "scoring": {
+              "method": "exact tree match (html5lib tree-dump format)",
+              "notes": "parser errors are not compared; #script-on tests, foreign (svg/math) fragment contexts and template contents are scored (template children serialize under the content pseudo-node)."
+            }
+          },
+          "known_failures": {
+            "count": 161,
+            "sample": [
+              {
+                "id": "wpt/doctype01.dat#0017",
+                "category": "tree-construction",
+                "bucket": "DOCTYPE mismatch",
+                "reason": "line 1: expected \"<!DOCTYPE potato>\", got \"<!DOCTYPE potato \\\"\\\" \\\"ddd\\\">\""
+              },
+              {
+                "id": "wpt/adoption02.dat#0003",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"      <table>\", got \"        <nobr>\""
+              },
+              {
+                "id": "wpt/doctype01.dat#0024",
+                "category": "tree-construction",
+                "bucket": "DOCTYPE mismatch",
+                "reason": "line 1: expected \"<!DOCTYPE potato \\\"go\\\" \\\"\\\">\", got \"<!DOCTYPE potato \\\"go\\\" \\\">Hello\\\">\""
+              },
+              {
+                "id": "wpt/adoption02.dat#0004",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"      <table>\", got \"        <a>\""
+              },
+              {
+                "id": "wpt/doctype01.dat#0031",
+                "category": "tree-construction",
+                "bucket": "DOCTYPE mismatch",
+                "reason": "line 1: expected \"<!DOCTYPE root-element>\", got \"<!DOCTYPE root-element \\\"uri\\\" \\\"\\\">\""
+              },
+              {
+                "id": "wpt/foreign-fragment.dat#0004",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 2: expected \"  \\\"X\\\"\", got \"\\\"X\\\"\""
+              },
+              {
+                "id": "wpt/foreign-fragment.dat#0052",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected \"\\\"X\\\"\", got nil"
+              },
+              {
+                "id": "wpt/foreign-fragment.dat#0062",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 2: expected \"<svg foo>\", got \"<foo>\""
+              },
+              {
+                "id": "wpt/foreign-fragment.dat#0063",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 2: expected \"<svg foo>\", got \"<foo>\""
+              },
+              {
+                "id": "wpt/foreign-fragment.dat#0066",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 2: expected \"<svg foo>\", got \"<foo>\""
+              },
+              {
+                "id": "wpt/html5test-com.dat#0012",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected \"<?import namespace=\\\"foo\\\" implementation=\\\"#bar\\\"?>\", got \"<!-- ?import namespace=\\\"foo\\\" implementation=\\\"#bar\\\" -->\""
+              },
+              {
+                "id": "wpt/html5test-com.dat#0014",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"        \\\"x\\\"\", got \"        <!-- [CDATA[x]] -->\""
+              },
+              {
+                "id": "wpt/html5test-com.dat#0015",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"        \\\"x\\\"\", got \"        <!-- [CDATA[x]] -->\""
+              },
+              {
+                "id": "wpt/html5test-com.dat#0018",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"        \\\"x\\\"\", got \"        <!-- [CDATA[x]] -->\""
+              },
+              {
+                "id": "wpt/menuitem-element.dat#0014",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"      <menuitem>\", got nil"
+              },
+              {
+                "id": "wpt/plain-text-unsafe.dat#0001",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    \\\"FOO\\rZOO\\\"\", got \"    \\\"FOO\""
+              },
+              {
+                "id": "wpt/plain-text-unsafe.dat#0024",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 3: expected \"  <body>\", got \"  <frameset>\""
+              },
+              {
+                "id": "wpt/plain-text-unsafe.dat#0026",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"        \\\"ab\\\"\", got \"        <!-- [CDATA[a\ufffdb]] -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0001",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?something ?>\", got \"    <!-- ?something -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0002",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?something ?>\", got \"    <!-- ?something -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0003",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?something good?>\", got \"    <!-- ?something good -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0004",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?something else is good?>\", got \"    <!-- ?something else is good -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0005",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?one ?>\", got \"    <!-- ?one -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0006",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"    <?good ?>\", got \"    <!-- ?good? -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0007",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?hey there?>\", got \"    <!-- ?hey there? -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0008",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?hey there?>\", got \"    <!-- ?hey   there? -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0009",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?hey ?there?>\", got \"    <!-- ?hey?there -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0010",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?hey there=1?>\", got \"    <!-- ?hey\\tthere=1? -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0011",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?hey there=1?>\", got \"    <!-- ?hey\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0012",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?hey there=1?>\", got \"    <!-- ?hey\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0013",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?hey there=1?>\", got \"    <!-- ?hey\\fthere=1? -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0014",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?something ? ?>\", got \"    <!-- ?something ?  -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0015",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?something x ?>\", got \"    <!-- ?something x  -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0016",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?something ?\\\\t   ??>\", got \"    <!-- ?something ?\\\\t   ?? -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0017",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?t d ?>\", got \"    <!-- ?t d  -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0018",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?module-handler ?>\", got \"    <!-- ?module-handler -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0019",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?module-handler data?>\", got \"    <!-- ?module-handler data -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0020",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?view-port ?>\", got \"    <!-- ?view-port -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0021",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?view-port data?>\", got \"    <!-- ?view-port data -->\""
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0022",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected \"    <?config-v2 ?>\", got \"    <!-- ?config-v2 -->\""
+              }
+            ]
+          },
+          "unsupported": {
+            "count": 6,
+            "sample": [
+              {
+                "id": "wpt/scripted_adoption01.dat#0001",
+                "category": "tree-construction",
+                "reason": "script-on: requires host JavaScript execution (document.write/DOM mutation)"
+              },
+              {
+                "id": "wpt/scripted_ark.dat#0001",
+                "category": "tree-construction",
+                "reason": "script-on: requires host JavaScript execution (document.write/DOM mutation)"
+              },
+              {
+                "id": "wpt/scripted_foster01.dat#0001",
+                "category": "tree-construction",
+                "reason": "script-on: requires host JavaScript execution (document.write/DOM mutation)"
+              },
+              {
+                "id": "wpt/scripted_foster01.dat#0002",
+                "category": "tree-construction",
+                "reason": "script-on: requires host JavaScript execution (document.write/DOM mutation)"
+              },
+              {
+                "id": "wpt/scripted_webkit01.dat#0001",
+                "category": "tree-construction",
+                "reason": "script-on: requires host JavaScript execution (document.write/DOM mutation)"
+              },
+              {
+                "id": "wpt/scripted_webkit01.dat#0002",
+                "category": "tree-construction",
+                "reason": "script-on: requires host JavaScript execution (document.write/DOM mutation)"
+              }
+            ]
+          }
+        },
         "xsd": {
           "metrics": {
             "total": 39387,
             "scored": 39268,
-            "passed": 38373,
-            "failed": 895,
+            "passed": 38411,
+            "failed": 857,
             "not_scored": 82,
             "not_applicable": 37,
             "missing": 0,
-            "pass_rate": 0.977208,
+            "pass_rate": 0.978176,
             "failure_buckets": {
               "instance: invalid accepted": 330,
               "instance: other": 3,
-              "instance: valid rejected": 176,
+              "instance: valid rejected": 138,
               "schema: invalid accepted": 386
             },
             "breakdown": {
@@ -770,12 +1221,12 @@
               "instance": {
                 "total": 25045,
                 "scored": 24938,
-                "passed": 24429,
-                "failed": 509,
+                "passed": 24467,
+                "failed": 471,
                 "not_scored": 70,
                 "not_applicable": 37,
                 "missing": 0,
-                "pass_rate": 0.979589
+                "pass_rate": 0.981113
               }
             },
             "scoring": {
@@ -784,7 +1235,7 @@
             }
           },
           "known_failures": {
-            "count": 895,
+            "count": 857,
             "sample": [
               {
                 "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-5:NISTXML-SV-II-atomic-decimal-fractionDigits-1-1",
@@ -1704,9 +2155,14 @@
             "scored": 2336,
             "passed": 1385,
             "failed": 951,
+            "skipped": 249,
             "not_scored": 240,
             "missing": 9,
             "pass_rate": 0.592894,
+            "exclusions": {
+              "DTD validity not evaluated": 240,
+              "missing file": 9
+            },
             "failure_buckets": {
               "error rejected": 26,
               "not-wf accepted": 705,
@@ -1717,28 +2173,63 @@
                 "total": 812,
                 "accepted": 592,
                 "rejected": 220,
-                "missing": 0
+                "missing": 0,
+                "scored": 812,
+                "passed": 592,
+                "failed": 220,
+                "not_scored": 0,
+                "skipped": 0,
+                "expectation": "accepted",
+                "pass_rate": 0.729064
               },
               "not-wf": {
                 "total": 1498,
                 "accepted": 705,
                 "rejected": 786,
-                "missing": 7
+                "missing": 7,
+                "scored": 1491,
+                "passed": 786,
+                "failed": 705,
+                "not_scored": 0,
+                "skipped": 7,
+                "exclusions": {
+                  "missing file": 7
+                },
+                "expectation": "rejected",
+                "pass_rate": 0.527163
               },
               "error": {
                 "total": 33,
                 "accepted": 7,
                 "rejected": 26,
-                "missing": 0
+                "missing": 0,
+                "scored": 33,
+                "passed": 7,
+                "failed": 26,
+                "not_scored": 0,
+                "skipped": 0,
+                "expectation": "accepted",
+                "pass_rate": 0.212121
               },
               "invalid": {
                 "total": 242,
                 "accepted": 161,
                 "rejected": 79,
                 "missing": 2,
+                "scored": 0,
+                "passed": 0,
+                "failed": 0,
+                "not_scored": 240,
+                "skipped": 242,
+                "exclusions": {
+                  "DTD validity not evaluated": 240,
+                  "missing file": 2
+                },
                 "dtd_validity": "not_evaluated",
                 "wf_accepted": 161,
-                "wf_rejected": 79
+                "wf_rejected": 79,
+                "expectation": "not_scored",
+                "pass_rate": 0.0
               }
             },
             "scoring": {
@@ -2001,23 +2492,36 @@
           "metrics": {
             "total": 1792,
             "scored": 1792,
-            "passed": 1722,
-            "failed": 70,
+            "passed": 1732,
+            "failed": 60,
             "unsupported": 0,
             "missing": 0,
-            "pass_rate": 0.960938,
+            "skipped": 0,
+            "pass_rate": 0.966518,
             "failure_buckets": {
               "DOCTYPE mismatch": 8,
-              "tree mismatch": 62
+              "tree mismatch": 52
             },
             "unsupported_buckets": {},
+            "categories": {
+              "tree-construction": {
+                "total": 1792,
+                "passed": 1732,
+                "failed": 60,
+                "unsupported": 0,
+                "missing": 0,
+                "scored": 1792,
+                "skipped": 0,
+                "pass_rate": 0.966518
+              }
+            },
             "by_kind": {
               "document": {
                 "scored": 1600,
-                "passed": 1552,
-                "failed": 48,
+                "passed": 1562,
+                "failed": 38,
                 "unsupported": 0,
-                "pass_rate": 0.97
+                "pass_rate": 0.97625
               },
               "fragment": {
                 "scored": 192,
@@ -2033,213 +2537,587 @@
             }
           },
           "known_failures": {
-            "count": 70,
+            "count": 60,
             "sample": [
               {
                 "id": "doctype01.dat#0017",
+                "category": "tree-construction",
                 "bucket": "DOCTYPE mismatch",
                 "reason": "line 1: expected Some(\"<!DOCTYPE potato>\"), got Some(\"<!DOCTYPE potato \\\"\\\" \\\"ddd\\\">\")"
               },
               {
                 "id": "adoption02.dat#0003",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected Some(\"      <table>\"), got Some(\"        <nobr>\")"
               },
               {
                 "id": "doctype01.dat#0024",
+                "category": "tree-construction",
                 "bucket": "DOCTYPE mismatch",
                 "reason": "line 1: expected Some(\"<!DOCTYPE potato \\\"go\\\" \\\"\\\">\"), got Some(\"<!DOCTYPE potato \\\"go\\\" \\\">Hello\\\">\")"
               },
               {
                 "id": "foreign-fragment.dat#0004",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 2: expected Some(\"  \\\"X\\\"\"), got Some(\"\\\"X\\\"\")"
               },
               {
                 "id": "doctype01.dat#0031",
+                "category": "tree-construction",
                 "bucket": "DOCTYPE mismatch",
                 "reason": "line 1: expected Some(\"<!DOCTYPE root-element>\"), got Some(\"<!DOCTYPE root-element \\\"uri\\\" \\\"\\\">\")"
               },
               {
                 "id": "foreign-fragment.dat#0052",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 1: expected Some(\"\\\"X\\\"\"), got Some(\"\")"
               },
               {
                 "id": "tests2.dat#0035",
+                "category": "tree-construction",
                 "bucket": "DOCTYPE mismatch",
                 "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  X -->\")"
               },
               {
                 "id": "foreign-fragment.dat#0062",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 2: expected Some(\"<svg foo>\"), got Some(\"<foo>\")"
               },
               {
                 "id": "tests2.dat#0042",
+                "category": "tree-construction",
                 "bucket": "DOCTYPE mismatch",
                 "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  XXX - XXX  -->\")"
               },
               {
                 "id": "foreign-fragment.dat#0063",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 2: expected Some(\"<svg foo>\"), got Some(\"<foo>\")"
               },
               {
                 "id": "tests2.dat#0043",
+                "category": "tree-construction",
                 "bucket": "DOCTYPE mismatch",
                 "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  XXX - XXX -->\")"
               },
               {
                 "id": "foreign-fragment.dat#0066",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 2: expected Some(\"<svg foo>\"), got Some(\"<foo>\")"
               },
               {
                 "id": "tests2.dat#0044",
+                "category": "tree-construction",
                 "bucket": "DOCTYPE mismatch",
                 "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  XXX - XXX - XXX  -->\")"
               },
               {
                 "id": "menuitem-element.dat#0014",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected Some(\"      <menuitem>\"), got None"
               },
               {
                 "id": "tests2.dat#0060",
+                "category": "tree-construction",
                 "bucket": "DOCTYPE mismatch",
                 "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!-- x -->\")"
               },
               {
                 "id": "plain-text-unsafe.dat#0001",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 4: expected Some(\"    \\\"FOO\\rZOO\\\"\"), got Some(\"    \\\"FOO\")"
               },
               {
                 "id": "quirks01.dat#0001",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected Some(\"    <table>\"), got Some(\"      <table>\")"
               },
               {
                 "id": "tests1.dat#0030",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 5: expected Some(\"      <b>\"), got Some(\"      <option>\")"
               },
               {
                 "id": "tests1.dat#0100",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 5: expected Some(\"      <b>\"), got Some(\"      <option>\")"
               },
               {
                 "id": "tests10.dat#0004",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected Some(\"      <svg svg>\"), got None"
               },
               {
                 "id": "tests10.dat#0005",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 7: expected Some(\"        <svg svg>\"), got None"
               },
               {
                 "id": "tests10.dat#0017",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 10: expected Some(\"              <svg svg>\"), got Some(\"              \\\"foobarbaz\\\"\")"
               },
               {
                 "id": "tests10.dat#0018",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected Some(\"      <svg svg>\"), got Some(\"      \\\"foobarbaz\\\"\")"
               },
               {
-                "id": "tests10.dat#0023",
-                "bucket": "tree mismatch",
-                "reason": "line 7: expected Some(\"      xlink href=\\\"foo\\\"\"), got Some(\"      xlink:href=\\\"foo\\\"\")"
-              },
-              {
-                "id": "tests10.dat#0024",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected Some(\"    xml:lang=\\\"en\\\"\"), got Some(\"    xml lang=\\\"en\\\"\")"
-              },
-              {
-                "id": "tests10.dat#0025",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected Some(\"    xml:lang=\\\"en\\\"\"), got Some(\"    xml lang=\\\"en\\\"\")"
-              },
-              {
-                "id": "tests10.dat#0026",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected Some(\"    xml:lang=\\\"en\\\"\"), got Some(\"    xml lang=\\\"en\\\"\")"
-              },
-              {
-                "id": "tests14.dat#0004",
-                "bucket": "tree mismatch",
-                "reason": "line 3: expected Some(\"  xml:lang=\\\"bar\\\"\"), got Some(\"  xml lang=\\\"bar\\\"\")"
-              },
-              {
                 "id": "tests18.dat#0014",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected Some(\"      <plaintext>\"), got Some(\"      \\\"X\\\"\")"
               },
               {
                 "id": "tests18.dat#0015",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected Some(\"      <plaintext>\"), got Some(\"      \\\"a\\\"\")"
               },
               {
                 "id": "tests4.dat#0009",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 1: expected Some(\"\\\"<!-- inside </script> -->\\\"\"), got Some(\"\\\"<!-- inside \\\"\")"
               },
               {
                 "id": "tests6.dat#0027",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 1: expected Some(\"<col>\"), got Some(\"\\\"foo\\\"\")"
               },
               {
                 "id": "tests6.dat#0030",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 1: expected Some(\"<frame>\"), got Some(\"\")"
               },
               {
                 "id": "tests6.dat#0037",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 1: expected Some(\"<tr>\"), got Some(\"\")"
               },
               {
                 "id": "tests6.dat#0039",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 1: expected Some(\"<tr>\"), got Some(\"\")"
               },
               {
                 "id": "tests6.dat#0044",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 1: expected Some(\"<tbody>\"), got Some(\"\")"
               },
               {
                 "id": "tests7.dat#0034",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 5: expected Some(\"      <keygen>\"), got Some(\"    <keygen>\")"
               },
               {
                 "id": "tests9.dat#0005",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected Some(\"      <math math>\"), got None"
               },
               {
                 "id": "tests9.dat#0006",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 7: expected Some(\"        <math math>\"), got None"
               },
               {
                 "id": "tests9.dat#0018",
+                "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 10: expected Some(\"              <math math>\"), got Some(\"              \\\"foobarbaz\\\"\")"
+              },
+              {
+                "id": "tests9.dat#0019",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"      <math math>\"), got Some(\"      \\\"foobarbaz\\\"\")"
+              },
+              {
+                "id": "tests_innerHTML_1.dat#0009",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected Some(\"<tbody>\"), got Some(\"<table>\")"
+              },
+              {
+                "id": "tests_innerHTML_1.dat#0010",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected Some(\"<tbody>\"), got Some(\"\")"
+              },
+              {
+                "id": "tests_innerHTML_1.dat#0028",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 2: expected Some(\"  <span>\"), got Some(\"  <html>\")"
+              },
+              {
+                "id": "tests_innerHTML_1.dat#0036",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected Some(\"<col>\"), got Some(\"\")"
               }
             ]
           },
           "unsupported": {
             "count": 0,
             "sample": []
+          }
+        },
+        "wpt-html-parsing": {
+          "metrics": {
+            "total": 1973,
+            "scored": 1967,
+            "passed": 1801,
+            "failed": 166,
+            "unsupported": 6,
+            "missing": 0,
+            "skipped": 6,
+            "pass_rate": 0.915608,
+            "failure_buckets": {
+              "DOCTYPE mismatch": 8,
+              "tree mismatch": 158
+            },
+            "unsupported_buckets": {
+              "script-on (no scripting flag)": 6
+            },
+            "categories": {
+              "tree-construction": {
+                "total": 1973,
+                "passed": 1801,
+                "failed": 166,
+                "unsupported": 6,
+                "missing": 0,
+                "exclusions": {
+                  "script-on (no scripting flag)": 6
+                },
+                "scored": 1967,
+                "skipped": 6,
+                "pass_rate": 0.915608
+              }
+            },
+            "by_kind": {
+              "document": {
+                "scored": 1761,
+                "passed": 1619,
+                "failed": 142,
+                "unsupported": 6,
+                "pass_rate": 0.919364
+              },
+              "fragment": {
+                "scored": 206,
+                "passed": 182,
+                "failed": 24,
+                "unsupported": 0,
+                "pass_rate": 0.883495
+              }
+            },
+            "scoring": {
+              "method": "exact tree match (html5lib tree-dump format)",
+              "notes": "parser errors are not compared; #script-on tests, foreign (svg/math) fragment contexts and template contents are scored (template children serialize under the content pseudo-node)."
+            }
+          },
+          "known_failures": {
+            "count": 166,
+            "sample": [
+              {
+                "id": "wpt/doctype01.dat#0017",
+                "category": "tree-construction",
+                "bucket": "DOCTYPE mismatch",
+                "reason": "line 1: expected Some(\"<!DOCTYPE potato>\"), got Some(\"<!DOCTYPE potato \\\"\\\" \\\"ddd\\\">\")"
+              },
+              {
+                "id": "wpt/adoption02.dat#0003",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"      <table>\"), got Some(\"        <nobr>\")"
+              },
+              {
+                "id": "wpt/doctype01.dat#0024",
+                "category": "tree-construction",
+                "bucket": "DOCTYPE mismatch",
+                "reason": "line 1: expected Some(\"<!DOCTYPE potato \\\"go\\\" \\\"\\\">\"), got Some(\"<!DOCTYPE potato \\\"go\\\" \\\">Hello\\\">\")"
+              },
+              {
+                "id": "wpt/adoption02.dat#0004",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"      <table>\"), got Some(\"        <a>\")"
+              },
+              {
+                "id": "wpt/doctype01.dat#0031",
+                "category": "tree-construction",
+                "bucket": "DOCTYPE mismatch",
+                "reason": "line 1: expected Some(\"<!DOCTYPE root-element>\"), got Some(\"<!DOCTYPE root-element \\\"uri\\\" \\\"\\\">\")"
+              },
+              {
+                "id": "wpt/foreign-fragment.dat#0004",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 2: expected Some(\"  \\\"X\\\"\"), got Some(\"\\\"X\\\"\")"
+              },
+              {
+                "id": "wpt/tests2.dat#0035",
+                "category": "tree-construction",
+                "bucket": "DOCTYPE mismatch",
+                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  X -->\")"
+              },
+              {
+                "id": "wpt/foreign-fragment.dat#0052",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected Some(\"\\\"X\\\"\"), got Some(\"\")"
+              },
+              {
+                "id": "wpt/tests2.dat#0042",
+                "category": "tree-construction",
+                "bucket": "DOCTYPE mismatch",
+                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  XXX - XXX  -->\")"
+              },
+              {
+                "id": "wpt/foreign-fragment.dat#0062",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 2: expected Some(\"<svg foo>\"), got Some(\"<foo>\")"
+              },
+              {
+                "id": "wpt/tests2.dat#0043",
+                "category": "tree-construction",
+                "bucket": "DOCTYPE mismatch",
+                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  XXX - XXX -->\")"
+              },
+              {
+                "id": "wpt/foreign-fragment.dat#0063",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 2: expected Some(\"<svg foo>\"), got Some(\"<foo>\")"
+              },
+              {
+                "id": "wpt/tests2.dat#0044",
+                "category": "tree-construction",
+                "bucket": "DOCTYPE mismatch",
+                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  XXX - XXX - XXX  -->\")"
+              },
+              {
+                "id": "wpt/foreign-fragment.dat#0066",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 2: expected Some(\"<svg foo>\"), got Some(\"<foo>\")"
+              },
+              {
+                "id": "wpt/tests2.dat#0060",
+                "category": "tree-construction",
+                "bucket": "DOCTYPE mismatch",
+                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!-- x -->\")"
+              },
+              {
+                "id": "wpt/html5test-com.dat#0012",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected Some(\"<?import namespace=\\\"foo\\\" implementation=\\\"#bar\\\"?>\"), got Some(\"<!-- ?import namespace=\\\"foo\\\" implementation=\\\"#bar\\\" -->\")"
+              },
+              {
+                "id": "wpt/html5test-com.dat#0014",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"        \\\"x\\\"\"), got Some(\"        <!-- [CDATA[x]] -->\")"
+              },
+              {
+                "id": "wpt/html5test-com.dat#0015",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"        \\\"x\\\"\"), got Some(\"        <!-- [CDATA[x]] -->\")"
+              },
+              {
+                "id": "wpt/html5test-com.dat#0018",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"        \\\"x\\\"\"), got Some(\"        <!-- [CDATA[x]] -->\")"
+              },
+              {
+                "id": "wpt/menuitem-element.dat#0014",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"      <menuitem>\"), got None"
+              },
+              {
+                "id": "wpt/plain-text-unsafe.dat#0001",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    \\\"FOO\\rZOO\\\"\"), got Some(\"    \\\"FOO\")"
+              },
+              {
+                "id": "wpt/plain-text-unsafe.dat#0024",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 3: expected Some(\"  <body>\"), got Some(\"  <frameset>\")"
+              },
+              {
+                "id": "wpt/plain-text-unsafe.dat#0026",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"        \\\"ab\\\"\"), got Some(\"        <!-- [CDATA[a\ufffdb]] -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0001",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?something ?>\"), got Some(\"    <!-- ?something -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0002",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?something ?>\"), got Some(\"    <!-- ?something -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0003",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?something good?>\"), got Some(\"    <!-- ?something good -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0004",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?something else is good?>\"), got Some(\"    <!-- ?something else is good -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0005",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?one ?>\"), got Some(\"    <!-- ?one -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0006",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"    <?good ?>\"), got Some(\"    <!-- ?good? -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0007",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?hey there?>\"), got Some(\"    <!-- ?hey there? -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0008",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?hey there?>\"), got Some(\"    <!-- ?hey   there? -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0009",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?hey ?there?>\"), got Some(\"    <!-- ?hey?there -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0010",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?hey there=1?>\"), got Some(\"    <!-- ?hey\\tthere=1? -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0011",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?hey there=1?>\"), got Some(\"    <!-- ?hey\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0012",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?hey there=1?>\"), got Some(\"    <!-- ?hey\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0013",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?hey there=1?>\"), got Some(\"    <!-- ?hey\\u{c}there=1? -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0014",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?something ? ?>\"), got Some(\"    <!-- ?something ?  -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0015",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?something x ?>\"), got Some(\"    <!-- ?something x  -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0016",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?something ?\\\\t   ??>\"), got Some(\"    <!-- ?something ?\\\\t   ?? -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0017",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?t d ?>\"), got Some(\"    <!-- ?t d  -->\")"
+              }
+            ]
+          },
+          "unsupported": {
+            "count": 6,
+            "sample": [
+              {
+                "id": "wpt/scripted_adoption01.dat#0001",
+                "category": "tree-construction",
+                "reason": "script-on: requires host JavaScript execution (document.write/DOM mutation)"
+              },
+              {
+                "id": "wpt/scripted_ark.dat#0001",
+                "category": "tree-construction",
+                "reason": "script-on: requires host JavaScript execution (document.write/DOM mutation)"
+              },
+              {
+                "id": "wpt/scripted_foster01.dat#0001",
+                "category": "tree-construction",
+                "reason": "script-on: requires host JavaScript execution (document.write/DOM mutation)"
+              },
+              {
+                "id": "wpt/scripted_foster01.dat#0002",
+                "category": "tree-construction",
+                "reason": "script-on: requires host JavaScript execution (document.write/DOM mutation)"
+              },
+              {
+                "id": "wpt/scripted_webkit01.dat#0001",
+                "category": "tree-construction",
+                "reason": "script-on: requires host JavaScript execution (document.write/DOM mutation)"
+              },
+              {
+                "id": "wpt/scripted_webkit01.dat#0002",
+                "category": "tree-construction",
+                "reason": "script-on: requires host JavaScript execution (document.write/DOM mutation)"
+              }
+            ]
           }
         },
         "xsd": {
@@ -3218,6 +4096,13 @@
       },
       "target": 0.95
     },
+    "wpt-html-parsing": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.918149,
+        "moxml-rs": 0.915608
+      },
+      "target": 1.0
+    },
     "xsd": {
       "pass_rate_floor": {
         "moxml-ruby": 0.902261,
@@ -3266,7 +4151,7 @@
   "not_wired": [
     {
       "id": "xsd-1.1",
-      "title": "W3C XML Schema Test Suite — XSD 1.1 test sets (saxonMeta, ibmMeta, oracleMeta)",
+      "title": "W3C XML Schema Test Suite \u2014 XSD 1.1 test sets (saxonMeta, ibmMeta, oracleMeta)",
       "status": "not_yet_wired",
       "reason": "XSD 1.1 features (assertions, CTA, conditional type assignment, 1.1 datatypes) are outside the XSD 1.0 processing model; the report covers the XSD 1.0 test sets only. XSD 1.1 feature work is tracked in moxml#916."
     },
@@ -3299,6 +4184,24 @@
       "title": "W3C XML Signature interoperability vectors",
       "status": "not_yet_wired",
       "reason": "No pinned external XML Signature suite runner is wired; wire when the XML Signature track (moxml#920) lands."
+    },
+    {
+      "id": "wpt-html-tokenizer",
+      "title": "HTML tokenizer test suite (html5lib-tests tokenizer/*.test)",
+      "status": "not_yet_wired",
+      "reason": "Investigated at the pinned WPT commit 2d0609126d9c957eb411405e1efe136d0d3fe338: web-platform-tests html/ has no tokenizer .dat/.test vector suite (html/syntax/parsing/resources is tree construction only). The tokenizer vectors remain in html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9 under tokenizer/*.test (13 files). The moxml runtimes expose no tokenizer event API yet; wire a pinned tokenizer runner when one lands."
+    },
+    {
+      "id": "wpt-html-encoding",
+      "title": "HTML encoding sniffing / decoding suite",
+      "status": "not_yet_wired",
+      "reason": "Investigated at the pinned WPT commit: WPT html/syntax/charset and html/syntax/parsing-html-fragments are browser DOM/JS tests (not standalone vector suites), and WPT encoding/ tests the Encoding Standard browser API. The only standalone HTML encoding vectors are html5lib-tests encoding/*.dat (pinned html5lib commit), which require an encoding-sniffing entry point; the moxml parse_html faces take decoded strings. Wire when byte-oriented encoding sniffing is exposed."
+    },
+    {
+      "id": "wpt-html-serializer",
+      "title": "HTML fragment serialization suite",
+      "status": "not_yet_wired",
+      "reason": "Investigated at the pinned WPT commit: WPT html/syntax/serializing-html-fragments contains browser DOM tests (JS harness + innerHTML/outerHTML expectations), not standalone vector fixtures. The standalone serializer vectors remain in html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9 under serializer/*.test (230 tests), but their inputs are token streams and moxml exposes no tokenizer-to-tree serializer input API. Wire a pinned serializer runner when the token-stream/serializer API lands."
     }
   ]
 }

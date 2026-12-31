@@ -18,6 +18,13 @@
       },
       "target": 0.95
     },
+    "wpt-html-parsing": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.918149,
+        "moxml-rs": 0.915608
+      },
+      "target": 1.0
+    },
     "xsd": {
       "pass_rate_floor": {
         "moxml-ruby": 0.902261,

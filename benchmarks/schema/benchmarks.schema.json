@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moxml.org/schemas/benchmarks.schema.json",
+  "title": "moxml cross-runtime benchmark report (schema moxml-bench/1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "generated_at", "publishable", "environment", "workloads", "operations", "engines"],
+  "properties": {
+    "schema": { "const": "moxml-bench/1" },
+    "generated_at": { "type": "string" },
+    "publishable": { "type": "boolean" },
+    "environment": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["platform", "cpus", "loadavg_1m", "ruby"],
+      "properties": {
+        "platform": { "type": "string" },
+        "machine": { "type": ["string", "null"] },
+        "cpus": { "type": "integer", "minimum": 1 },
+        "loadavg_1m": { "type": "number", "minimum": 0 },
+        "ruby": { "type": "string" },
+        "python": { "type": ["string", "null"] },
+        "rustc": { "type": ["string", "null"] },
+        "node": { "type": ["string", "null"] },
+        "cpu_model": { "type": ["string", "null"] }
+      }
+    },
+    "workloads": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["small", "large"],
+      "properties": {
+        "small": { "$ref": "#/$defs/workload" },
+        "large": { "$ref": "#/$defs/workload" }
+      }
+    },
+    "operations": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "engines": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "not_measured"],
+            "properties": {
+              "id": { "type": "string" },
+              "not_measured": { "type": "string" }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "family", "language", "runtime", "library", "clock", "results", "checks", "unsupported"],
+            "properties": {
+              "id": { "type": "string" },
+              "family": { "enum": ["moxml", "baseline"] },
+              "language": { "type": ["string", "null"] },
+              "runtime": { "type": "object" },
+              "library": { "type": "object" },
+              "clock": { "enum": ["cpu", "wall"] },
+              "results": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": { "$ref": "#/$defs/stats" }
+                }
+              },
+              "memory": {
+                "type": ["object", "null"],
+                "properties": {
+                  "peak_rss_bytes": { "type": "integer", "minimum": 0 },
+                  "rss_after_parse_bytes": { "type": "integer", "minimum": 0 }
+                }
+              },
+              "checks": { "type": "object" },
+              "unsupported": { "type": "object" }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "workload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["records", "fields_per_record", "bytes", "sha256", "expected_elements", "expected_fields", "expected_xpath_matches"],
+      "properties": {
+        "records": { "type": "integer", "minimum": 1 },
+        "fields_per_record": { "type": "integer", "minimum": 1 },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "minLength": 64, "maxLength": 64 },
+        "expected_elements": { "type": "integer", "minimum": 1 },
+        "expected_fields": { "type": "integer", "minimum": 1 },
+        "expected_xpath_matches": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["p50_us", "p99_us", "n", "samples_us"],
+      "properties": {
+        "p50_us": { "type": "number", "minimum": 0 },
+        "p99_us": { "type": "number", "minimum": 0 },
+        "n": { "type": "integer", "minimum": 1 },
+        "samples_us": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

@@ -26,7 +26,7 @@
     "wpt-html-parsing": {
       "title": "web-platform-tests HTML parsing tree-construction suite",
       "role": "primary",
-      "note": "Pinned web-platform-tests html/syntax/parsing/resources tree-construction .dat suite (the upstream continuation of html5lib-tests). Run explicitly with --suites wpt-html-parsing until its baseline is recorded in reports/baseline.json; tokenizer/encoding/serializer suites are future categories.",
+      "note": "Pinned web-platform-tests html/syntax/parsing/resources tree-construction .dat suite (the upstream continuation of html5lib-tests), wired into the default report run. WPT has no standalone tokenizer/encoding/serializer .dat vectors at this commit; those are tracked in not_wired with the html5lib-tests equivalents.",
       "version": "wpt@2d0609126d9c957eb411405e1efe136d0d3fe338",
       "url": "https://github.com/web-platform-tests/wpt",
       "commit": "2d0609126d9c957eb411405e1efe136d0d3fe338",
@@ -192,6 +192,24 @@
       "title": "W3C XML Signature interoperability vectors",
       "status": "not_yet_wired",
       "reason": "No pinned external XML Signature suite runner is wired; wire when the XML Signature track (moxml#920) lands."
+    },
+    {
+      "id": "wpt-html-tokenizer",
+      "title": "HTML tokenizer test suite (html5lib-tests tokenizer/*.test)",
+      "status": "not_yet_wired",
+      "reason": "Investigated at the pinned WPT commit 2d0609126d9c957eb411405e1efe136d0d3fe338: web-platform-tests html/ has no tokenizer .dat/.test vector suite (html/syntax/parsing/resources is tree construction only). The tokenizer vectors remain in html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9 under tokenizer/*.test (13 files). The moxml runtimes expose no tokenizer event API yet; wire a pinned tokenizer runner when one lands."
+    },
+    {
+      "id": "wpt-html-encoding",
+      "title": "HTML encoding sniffing / decoding suite",
+      "status": "not_yet_wired",
+      "reason": "Investigated at the pinned WPT commit: WPT html/syntax/charset and html/syntax/parsing-html-fragments are browser DOM/JS tests (not standalone vector suites), and WPT encoding/ tests the Encoding Standard browser API. The only standalone HTML encoding vectors are html5lib-tests encoding/*.dat (pinned html5lib commit), which require an encoding-sniffing entry point; the moxml parse_html faces take decoded strings. Wire when byte-oriented encoding sniffing is exposed."
+    },
+    {
+      "id": "wpt-html-serializer",
+      "title": "HTML fragment serialization suite",
+      "status": "not_yet_wired",
+      "reason": "Investigated at the pinned WPT commit: WPT html/syntax/serializing-html-fragments contains browser DOM tests (JS harness + innerHTML/outerHTML expectations), not standalone vector fixtures. The standalone serializer vectors remain in html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9 under serializer/*.test (230 tests), but their inputs are token streams and moxml exposes no tokenizer-to-tree serializer input API. Wire a pinned serializer runner when the token-stream/serializer API lands."
     }
   ]
 }

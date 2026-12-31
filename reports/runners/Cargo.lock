@@ -822,6 +822,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "rust-bench"
+version = "0.1.0"
+dependencies = [
+ "moxml",
+ "quick-xml",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "rust-c14n"
 version = "0.1.0"
 dependencies = [
