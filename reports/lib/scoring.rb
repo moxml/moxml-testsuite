@@ -480,6 +480,76 @@ module Reports
       }
     end
 
+    def html_serializer(manifest, results)
+      check_ids!("html5lib-serializer", manifest.map { |t| t["id"] }, results)
+      by_id = results.each_with_object({}) { |row, hash| hash[row["id"]] = row }
+      totals = Hash.new(0)
+      categories = Hash.new do |hash, key|
+        hash[key] = { "total" => 0, "passed" => 0, "failed" => 0 }
+      end
+      failing = []
+      failed_entries = []
+      failure_buckets = Hash.new(0)
+
+      manifest.each do |test|
+        row = by_id[test["id"]]
+        status = row["status"]
+        category = test["category"] || "serializer"
+        cat = categories[category]
+        totals[status] += 1
+        cat["total"] += 1
+        if status == "pass"
+          cat["passed"] += 1
+        else
+          cat["failed"] += 1 if status == "fail"
+          failing << test["id"] if status == "fail"
+          next unless status == "fail"
+
+          bucket = "#{category} mismatch"
+          failure_buckets[bucket] += 1
+          failed_entries << {
+            "id" => test["id"],
+            "category" => category,
+            "bucket" => bucket,
+            "reason" => row["reason"].to_s
+          }
+        end
+      end
+
+      scored = totals["pass"] + totals["fail"]
+      breakdown = categories.sort.to_h
+      breakdown.each_value do |cat|
+        cat["scored"] = cat["passed"] + cat["failed"]
+        cat["not_scored"] = cat["total"] - cat["scored"]
+        cat["pass_rate"] = rate(cat["passed"], cat["scored"])
+      end
+      {
+        "metrics" => {
+          "total" => manifest.length,
+          "scored" => scored,
+          "passed" => totals["pass"],
+          "failed" => totals["fail"],
+          "unsupported" => 0,
+          "missing" => 0,
+          "not_scored" => manifest.length - scored,
+          "pass_rate" => rate(totals["pass"], scored),
+          "failure_buckets" => failure_buckets.sort.to_h,
+          "breakdown" => breakdown,
+          "scoring" => {
+            "method" => "exact serialized output match (accepting any listed expected alternative)",
+            "notes" => "html5lib-tests serializer/*.test token streams: core, options, " \
+                       "whitespace, injectmeta and optionaltags vectors. The secondary " \
+                       "xhtml expected variants are not scored."
+          }
+        },
+        "failing_ids" => failing.sort,
+        "known_failures" => {
+          "count" => totals["fail"],
+          "sample" => sample_entries(failed_entries, SAMPLE_LIMIT)
+        }
+      }
+    end
+
     def html5lib_unsupported_bucket(reason)
       if reason.start_with?("script-on")
         "script-on (no scripting flag)"
