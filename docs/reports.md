@@ -49,8 +49,8 @@ content digest over the checked-out files), and never committed.
 | `schematron` (optional) | Schematron/schematron-test XSpec expectations | `schematron-test@efde643458073aa681b2dc4c3836b323af1da2ae`, sha256 `e58d887d…c09945` |
 | `xpath-qt3` (optional) | W3C QT3 XPath 3.1 function-library subset | `qt3tests@201a6e466940cdfc727f4babfedcde5332b9f578`, sha256 `1b65f660…bd7b65` |
 | `xslt` (optional) | W3C XSLT 3.0 `tests/insn/choose` + `tests/insn/element` assert-xml subset | `xslt30-test@fddf1cf920087e791f13315d68dfbe874d97dc56`, shallow sparse fetch |
-| `html5lib-encoding` (optional) | html5lib-tests HTML encoding sniffing (`encoding/*.dat`) via `Moxml::HtmlEncoding.sniff` (BOM > transport > 1024-byte meta prescan > windows-1252) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
-| `html5lib-serializer` (optional) | html5lib-tests token-stream serializer (`serializer/*.test`: core, options, whitespace, injectmeta, optionaltags) via `Moxml::HtmlSerializer.serialize` | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
+| `html5lib-encoding` (optional) | html5lib-tests HTML encoding sniffing (`encoding/*.dat`) via `Moxml::HtmlEncoding.sniff` (Ruby) and `moxml::html_encoding::sniff` (Rust) (BOM > transport > 1024-byte meta prescan > windows-1252) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
+| `html5lib-serializer` (optional) | html5lib-tests token-stream serializer (`serializer/*.test`: core, options, whitespace, injectmeta, optionaltags) via `Moxml::HtmlSerializer.serialize` (Ruby) and `moxml::html_serializer` (Rust) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
 | `html5lib-tokenizer` (optional) | html5lib-tests tokenizer (`tokenizer/*.test`: entities, numericEntities, test1-4, domjs, contentModelFlags, escapeFlag, unicodeChars, xmlViolation) via `Moxml::HtmlTokenizer.tokenize` | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
 
 Notes on the sources:
@@ -154,8 +154,8 @@ Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
 | ISO Schematron (optional) | yes (`Context#schematron_file` + `Schema#validate`, main/next release) | runner not wired yet (native face exists; runner pending) |
 | XPath 3.1 QT3 subset (optional) | yes (`Moxml::XPath2`) | runner not wired yet |
 | XSLT 3.0 subset (optional) | yes (`Context#xslt_file` + `Stylesheet#apply_to_string`) | runner not wired yet |
-| HTML encoding sniffing (optional) | yes (`Moxml::HtmlEncoding.sniff` / `.decode`, byte-oriented BOM/meta prescan) | not yet exposed |
-| HTML token-stream serializer (optional) | yes (`Moxml::HtmlSerializer.serialize`, html5lib options + optional-tag/whitespace/meta filters) | not yet exposed |
+| HTML encoding sniffing (optional) | yes (`Moxml::HtmlEncoding.sniff` / `.decode`, byte-oriented BOM/meta prescan) | yes (`moxml::html_encoding::sniff` / `.decode`, byte-oriented BOM/meta prescan; 75/82 vectors, same 7 legacy >1024-byte meta fixtures) |
+| HTML token-stream serializer (optional) | yes (`Moxml::HtmlSerializer.serialize`, html5lib options + optional-tag/whitespace/meta filters) | yes (`moxml::html_serializer::serialize`, html5lib options + optional-tag/whitespace/meta filters; 230/230 vectors) |
 | HTML tokenizer events (optional) | yes (`Moxml::HtmlTokenizer.tokenize`, WHATWG states + html5lib token shapes; 7036/7036 vectors) | not yet exposed |
 | TOML 1.0 | yes (`Teptris::TOML.load(..., strict: :toml_1_0)`) | yes (`teptris::Document::parse_with(..., LoadOptions::strict_toml_1_0(true))`) |
 | YAML 1.2 | yes (`Yeptris::Document.parse(..., schema: :core_12)`) | yes (`moxml::yeptris::parse_stream`) |
@@ -462,7 +462,10 @@ schema 789/1028, instances 925/1291); html5lib encoding sniff 75/82
 (91.46%) — the 7 failures are legacy fixtures placing a meta charset after
 the 1024-byte prescan limit (WHATWG and html5lib 1.1 return the default);
 html5lib serializer 230/230 (100%, secondary xhtml expected variants not
-scored). The XSD 1.1 runner now runs with GC enabled after the
+scored). Rust parity measured on moxml-rs source 0.1.26: html5lib encoding
+75/82 (same 7 legacy prescan-limit failures) and html5lib serializer
+230/230 (100%; secondary xhtml variants not scored). The XSD 1.1 runner now
+runs with GC enabled after the
 leptris/leptris#2630 fix (leptris PR #2640); the baseline above predates
 that engine fix and the XSD 1.1 facade acceptances. The same snapshot
 is stored machine-readably in `reports/optional-baseline.json` (with

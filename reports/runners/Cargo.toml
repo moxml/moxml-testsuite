@@ -11,6 +11,8 @@ members = [
     "rust-c14n",
     "rust-relaxng",
     "rust-bench",
+    "rust-html-encoding",
+    "rust-html-serializer",
 ]
 
 [workspace.package]

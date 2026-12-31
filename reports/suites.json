@@ -45,7 +45,7 @@
     "html5lib-encoding": {
       "title": "html5lib HTML encoding-sniffing suite (encoding/*.dat)",
       "role": "primary",
-      "note": "Pinned html5lib-tests encoding vectors, wired against moxml-ruby's byte-oriented Moxml::HtmlEncoding.sniff (BOM > transport > 1024-byte meta prescan > windows-1252 default). Seven legacy vectors expect detection of a meta tag past the 1024-byte prescan limit; WHATWG and html5lib 1.1 return the default there and are recorded as known failures.",
+      "note": "Pinned html5lib-tests encoding vectors, wired against moxml-ruby's byte-oriented Moxml::HtmlEncoding.sniff and moxml-rs's moxml::html_encoding::sniff (BOM > transport > 1024-byte meta prescan > windows-1252 default). Seven legacy vectors expect detection of a meta tag past the 1024-byte prescan limit; WHATWG and html5lib 1.1 return the default there and are recorded as known failures.",
       "version": "html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9",
       "url": "https://github.com/html5lib/html5lib-tests/archive/9329e64694e7835d0dcff9811e22856ef6ad16f9.tar.gz",
       "sha256": "37d2a0619856234e0631cfb08cf77f32420cba07ad4f3b3871ea991126cc5b57",
@@ -57,7 +57,7 @@
     "html5lib-serializer": {
       "title": "html5lib HTML token-stream serializer suite (serializer/*.test)",
       "role": "primary",
-      "note": "Pinned html5lib-tests serializer vectors (core, options, whitespace, injectmeta, optionaltags) wired against moxml-ruby's Moxml::HtmlSerializer token-stream API. The secondary xhtml expected variants in the vectors are not scored.",
+      "note": "Pinned html5lib-tests serializer vectors (core, options, whitespace, injectmeta, optionaltags) wired against moxml-ruby's Moxml::HtmlSerializer and moxml-rs's moxml::html_serializer token-stream APIs. The secondary xhtml expected variants in the vectors are not scored.",
       "version": "html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9",
       "url": "https://github.com/html5lib/html5lib-tests/archive/9329e64694e7835d0dcff9811e22856ef6ad16f9.tar.gz",
       "sha256": "37d2a0619856234e0631cfb08cf77f32420cba07ad4f3b3871ea991126cc5b57",

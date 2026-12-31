@@ -850,6 +850,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "rust-html-encoding"
+version = "0.1.0"
+dependencies = [
+ "moxml",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "rust-html-serializer"
+version = "0.1.0"
+dependencies = [
+ "moxml",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "rust-json"
 version = "0.1.0"
 dependencies = [
