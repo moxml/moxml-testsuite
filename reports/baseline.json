@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-31T00:55:45Z",
-  "source_commit": "ca6fefe",
-  "source_generated_at": "2026-12-31T00:54:39Z",
+  "updated_at": "2026-12-31T08:08:52Z",
+  "source_commit": "9ef45a6",
+  "source_generated_at": "2026-12-31T08:08:36Z",
   "implementations": {
     "moxml-ruby": {
-      "version": "0.6.93",
-      "pin": "0.6.93",
+      "version": "0.6.95",
+      "pin": "0.6.95",
       "suites": {
         "xmlts": {
           "total": 2585,
@@ -420,8 +420,7 @@
             "x-ibm-1-0.5-valid-P05-ibm05v02.xml",
             "x-ibm-1-0.5-valid-P05-ibm05v03.xml",
             "x-ibm-1-0.5-valid-P05-ibm05v05.xml"
-          ],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          ]
         },
         "html5lib-tree-construction": {
           "total": 1792,
@@ -495,15 +494,14 @@
             "webkit02.dat#0047",
             "webkit02.dat#0048",
             "webkit02.dat#0049"
-          ],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          ]
         },
         "xsd": {
           "total": 39387,
           "scored": 39268,
-          "passed": 38372,
-          "failed": 896,
-          "pass_rate": 0.977182,
+          "passed": 38373,
+          "failed": 895,
+          "pass_rate": 0.977208,
           "allowed_failures": [
             "boeingMeta/BoeingXSDTestSet.testSet:ipo4:ipo_1",
             "boeingMeta/BoeingXSDTestSet.testSet:ipo4:ipo_2",
@@ -642,7 +640,6 @@
             "msMeta/ComplexType_w3c.xml:ctD009:ctD009",
             "msMeta/ComplexType_w3c.xml:ctD041:ctD041",
             "msMeta/ComplexType_w3c.xml:ctD042:ctD042",
-            "msMeta/ComplexType_w3c.xml:ctF008:ctF008",
             "msMeta/ComplexType_w3c.xml:ctG069:ctG069.v",
             "msMeta/ComplexType_w3c.xml:ctH069:ctH069.v",
             "msMeta/ComplexType_w3c.xml:ctI030:ctI030.i",
@@ -1401,8 +1398,7 @@
             "wgMeta/substitution-groups.testSet:sg-and-defined-Sibling-1:sns",
             "wgMeta/substitution-groups.testSet:sg-and-defined-Sibling-2:negsn",
             "wgMeta/substitution-groups.testSet:sg-and-defined-Sibling-3:snbranch"
-          ],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          ]
         },
         "toml": {
           "total": 679,
@@ -1410,8 +1406,7 @@
           "passed": 679,
           "failed": 0,
           "pass_rate": 1.0,
-          "allowed_failures": [],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          "allowed_failures": []
         },
         "yaml": {
           "total": 402,
@@ -1423,8 +1418,7 @@
             "JEF9/02",
             "MUS6/03",
             "MUS6/06"
-          ],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          ]
         },
         "json": {
           "total": 318,
@@ -1435,8 +1429,7 @@
           "allowed_failures": [
             "y_object_duplicated_key.json",
             "y_object_duplicated_key_and_value.json"
-          ],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          ]
         },
         "json-jcs": {
           "total": 6,
@@ -1444,8 +1437,7 @@
           "passed": 6,
           "failed": 0,
           "pass_rate": 1.0,
-          "allowed_failures": [],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          "allowed_failures": []
         },
         "c14n": {
           "total": 76,
@@ -1510,8 +1502,7 @@
             "without-comments/test-1",
             "without-comments/test-2",
             "without-comments/test-3"
-          ],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          ]
         },
         "relaxng": {
           "total": 159,
@@ -1537,14 +1528,13 @@
             "tutor7_3/tutor7_3_5",
             "tutor9_2/tutor9_2_1",
             "tutor9_2/tutor9_2_2"
-          ],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          ]
         }
       }
     },
     "moxml-rs": {
-      "version": "0.1.22",
-      "pin": "0.1.22",
+      "version": "0.1.23",
+      "pin": "0.1.23",
       "suites": {
         "xmlts": {
           "total": 2585,
@@ -2504,8 +2494,7 @@
             "x-ibm-1-0.5-valid-P05-ibm05v01.xml",
             "x-ibm-1-0.5-valid-P05-ibm05v02.xml",
             "x-ibm-1-0.5-valid-P05-ibm05v03.xml"
-          ],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          ]
         },
         "html5lib-tree-construction": {
           "total": 1792,
@@ -2584,15 +2573,14 @@
             "webkit02.dat#0047",
             "webkit02.dat#0048",
             "webkit02.dat#0049"
-          ],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          ]
         },
         "xsd": {
           "total": 39387,
           "scored": 39268,
-          "passed": 38319,
-          "failed": 949,
-          "pass_rate": 0.975833,
+          "passed": 38320,
+          "failed": 948,
+          "pass_rate": 0.975858,
           "allowed_failures": [
             "boeingMeta/BoeingXSDTestSet.testSet:ipo4:ipo_1",
             "boeingMeta/BoeingXSDTestSet.testSet:ipo4:ipo_2",
@@ -2726,7 +2714,6 @@
             "msMeta/ComplexType_w3c.xml:ctD009:ctD009",
             "msMeta/ComplexType_w3c.xml:ctD041:ctD041",
             "msMeta/ComplexType_w3c.xml:ctD042:ctD042",
-            "msMeta/ComplexType_w3c.xml:ctF008:ctF008",
             "msMeta/ComplexType_w3c.xml:ctI030:ctI030.i",
             "msMeta/ComplexType_w3c.xml:ctI031:ctI031.i",
             "msMeta/ComplexType_w3c.xml:ctI032:ctI032.i",
@@ -3543,8 +3530,7 @@
             "wgMeta/substitution-groups.testSet:sg-and-defined-Sibling-1:sns",
             "wgMeta/substitution-groups.testSet:sg-and-defined-Sibling-2:negsn",
             "wgMeta/substitution-groups.testSet:sg-and-defined-Sibling-3:snbranch"
-          ],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          ]
         },
         "toml": {
           "total": 679,
@@ -3552,8 +3538,7 @@
           "passed": 679,
           "failed": 0,
           "pass_rate": 1.0,
-          "allowed_failures": [],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          "allowed_failures": []
         },
         "yaml": {
           "total": 402,
@@ -3566,8 +3551,7 @@
             "MUS6/03",
             "MUS6/06",
             "S4JQ"
-          ],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          ]
         },
         "json": {
           "total": 318,
@@ -3575,8 +3559,7 @@
           "passed": 283,
           "failed": 0,
           "pass_rate": 1.0,
-          "allowed_failures": [],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          "allowed_failures": []
         },
         "json-jcs": {
           "total": 6,
@@ -3584,8 +3567,7 @@
           "passed": 6,
           "failed": 0,
           "pass_rate": 1.0,
-          "allowed_failures": [],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          "allowed_failures": []
         },
         "c14n": {
           "total": 76,
@@ -3654,8 +3636,7 @@
             "without-comments/test-1",
             "without-comments/test-2",
             "without-comments/test-3"
-          ],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          ]
         },
         "relaxng": {
           "total": 159,
@@ -3684,8 +3665,7 @@
             "tutor7_3/tutor7_3_5",
             "tutor9_2/tutor9_2_1",
             "tutor9_2/tutor9_2_2"
-          ],
-          "justification": "html5lib now scores all 1792 tests (previously unsupported #script-on/foreign/table fragment contexts are scored); runtime and engine pins advance to moxml-ruby 0.6.93/leptris 1.10.31.0 and moxml-rs 0.1.22/moxml 0.1.22; every suite pass rate is equal or higher."
+          ]
         }
       }
     }

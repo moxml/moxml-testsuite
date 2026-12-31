@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T00:54:39Z",
-  "commit": "ca6fefe",
+  "generated_at": "2026-12-31T08:08:36Z",
+  "commit": "9ef45a6",
   "environment": {
     "ruby": "4.1.0",
     "cargo": "cargo 1.94.0 (85eff7c80 2026-01-15)",
@@ -194,7 +194,7 @@
   },
   "implementations": {
     "moxml-ruby": {
-      "pin": "0.6.93",
+      "pin": "0.6.95",
       "language": "ruby",
       "suites": {
         "xmlts": {
@@ -744,28 +744,28 @@
           "metrics": {
             "total": 39387,
             "scored": 39268,
-            "passed": 38372,
-            "failed": 896,
+            "passed": 38373,
+            "failed": 895,
             "not_scored": 82,
             "not_applicable": 37,
             "missing": 0,
-            "pass_rate": 0.977182,
+            "pass_rate": 0.977208,
             "failure_buckets": {
               "instance: invalid accepted": 330,
               "instance: other": 3,
               "instance: valid rejected": 176,
-              "schema: invalid accepted": 387
+              "schema: invalid accepted": 386
             },
             "breakdown": {
               "schema": {
                 "total": 14342,
                 "scored": 14330,
-                "passed": 13943,
-                "failed": 387,
+                "passed": 13944,
+                "failed": 386,
                 "not_scored": 12,
                 "not_applicable": 0,
                 "missing": 0,
-                "pass_rate": 0.972994
+                "pass_rate": 0.973064
               },
               "instance": {
                 "total": 25045,
@@ -784,7 +784,7 @@
             }
           },
           "known_failures": {
-            "count": 896,
+            "count": 895,
             "sample": [
               {
                 "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-5:NISTXML-SV-II-atomic-decimal-fractionDigits-1-1",
@@ -1679,7 +1679,7 @@
         },
         "language": "ruby"
       },
-      "version": "0.6.93",
+      "version": "0.6.95",
       "pin_match": true,
       "engine_pins": {
         "leptris": "1.10.31.0",
@@ -1695,7 +1695,7 @@
       }
     },
     "moxml-rs": {
-      "pin": "0.1.22",
+      "pin": "0.1.23",
       "language": "rust",
       "suites": {
         "xmlts": {
@@ -2246,28 +2246,28 @@
           "metrics": {
             "total": 39387,
             "scored": 39268,
-            "passed": 38319,
-            "failed": 949,
+            "passed": 38320,
+            "failed": 948,
             "not_scored": 82,
             "not_applicable": 37,
             "missing": 0,
-            "pass_rate": 0.975833,
+            "pass_rate": 0.975858,
             "failure_buckets": {
               "instance: invalid accepted": 371,
               "instance: other": 3,
               "instance: valid rejected": 188,
-              "schema: invalid accepted": 387
+              "schema: invalid accepted": 386
             },
             "breakdown": {
               "schema": {
                 "total": 14342,
                 "scored": 14330,
-                "passed": 13943,
-                "failed": 387,
+                "passed": 13944,
+                "failed": 386,
                 "not_scored": 12,
                 "not_applicable": 0,
                 "missing": 0,
-                "pass_rate": 0.972994
+                "pass_rate": 0.973064
               },
               "instance": {
                 "total": 25045,
@@ -2286,7 +2286,7 @@
             }
           },
           "known_failures": {
-            "count": 949,
+            "count": 948,
             "sample": [
               {
                 "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-5:NISTXML-SV-II-atomic-decimal-fractionDigits-1-1",
@@ -3186,7 +3186,7 @@
         },
         "language": "rust"
       },
-      "version": "0.1.22",
+      "version": "0.1.23",
       "pin_match": true,
       "engine_pins": {
         "yeptris": "0.6.126",
@@ -3213,9 +3213,10 @@
     },
     "html5lib-tree-construction": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.819313,
-        "moxml-rs": 0.457873
-      }
+        "moxml-ruby": 0.963728,
+        "moxml-rs": 0.960938
+      },
+      "target": 0.95
     },
     "xsd": {
       "pass_rate_floor": {
@@ -3273,7 +3274,7 @@
       "id": "schematron",
       "title": "ISO Schematron conformance suite (Schematron/schematron)",
       "status": "not_yet_wired",
-      "reason": "A public conformance suite exists (Schematron/schematron conformance-xslt.txt), but the pinned moxml 0.6.93 / 0.1.22 releases ship no Schematron face; wire when the native Schematron validator lands."
+      "reason": "A public conformance suite exists (Schematron/schematron conformance-xslt.txt), but the pinned moxml 0.6.95 / 0.1.23 releases ship no Schematron face; wire when the native Schematron validator lands."
     },
     {
       "id": "xpath-qt3",
@@ -3285,7 +3286,7 @@
       "id": "xslt",
       "title": "W3C XSLT test suite",
       "status": "not_yet_wired",
-      "reason": "The W3C XSLT 2.0/3.0 test suite is not pinned and the pinned moxml 0.6.93 / 0.1.22 runtimes do not ship XSLT 2.0; wire when the XSLT track (moxml#919) lands."
+      "reason": "The W3C XSLT 2.0/3.0 test suite is not pinned and the pinned moxml 0.6.95 / 0.1.23 runtimes do not ship XSLT 2.0; wire when the XSLT track (moxml#919) lands."
     },
     {
       "id": "xml-catalogs-xinclude",
