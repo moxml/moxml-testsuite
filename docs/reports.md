@@ -18,7 +18,7 @@ Both are written by `reports/harness.rb` — do not edit them by hand.
 | `reports/thresholds.json` | Per-suite regression-gate thresholds: pass-rate floors per implementation, targets, and the allowed max pass-rate drop. |
 | `reports/harness.rb` | Downloads/verifies suites, runs the wired runners, scores results, writes `latest.json` + summary + full failing-case sets, and appends a dated snapshot to `history.json`. |
 | `reports/lib/` | Suite catalog resolvers (`xmlts.rb`, `html5lib.rb`, `wpt_html_parsing.rb`, `html_encoding.rb`, `dtd.rb`, `xsd.rb`, `schematron.rb`, `qt3.rb`, `xslt.rb`, `toml.rb`, `yaml.rb`, `json_tests.rb`, `c14n.rb`, `relaxng.rb`), cache, scoring, summary renderer, history store. |
-| `reports/runners/` | Ruby runners (`ruby_*.rb`, including `ruby_dtd.rb`, `ruby_schematron.rb`, `ruby_qt3.rb`, `ruby_xslt.rb`, `ruby_html_encoding.rb`) and the Rust workspace (`rust-xmlts`, `rust-html5lib`, `rust-xsd`, `rust-toml`, `rust-yaml`, `rust-json`, `rust-json-jcs`, `rust-c14n`, `rust-relaxng`) depending on crates.io `moxml = "=0.1.23"` and `canon-rs = "=0.1.4"`. |
+| `reports/runners/` | Ruby runners (`ruby_*.rb`, including `ruby_dtd.rb`, `ruby_schematron.rb`, `ruby_qt3.rb`, `ruby_xslt.rb`, `ruby_html_encoding.rb`) and the Rust workspace (`rust-xmlts`, `rust-html5lib`, `rust-xsd`, `rust-toml`, `rust-yaml`, `rust-json`, `rust-json-jcs`, `rust-c14n`, `rust-relaxng`, `rust-html-encoding`, `rust-html-serializer`, `rust-tokenizer`) depending on crates.io `moxml = "=0.1.27"` and `canon-rs = "=0.1.4"`. |
 | `reports/latest.json` | Machine-readable report, schema version 1: suite metadata, per-implementation metrics, failure buckets, breakdown, scoring notes, embedded thresholds, bounded failure samples. |
 | `reports/baseline.json` | Committed regression baseline: pass counts, scored/total counts, and the full failing-case allowlist. |
 | `reports/history.json` | Dated report snapshots (commit, runtime/engine versions, per-suite pass counts and pass rates) for trend rendering. |
@@ -45,13 +45,13 @@ content digest over the checked-out files), and never committed.
 | `c14n` | W3C C14N / Exc-C14N / C14N 1.1 known-answer vectors | `libxml2@83ef3a465137a5cbddd9a41a3f426ffb105d6510`, sha256 `51e136be…341040` |
 | `relaxng` | RELAX NG validation test suite | `libxml2@83ef3a465137a5cbddd9a41a3f426ffb105d6510`, sha256 `51e136be…341040` |
 | `dtd-validation` | W3C XMLTS DTD validation corpus | `xmlts20130923.tar.gz`, sha256 `9b61db9f…cf6fc1f` |
-| `xsd-1.1` (optional) | W3C XML Schema Test Suite, XSD 1.1 sets (`ibmMeta`, `oracleMeta`, `saxonMeta`) | `xsdtests@7bc3365c652a322f3d762021b3879eb92dae7e30`, sha256 `2aeff935…b603ab` |
-| `schematron` (optional) | Schematron/schematron-test XSpec expectations | `schematron-test@efde643458073aa681b2dc4c3836b323af1da2ae`, sha256 `e58d887d…c09945` |
-| `xpath-qt3` (optional) | W3C QT3 XPath 3.1 function-library subset | `qt3tests@201a6e466940cdfc727f4babfedcde5332b9f578`, sha256 `1b65f660…bd7b65` |
-| `xslt` (optional) | W3C XSLT 3.0 `tests/insn/choose` + `tests/insn/element` assert-xml subset | `xslt30-test@fddf1cf920087e791f13315d68dfbe874d97dc56`, shallow sparse fetch |
-| `html5lib-encoding` (optional) | html5lib-tests HTML encoding sniffing (`encoding/*.dat`) via `Moxml::HtmlEncoding.sniff` (Ruby) and `moxml::html_encoding::sniff` (Rust) (BOM > transport > 1024-byte meta prescan > windows-1252) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
-| `html5lib-serializer` (optional) | html5lib-tests token-stream serializer (`serializer/*.test`: core, options, whitespace, injectmeta, optionaltags) via `Moxml::HtmlSerializer.serialize` (Ruby) and `moxml::html_serializer` (Rust) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
-| `html5lib-tokenizer` (optional) | html5lib-tests tokenizer (`tokenizer/*.test`: entities, numericEntities, test1-4, domjs, contentModelFlags, escapeFlag, unicodeChars, xmlViolation) via `Moxml::HtmlTokenizer.tokenize` (Ruby) and `moxml::html_tokenizer::tokenize` (Rust) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
+| `xsd-1.1`  | W3C XML Schema Test Suite, XSD 1.1 sets (`ibmMeta`, `oracleMeta`, `saxonMeta`) | `xsdtests@7bc3365c652a322f3d762021b3879eb92dae7e30`, sha256 `2aeff935…b603ab` |
+| `schematron`  | Schematron/schematron-test XSpec expectations | `schematron-test@efde643458073aa681b2dc4c3836b323af1da2ae`, sha256 `e58d887d…c09945` |
+| `xpath-qt3`  | W3C QT3 XPath 3.1 function-library subset | `qt3tests@201a6e466940cdfc727f4babfedcde5332b9f578`, sha256 `1b65f660…bd7b65` |
+| `xslt`  | W3C XSLT 3.0 `tests/insn/choose` + `tests/insn/element` assert-xml subset | `xslt30-test@fddf1cf920087e791f13315d68dfbe874d97dc56`, shallow sparse fetch |
+| `html5lib-encoding`  | html5lib-tests HTML encoding sniffing (`encoding/*.dat`) via `Moxml::HtmlEncoding.sniff` (Ruby) and `moxml::html_encoding::sniff` (Rust) (BOM > transport > 1024-byte meta prescan > windows-1252) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
+| `html5lib-serializer`  | html5lib-tests token-stream serializer (`serializer/*.test`: core, options, whitespace, injectmeta, optionaltags) via `Moxml::HtmlSerializer.serialize` (Ruby) and `moxml::html_serializer` (Rust) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
+| `html5lib-tokenizer`  | html5lib-tests tokenizer (`tokenizer/*.test`: entities, numericEntities, test1-4, domjs, contentModelFlags, escapeFlag, unicodeChars, xmlViolation) via `Moxml::HtmlTokenizer.tokenize` (Ruby) and `moxml::html_tokenizer::tokenize` (Rust) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
 
 Notes on the sources:
 
@@ -124,19 +124,19 @@ Each implementation runs every suite through one lane:
 | `moxml-rs` | XML/HTML/XSD/RELAX NG/C14N via the `moxml` crate; YAML/JSON/TOML via `moxml`'s re-exported `yeptris`/`teptris` engines (`moxml::yaml`, `moxml::json`, `moxml::teptris`); JCS via `canon-rs`. |
 
 Implementation versions are recorded from the runtime itself (the Ruby lane
-reports `Moxml::VERSION`; the Rust runners pin `moxml = "=0.1.23"`).
+reports `Moxml::VERSION`; the Rust runners pin `moxml = "=0.1.27"`).
 `pin_match` in `latest.json` notes whether the measured moxml version
 matches the pin in `reports/suites.json`.
 
 Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
 `engine_pin_match` in `latest.json`):
 
-- Ruby gems: `moxml 0.6.95`, `leptris 1.10.31.0`, `yeptris 0.6.124.0`,
+- Ruby gems: `moxml 0.6.97`, `leptris 1.10.33.0`, `yeptris 0.6.124.0`,
   `teptris 0.3.42.0`, `canon 0.3.146`. The harness generates a prelude
   (`pins.rb`) and activates these exact gem versions in every Ruby runner
   process before the runner loads them, so local measurements match CI.
 - Rust crates (locked by the committed `reports/runners/Cargo.lock`):
-  `moxml 0.1.23`, `leptris 1.10.34`, `yeptris 0.6.126`, `teptris 0.4.9`,
+  `moxml 0.1.27`, `leptris 1.10.34`, `yeptris 0.6.126`, `teptris 0.4.9`,
   `canon-rs 0.1.4`. The runners report the vendored engine version strings
   they execute (`yeptris::version()`, `teptris::engine_version()`) under
   `runtime.engines`; Cargo.lock is the enforcement for the crate pins.
@@ -150,13 +150,13 @@ Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
 | html5lib tree-construction | yes (`Context#parse_html` / `parse_html_fragment`) | yes (`Document::parse_html` / `parse_html_fragment_with_options`) |
 | wpt-html-parsing tree-construction | yes (same runner as html5lib) | yes (same runner as html5lib) |
 | XSD 1.0 | yes (`Context#xsd_file` / `#xsd_set` + `Schema#validate`) | yes (`Schema::compile_file` / `compile_set` + `Schema::validate`) |
-| XSD 1.1 (optional) | yes (`Context#xsd_file`/`#xsd_set` with `schema_version: "1.1"`) | runner not wired yet (requires 0.1.24 `compile_file_with_version`) |
-| ISO Schematron (optional) | yes (`Context#schematron_file` + `Schema#validate`, main/next release) | runner not wired yet (native face exists; runner pending) |
-| XPath 3.1 QT3 subset (optional) | yes (`Moxml::XPath2`) | runner not wired yet |
-| XSLT 3.0 subset (optional) | yes (`Context#xslt_file` + `Stylesheet#apply_to_string`) | runner not wired yet |
-| HTML encoding sniffing (optional) | yes (`Moxml::HtmlEncoding.sniff` / `.decode`, byte-oriented BOM/meta prescan) | yes (`moxml::html_encoding::sniff` / `.decode`, byte-oriented BOM/meta prescan; 75/82 vectors, same 7 legacy >1024-byte meta fixtures) |
-| HTML token-stream serializer (optional) | yes (`Moxml::HtmlSerializer.serialize`, html5lib options + optional-tag/whitespace/meta filters) | yes (`moxml::html_serializer::serialize`, html5lib options + optional-tag/whitespace/meta filters; 230/230 vectors) |
-| HTML tokenizer events (optional) | yes (`Moxml::HtmlTokenizer.tokenize`, WHATWG states + html5lib token shapes; 7036/7036 vectors) | yes (`moxml::html_tokenizer::tokenize`, WHATWG states + html5lib token shapes; 7036/7036 vectors) |
+| XSD 1.1  | yes (`Context#xsd_file`/`#xsd_set` with `schema_version: "1.1"`) | runner not wired yet (requires 0.1.24 `compile_file_with_version`) |
+| ISO Schematron  | yes (`Context#schematron_file` + `Schema#validate`, main/next release) | runner not wired yet (native face exists; runner pending) |
+| XPath 3.1 QT3 subset  | yes (`Moxml::XPath2`) | runner not wired yet |
+| XSLT 3.0 subset  | yes (`Context#xslt_file` + `Stylesheet#apply_to_string`) | runner not wired yet |
+| HTML encoding sniffing  | yes (`Moxml::HtmlEncoding.sniff` / `.decode`, byte-oriented BOM/meta prescan) | yes (`moxml::html_encoding::sniff` / `.decode`, byte-oriented BOM/meta prescan; 75/82 vectors, same 7 legacy >1024-byte meta fixtures) |
+| HTML token-stream serializer  | yes (`Moxml::HtmlSerializer.serialize`, html5lib options + optional-tag/whitespace/meta filters) | yes (`moxml::html_serializer::serialize`, html5lib options + optional-tag/whitespace/meta filters; 230/230 vectors) |
+| HTML tokenizer events  | yes (`Moxml::HtmlTokenizer.tokenize`, WHATWG states + html5lib token shapes; 7036/7036 vectors) | yes (`moxml::html_tokenizer::tokenize`, WHATWG states + html5lib token shapes; 7036/7036 vectors) |
 | TOML 1.0 | yes (`Teptris::TOML.load(..., strict: :toml_1_0)`) | yes (`teptris::Document::parse_with(..., LoadOptions::strict_toml_1_0(true))`) |
 | YAML 1.2 | yes (`Yeptris::Document.parse(..., schema: :core_12)`) | yes (`moxml::yeptris::parse_stream`) |
 | JSON (RFC 8259) | yes (`Yeptris::JSON.load`) | yes (`moxml::json::parse`) |
@@ -228,7 +228,7 @@ Every suite's rules live in `reports/lib/scoring.rb`:
   covered by the optional `xsd-1.1` suite (`version: "1.1"` manifest,
   expected validity selected by the group's version/profile token, including
   Saxon's `full-xpath-in-CTA` profile).
-- **XSD 1.1 (optional) — same schema/instance scoring as XSD 1.0.** Selected
+- **XSD 1.1  — same schema/instance scoring as XSD 1.0.** Selected
   by the catalog's `@version` metadata (nil, `1.1`, or `full-xpath-in-CTA`)
   and `@expected` version/profile; uses `schema_version: "1.1"`. The Ruby
   runner runs with GC enabled: the leptris/leptris#2630 double-free in
@@ -250,7 +250,7 @@ Every suite's rules live in `reports/lib/scoring.rb`:
   document URI): 2319/2319 scored (100%) — schema 1028/1028, instances
   1291/1291. The Rust runner needs
   `compile_file_with_version` (0.1.24) and is not wired yet.
-- **Schematron (optional) — XSpec expectation agreement.** The manifest is
+- **Schematron  — XSpec expectation agreement.** The manifest is
   derived from the official `Schematron/schematron-test` XSpec files
   (`universalTests.xspec`, `universalTests-xslt2.xspec`): every
   `expect-assert`/`expect-report`/`expect-not-assert`/`expect-not-report`
@@ -259,7 +259,7 @@ Every suite's rules live in `reports/lib/scoring.rb`:
   successful-report ids. First measured baseline (moxml-ruby main 0.6.96 +
   leptris 1.10.31.0 native Schematron): 20/20 (100%) across both query
   bindings (`xslt`, `xslt2`). Rust runner not wired yet.
-- **XPath QT3 subset (optional) — value equality against catalog assertions.**
+- **XPath QT3 subset  — value equality against catalog assertions.**
   Manifest selects the first 20 self-contained direct-assertion cases per
   selected `fn` test file (no environment, no dependency; assert-eq /
   assert-true / assert-false / assert-string-value only). For `assert-eq` the
@@ -269,7 +269,7 @@ Every suite's rules live in `reports/lib/scoring.rb`:
   xs:double-to-string formatting (`E+308` vs canonical `E308`) in
   `concat.xml`. Complex env/variable/error-code QT3 cases remain outside the
   subset.
-- **XSLT 3.0 subset (optional) — assert-xml equivalence.** Manifest selects
+- **XSLT 3.0 subset  — assert-xml equivalence.** Manifest selects
   single-stylesheet, single-source `assert-xml` cases from pinned
   `tests/insn/choose` and `tests/insn/element`; the result is parsed and
   canonicalized against the expected XML. First measured baseline (moxml-ruby
@@ -512,7 +512,7 @@ ruby reports/regression_gate.rb reports/latest.json reports/baseline.json
 ```
 
 Prerequisites: Ruby (the reference lane requires the pinned gems from
-`reports/suites.json`: `moxml 0.6.95`, `leptris 1.10.31.0`,
+`reports/suites.json`: `moxml 0.6.97`, `leptris 1.10.33.0`,
 `yeptris 0.6.124.0`, `teptris 0.3.42.0`, `canon 0.3.146`; or `MOXML_PATH`
 pointing at a moxml-ruby checkout), Rust/Cargo (the harness builds the
 runner workspace with `cargo build --release`), `curl`/`tar` for the pinned

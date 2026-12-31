@@ -114,7 +114,7 @@ fn main() {
     let output = Output {
         implementation: Implementation {
             name: "moxml-rs",
-            version: "0.1.26",
+            version: "0.1.27",
         },
         results,
     };

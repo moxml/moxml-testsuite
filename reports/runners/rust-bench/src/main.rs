@@ -200,7 +200,7 @@ fn run_bench(engine: &str, xml: &str, args: &Args) -> Value {
                 "mode": "bench",
                 "language": "rust",
                 "runtime": { "rust": option_env!("RUSTC_VERSION").unwrap_or("unknown") },
-                "library": { "name": "moxml", "version": "0.1.26" },
+                "library": { "name": "moxml", "version": "0.1.27" },
                 "samples": samples,
                 "checks": checks,
             })

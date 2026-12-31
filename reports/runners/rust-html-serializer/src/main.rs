@@ -8,7 +8,7 @@ use std::fs;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-const IMPLEMENTATION_VERSION: &str = "0.1.26";
+const IMPLEMENTATION_VERSION: &str = "0.1.27";
 
 #[derive(Deserialize)]
 struct Manifest {

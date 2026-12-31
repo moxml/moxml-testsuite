@@ -14,7 +14,7 @@ use std::path::Path;
 use moxml::document::{Document, ParseConfig};
 use serde::{Deserialize, Serialize};
 
-const IMPLEMENTATION_VERSION: &str = "0.1.26";
+const IMPLEMENTATION_VERSION: &str = "0.1.27";
 
 #[derive(Deserialize)]
 struct Manifest {

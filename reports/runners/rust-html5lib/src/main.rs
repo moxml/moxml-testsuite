@@ -13,7 +13,7 @@ use std::fs;
 use moxml::document::{Child, Document, HtmlFragment, HtmlParseOptions, NodeId, NodeKind};
 use serde::{Deserialize, Serialize};
 
-const IMPLEMENTATION_VERSION: &str = "0.1.26";
+const IMPLEMENTATION_VERSION: &str = "0.1.27";
 
 #[derive(Deserialize)]
 struct Manifest {

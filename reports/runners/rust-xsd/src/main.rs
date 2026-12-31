@@ -16,7 +16,7 @@ use moxml::document::{Document, ParserPolicy};
 use moxml::xsd::Schema;
 use serde::{Deserialize, Serialize};
 
-const IMPLEMENTATION_VERSION: &str = "0.1.26";
+const IMPLEMENTATION_VERSION: &str = "0.1.27";
 
 #[derive(Deserialize)]
 struct Manifest {

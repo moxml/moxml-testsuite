@@ -9,7 +9,7 @@ use moxml::html_tokenizer::{tokenize, HtmlToken};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-const IMPLEMENTATION_VERSION: &str = "0.1.25";
+const IMPLEMENTATION_VERSION: &str = "0.1.27";
 
 #[derive(Deserialize)]
 struct Manifest {
