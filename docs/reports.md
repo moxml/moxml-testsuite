@@ -50,6 +50,7 @@ content digest over the checked-out files), and never committed.
 | `xpath-qt3` (optional) | W3C QT3 XPath 3.1 function-library subset | `qt3tests@201a6e466940cdfc727f4babfedcde5332b9f578`, sha256 `1b65f660…bd7b65` |
 | `xslt` (optional) | W3C XSLT 3.0 `tests/insn/choose` + `tests/insn/element` assert-xml subset | `xslt30-test@fddf1cf920087e791f13315d68dfbe874d97dc56`, shallow sparse fetch |
 | `html5lib-encoding` (optional) | html5lib-tests HTML encoding sniffing (`encoding/*.dat`) via `Moxml::HtmlEncoding.sniff` (BOM > transport > 1024-byte meta prescan > windows-1252) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
+| `html5lib-serializer` (optional) | html5lib-tests token-stream serializer (`serializer/*.test`: core, options, whitespace, injectmeta, optionaltags) via `Moxml::HtmlSerializer.serialize` | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
 
 Notes on the sources:
 
@@ -72,11 +73,12 @@ Notes on the sources:
   is the only `.dat` vector suite; WPT's `html/syntax/serializing-html-fragments`,
   `html/syntax/charset`, and `html/syntax/parsing-html-fragments` are browser
   DOM/JS tests, and `encoding/` tests the Encoding Standard API rather than
-  HTML parsing. The standalone tokenizer (`tokenizer/*.test`, 13 files) and
-  serializer (`serializer/*.test`, 230 tests) vectors remain in the frozen
-  html5lib-tests repository; they are listed under `not_yet_wired` with the
-  API prerequisites (tokenizer event stream / serializer token-input API),
-  not reported with invented numbers.
+  HTML parsing. The standalone encoding (`encoding/*.dat`) and serializer
+  (`serializer/*.test`, 230 tests) vectors from the frozen html5lib-tests
+  repository are wired as optional suites against `Moxml::HtmlEncoding` and
+  `Moxml::HtmlSerializer`. The tokenizer vectors (`tokenizer/*.test`,
+  13 files) remain under `not_yet_wired` pending a standalone tokenizer
+  event API; no numbers are invented for them.
 
   First measured WPT run (pinned commit `2d060912`): `moxml-ruby` 1806/1967
   scored (91.81%), `moxml-rs` 1801/1967 (91.56%), with 6 `#script-on` tests
@@ -150,6 +152,7 @@ Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
 | XPath 3.1 QT3 subset (optional) | yes (`Moxml::XPath2`) | runner not wired yet |
 | XSLT 3.0 subset (optional) | yes (`Context#xslt_file` + `Stylesheet#apply_to_string`) | runner not wired yet |
 | HTML encoding sniffing (optional) | yes (`Moxml::HtmlEncoding.sniff` / `.decode`, byte-oriented BOM/meta prescan) | not yet exposed |
+| HTML token-stream serializer (optional) | yes (`Moxml::HtmlSerializer.serialize`, html5lib options + optional-tag/whitespace/meta filters) | not yet exposed |
 | TOML 1.0 | yes (`Teptris::TOML.load(..., strict: :toml_1_0)`) | yes (`teptris::Document::parse_with(..., LoadOptions::strict_toml_1_0(true))`) |
 | YAML 1.2 | yes (`Yeptris::Document.parse(..., schema: :core_12)`) | yes (`moxml::yeptris::parse_stream`) |
 | JSON (RFC 8259) | yes (`Yeptris::JSON.load`) | yes (`moxml::json::parse`) |
@@ -439,7 +442,7 @@ when the pins advance.
 
 ```bash
 MOXML_PATH=/path/to/moxml-ruby ruby reports/harness.rb \
-  --suites schematron,xpath-qt3,xslt,xsd-1.1,html5lib-encoding \
+  --suites schematron,xpath-qt3,xslt,xsd-1.1,html5lib-encoding,html5lib-serializer \
   --cache /path/to/cache --out /tmp/optional-latest.json \
   --summary /tmp/optional-README.md --full-out /tmp/optional-full.json --no-history
 ```
@@ -449,7 +452,9 @@ Measured reference baseline (moxml-ruby main source 0.6.96, leptris
 (98.21%); XSLT 3.0 subset 50/64 (78.12%); XSD 1.1 1714/2319 (73.91%,
 schema 789/1028, instances 925/1291); html5lib encoding sniff 75/82
 (91.46%) — the 7 failures are legacy fixtures placing a meta charset after
-the 1024-byte prescan limit (WHATWG and html5lib 1.1 return the default). The XSD 1.1 runner applies a
+the 1024-byte prescan limit (WHATWG and html5lib 1.1 return the default);
+html5lib serializer 230/230 (100%, secondary xhtml expected variants not
+scored). The XSD 1.1 runner applies a
 documented GC/exit workaround for leptris/leptris#2630. The same snapshot
 is stored machine-readably in `reports/optional-baseline.json` (with
 suggested floors and failing-id allowlists) so it can be merged into
@@ -475,10 +480,9 @@ These suites are deliberately listed in `latest.json` and the summary with
 - W3C XML Signature interoperability vectors;
 - HTML tokenizer vectors (`html5lib-tests` `tokenizer/*.test`) — WPT has no
   tokenizer suite at the pinned commit and the moxml runtimes expose no
-  tokenizer event API yet;
-- HTML fragment serializer vectors (`html5lib-tests` `serializer/*.test`) —
-  WPT serializer tests are browser DOM tests and moxml has no token-stream
-  tree input API for serializer vectors.
+  standalone tokenizer event API yet (the leptris HTML tokenizer is fused
+  into tree construction). Encoding sniffing and token-stream serializer
+  vectors are wired as optional suites above.
 
 ## Reproduce
 
