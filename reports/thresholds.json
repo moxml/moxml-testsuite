@@ -13,9 +13,10 @@
     },
     "html5lib-tree-construction": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.819313,
-        "moxml-rs": 0.457873
-      }
+        "moxml-ruby": 0.963728,
+        "moxml-rs": 0.960938
+      },
+      "target": 0.95
     },
     "xsd": {
       "pass_rate_floor": {

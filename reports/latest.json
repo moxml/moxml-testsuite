@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T09:01:48Z",
-  "commit": "fba5451",
+  "generated_at": "2026-12-31T00:54:39Z",
+  "commit": "ca6fefe",
   "environment": {
     "ruby": "4.1.0",
-    "cargo": "cargo 1.98.0 (797e8a9bc 2026-08-05) (Homebrew)",
-    "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18) (Homebrew)",
+    "cargo": "cargo 1.94.0 (85eff7c80 2026-01-15)",
+    "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
     "platform": "darwin23"
   },
   "suites": {
@@ -194,50 +194,49 @@
   },
   "implementations": {
     "moxml-ruby": {
-      "pin": "0.6.88",
+      "pin": "0.6.93",
       "language": "ruby",
       "suites": {
         "xmlts": {
           "metrics": {
             "total": 2585,
             "scored": 2336,
-            "passed": 1074,
-            "failed": 1262,
+            "passed": 1931,
+            "failed": 405,
             "not_scored": 240,
             "missing": 9,
-            "pass_rate": 0.45976,
+            "pass_rate": 0.826627,
             "failure_buckets": {
-              "error rejected": 3,
-              "not-wf accepted": 1249,
-              "valid rejected": 10
+              "not-wf accepted": 394,
+              "valid rejected": 11
             },
             "categories": {
               "valid": {
                 "total": 812,
-                "accepted": 802,
-                "rejected": 10,
+                "accepted": 801,
+                "rejected": 11,
                 "missing": 0
               },
               "not-wf": {
                 "total": 1498,
-                "accepted": 1249,
-                "rejected": 242,
+                "accepted": 394,
+                "rejected": 1097,
                 "missing": 7
               },
               "error": {
                 "total": 33,
-                "accepted": 30,
-                "rejected": 3,
+                "accepted": 33,
+                "rejected": 0,
                 "missing": 0
               },
               "invalid": {
                 "total": 242,
-                "accepted": 238,
-                "rejected": 2,
+                "accepted": 234,
+                "rejected": 6,
                 "missing": 2,
                 "dtd_validity": "not_evaluated",
-                "wf_accepted": 238,
-                "wf_rejected": 2
+                "wf_accepted": 234,
+                "wf_rejected": 6
               }
             },
             "scoring": {
@@ -251,157 +250,19 @@
             }
           },
           "known_failures": {
-            "count": 1262,
+            "count": 405,
             "sample": [
-              {
-                "id": "pr-xml-iso-2022-jp",
-                "category": "error",
-                "bucket": "error rejected",
-                "reason": "Moxml::ParseError: leptris_parse_string failed: XML parse error at byte 794: malformed input\n  Hint: Check XML syntax and ensure all tags are properly closed"
-              },
-              {
-                "id": "attlist01",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "ibm-valid-P16-ibm16v03.xml",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "Moxml::ParseError: leptris_parse_string failed: XML parse error at byte 101: malformed input\n  Hint: Check XML syntax and ensure all tags are properly closed"
-              },
-              {
-                "id": "weekly-iso-2022-jp",
-                "category": "error",
-                "bucket": "error rejected",
-                "reason": "Moxml::ParseError: leptris_parse_string failed: XML parse error at byte 130: malformed input\n  Hint: Check XML syntax and ensure all tags are properly closed"
-              },
-              {
-                "id": "attlist02",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "pr-xml-little",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "ArgumentError: string contains null byte"
-              },
-              {
-                "id": "weekly-shift_jis",
-                "category": "error",
-                "bucket": "error rejected",
-                "reason": "Moxml::ParseError: leptris_parse_string failed: XML parse error at byte 573: malformed input\n  Hint: Check XML syntax and ensure all tags are properly closed"
-              },
-              {
-                "id": "attlist03",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "pr-xml-utf-16",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "ArgumentError: string contains null byte"
-              },
-              {
-                "id": "attlist04",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "rmt-e2e-50",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "Moxml::ParseError: leptris_parse_string failed: XML parse error at byte 126: malformed input\n  Hint: Check XML syntax and ensure all tags are properly closed"
-              },
-              {
-                "id": "attlist05",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "valid-sa-017a",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "Moxml::ParseError: leptris_parse_string failed: XML parse error at byte 67: malformed input\n  Hint: Check XML syntax and ensure all tags are properly closed"
-              },
-              {
-                "id": "attlist06",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "valid-sa-049",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "ArgumentError: string contains null byte"
-              },
-              {
-                "id": "attlist07",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "valid-sa-050",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "ArgumentError: string contains null byte"
-              },
-              {
-                "id": "attlist08",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "valid-sa-051",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "ArgumentError: string contains null byte"
-              },
-              {
-                "id": "attlist09",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "weekly-little",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "ArgumentError: string contains null byte"
-              },
-              {
-                "id": "attlist10",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "weekly-utf-16",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "ArgumentError: string contains null byte"
-              },
-              {
-                "id": "attlist11",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
               {
                 "id": "cond01",
                 "category": "not-wf",
                 "bucket": "not-wf accepted",
                 "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-valid-P04-ibm04v01.xml",
+                "category": "valid",
+                "bucket": "valid rejected",
+                "reason": "Moxml::ParseError: XML parse error at byte 114: invalid element type name \":LegalNameStartChar\": not a QName (rule: namespace_name)\n  Line: 4\n  Column: 11\n  Hint: Check XML syntax and ensure all tags are properly closed"
               },
               {
                 "id": "cond02",
@@ -410,22 +271,10 @@
                 "reason": "accepted malformed XML (expected rejection)"
               },
               {
-                "id": "content01",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "content02",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "content03",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
+                "id": "ibm-1-1-valid-P05-ibm05v01.xml",
+                "category": "valid",
+                "bucket": "valid rejected",
+                "reason": "Moxml::ParseError: XML parse error at byte 96: invalid element type name \"LegalName:\": not a QName (rule: namespace_name)\n  Line: 4\n  Column: 11\n  Hint: Check XML syntax and ensure all tags are properly closed"
               },
               {
                 "id": "decl01",
@@ -434,28 +283,10 @@
                 "reason": "accepted malformed XML (expected rejection)"
               },
               {
-                "id": "dtd02",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "dtd03",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "dtd04",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "dtd05",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
+                "id": "ibm-1-1-valid-P05-ibm05v02.xml",
+                "category": "valid",
+                "bucket": "valid rejected",
+                "reason": "Moxml::ParseError: XML parse error at byte 573: invalid processing instruction target \"PITarget:\": not an NCName (rule: namespace_name)\n  Line: 7\n  Column: 4\n  Hint: Check XML syntax and ensure all tags are properly closed"
               },
               {
                 "id": "dtd07",
@@ -464,31 +295,199 @@
                 "reason": "accepted malformed XML (expected rejection)"
               },
               {
-                "id": "element04",
+                "id": "ibm-1-1-valid-P05-ibm05v03.xml",
+                "category": "valid",
+                "bucket": "valid rejected",
+                "reason": "Moxml::ParseError: XML parse error at byte 106: invalid attribute name \":attr\": not a QName (rule: namespace_name)\n  Line: 4\n  Column: 21\n  Hint: Check XML syntax and ensure all tags are properly closed"
+              },
+              {
+                "id": "encoding07",
                 "category": "not-wf",
                 "bucket": "not-wf accepted",
                 "reason": "accepted malformed XML (expected rejection)"
               },
               {
-                "id": "encoding01",
+                "id": "ibm-1-1-valid-P05-ibm05v05.xml",
+                "category": "valid",
+                "bucket": "valid rejected",
+                "reason": "Moxml::ParseError: XML parse error at byte 3233: invalid entity name \"Name:\": not an NCName (rule: namespace_name)\n  Line: 92\n  Column: 10\n  Hint: Check XML syntax and ensure all tags are properly closed"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P02-ibm02n64.xml",
                 "category": "not-wf",
                 "bucket": "not-wf accepted",
                 "reason": "accepted malformed XML (expected rejection)"
               },
               {
-                "id": "encoding02",
+                "id": "valid-sa-012",
+                "category": "valid",
+                "bucket": "valid rejected",
+                "reason": "Moxml::ParseError: XML parse error at byte 55: invalid attribute name \":\": not a QName (rule: namespace_name)\n  Line: 3\n  Column: 15\n  Hint: Check XML syntax and ensure all tags are properly closed"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P02-ibm02n65.xml",
                 "category": "not-wf",
                 "bucket": "not-wf accepted",
                 "reason": "accepted malformed XML (expected rejection)"
               },
               {
-                "id": "encoding03",
+                "id": "x-ibm-1-0.5-valid-P04-ibm04v01.xml",
+                "category": "valid",
+                "bucket": "valid rejected",
+                "reason": "Moxml::ParseError: XML parse error at byte 75: invalid element type name \":LegalNameStartChar\": not a QName (rule: namespace_name)\n  Line: 3\n  Column: 11\n  Hint: Check XML syntax and ensure all tags are properly closed"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P02-ibm02n66.xml",
                 "category": "not-wf",
                 "bucket": "not-wf accepted",
                 "reason": "accepted malformed XML (expected rejection)"
               },
               {
-                "id": "encoding04",
+                "id": "x-ibm-1-0.5-valid-P05-ibm05v01.xml",
+                "category": "valid",
+                "bucket": "valid rejected",
+                "reason": "Moxml::ParseError: XML parse error at byte 57: invalid element type name \"LegalName:\": not a QName (rule: namespace_name)\n  Line: 3\n  Column: 11\n  Hint: Check XML syntax and ensure all tags are properly closed"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n01.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "x-ibm-1-0.5-valid-P05-ibm05v02.xml",
+                "category": "valid",
+                "bucket": "valid rejected",
+                "reason": "Moxml::ParseError: XML parse error at byte 534: invalid processing instruction target \"PITarget:\": not an NCName (rule: namespace_name)\n  Line: 6\n  Column: 4\n  Hint: Check XML syntax and ensure all tags are properly closed"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n02.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "x-ibm-1-0.5-valid-P05-ibm05v03.xml",
+                "category": "valid",
+                "bucket": "valid rejected",
+                "reason": "Moxml::ParseError: XML parse error at byte 67: invalid attribute name \":attr\": not a QName (rule: namespace_name)\n  Line: 3\n  Column: 21\n  Hint: Check XML syntax and ensure all tags are properly closed"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n03.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "x-ibm-1-0.5-valid-P05-ibm05v05.xml",
+                "category": "valid",
+                "bucket": "valid rejected",
+                "reason": "Moxml::ParseError: XML parse error at byte 3194: invalid entity name \"Name:\": not an NCName (rule: namespace_name)\n  Line: 91\n  Column: 10\n  Hint: Check XML syntax and ensure all tags are properly closed"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n04.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n05.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n06.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n07.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n08.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n09.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n10.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n11.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n12.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n13.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n14.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n15.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n16.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n17.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n18.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n19.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n20.xml",
+                "category": "not-wf",
+                "bucket": "not-wf accepted",
+                "reason": "accepted malformed XML (expected rejection)"
+              },
+              {
+                "id": "ibm-1-1-not-wf-P77-ibm77n21.xml",
                 "category": "not-wf",
                 "bucket": "not-wf accepted",
                 "reason": "accepted malformed XML (expected rejection)"
@@ -499,45 +498,40 @@
         "html5lib-tree-construction": {
           "metrics": {
             "total": 1792,
-            "scored": 1688,
-            "passed": 1383,
-            "failed": 305,
-            "unsupported": 104,
+            "scored": 1792,
+            "passed": 1727,
+            "failed": 65,
+            "unsupported": 0,
             "missing": 0,
-            "pass_rate": 0.819313,
+            "pass_rate": 0.963728,
             "failure_buckets": {
               "DOCTYPE mismatch": 3,
-              "parse error": 36,
-              "tree mismatch": 266
+              "tree mismatch": 62
             },
-            "unsupported_buckets": {
-              "foreign fragment context (svg/math)": 63,
-              "fragment context not exposed by fragment API": 33,
-              "script-on (no scripting flag)": 8
-            },
+            "unsupported_buckets": {},
             "by_kind": {
               "document": {
-                "scored": 1592,
-                "passed": 1368,
-                "failed": 224,
-                "unsupported": 8,
-                "pass_rate": 0.859296
+                "scored": 1600,
+                "passed": 1557,
+                "failed": 43,
+                "unsupported": 0,
+                "pass_rate": 0.973125
               },
               "fragment": {
-                "scored": 96,
-                "passed": 15,
-                "failed": 81,
-                "unsupported": 96,
-                "pass_rate": 0.15625
+                "scored": 192,
+                "passed": 170,
+                "failed": 22,
+                "unsupported": 0,
+                "pass_rate": 0.885417
               }
             },
             "scoring": {
               "method": "exact tree match (html5lib tree-dump format)",
-              "notes": "parser errors are not compared; #script-on tests and foreign (svg/math) fragment contexts are unsupported and not scored."
+              "notes": "parser errors are not compared; #script-on tests, foreign (svg/math) fragment contexts and template contents are scored (template children serialize under the content pseudo-node)."
             }
           },
           "known_failures": {
-            "count": 305,
+            "count": 65,
             "sample": [
               {
                 "id": "doctype01.dat#0017",
@@ -545,14 +539,9 @@
                 "reason": "line 1: expected \"<!DOCTYPE potato>\", got \"<!DOCTYPE potato \\\"\\\" \\\"ddd\\\">\""
               },
               {
-                "id": "domjs-unsafe.dat#0004",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
-              },
-              {
-                "id": "adoption01.dat#0012",
+                "id": "adoption02.dat#0003",
                 "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    \\\"AC\\\"\", got \"    \\\"A\\\"\""
+                "reason": "line 6: expected \"      <table>\", got \"        <nobr>\""
               },
               {
                 "id": "doctype01.dat#0024",
@@ -560,14 +549,9 @@
                 "reason": "line 1: expected \"<!DOCTYPE potato \\\"go\\\" \\\"\\\">\", got \"<!DOCTYPE potato \\\"go\\\" \\\">Hello\\\">\""
               },
               {
-                "id": "domjs-unsafe.dat#0005",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
-              },
-              {
-                "id": "adoption02.dat#0003",
+                "id": "foreign-fragment.dat#0004",
                 "bucket": "tree mismatch",
-                "reason": "line 6: expected \"      <table>\", got \"        <nobr>\""
+                "reason": "line 2: expected \"  \\\"X\\\"\", got \"\\\"X\\\"\""
               },
               {
                 "id": "doctype01.dat#0031",
@@ -575,99 +559,24 @@
                 "reason": "line 1: expected \"<!DOCTYPE root-element>\", got \"<!DOCTYPE root-element \\\"uri\\\" \\\"\\\">\""
               },
               {
-                "id": "domjs-unsafe.dat#0006",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
-              },
-              {
-                "id": "domjs-unsafe.dat#0002",
+                "id": "foreign-fragment.dat#0052",
                 "bucket": "tree mismatch",
-                "reason": "line 5: expected \"      \\\"foo\", got \"      \\\"foo\\rbar\\\"\""
+                "reason": "line 1: expected \"\\\"X\\\"\", got nil"
               },
               {
-                "id": "domjs-unsafe.dat#0007",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
-              },
-              {
-                "id": "domjs-unsafe.dat#0003",
+                "id": "foreign-fragment.dat#0062",
                 "bucket": "tree mismatch",
-                "reason": "line 5: expected \"      \\\"foo\", got \"      \\\"foo\\r\""
+                "reason": "line 2: expected \"<svg foo>\", got \"<foo>\""
               },
               {
-                "id": "domjs-unsafe.dat#0008",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
-              },
-              {
-                "id": "math.dat#0002",
+                "id": "foreign-fragment.dat#0063",
                 "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<math math>\", got nil"
+                "reason": "line 2: expected \"<svg foo>\", got \"<foo>\""
               },
               {
-                "id": "domjs-unsafe.dat#0015",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
-              },
-              {
-                "id": "math.dat#0003",
+                "id": "foreign-fragment.dat#0066",
                 "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<math math>\", got nil"
-              },
-              {
-                "id": "domjs-unsafe.dat#0016",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
-              },
-              {
-                "id": "math.dat#0004",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<math math>\", got nil"
-              },
-              {
-                "id": "domjs-unsafe.dat#0017",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
-              },
-              {
-                "id": "math.dat#0005",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<math math>\", got nil"
-              },
-              {
-                "id": "pending-spec-changes-plain-text-unsafe.dat#0001",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
-              },
-              {
-                "id": "math.dat#0006",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<math math>\", got nil"
-              },
-              {
-                "id": "plain-text-unsafe.dat#0002",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
-              },
-              {
-                "id": "math.dat#0007",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<math math>\", got nil"
-              },
-              {
-                "id": "plain-text-unsafe.dat#0003",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
-              },
-              {
-                "id": "math.dat#0008",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<math math>\", got nil"
-              },
-              {
-                "id": "plain-text-unsafe.dat#0004",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
+                "reason": "line 2: expected \"<svg foo>\", got \"<foo>\""
               },
               {
                 "id": "menuitem-element.dat#0014",
@@ -675,49 +584,9 @@
                 "reason": "line 6: expected \"      <menuitem>\", got nil"
               },
               {
-                "id": "plain-text-unsafe.dat#0005",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
-              },
-              {
                 "id": "plain-text-unsafe.dat#0001",
                 "bucket": "tree mismatch",
                 "reason": "line 4: expected \"    \\\"FOO\\rZOO\\\"\", got \"    \\\"FOO\""
-              },
-              {
-                "id": "plain-text-unsafe.dat#0006",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
-              },
-              {
-                "id": "plain-text-unsafe.dat#0024",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"      \\\"\", got \"      \\\"\\r\""
-              },
-              {
-                "id": "plain-text-unsafe.dat#0007",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
-              },
-              {
-                "id": "plain-text-unsafe.dat#0025",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"      \\\"\", got \"      \\\"\\r\\rA\\\"\""
-              },
-              {
-                "id": "plain-text-unsafe.dat#0008",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
-              },
-              {
-                "id": "plain-text-unsafe.dat#0026",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"      \\\"A\\\"\", got \"      \\\"\\rA\\\"\""
-              },
-              {
-                "id": "plain-text-unsafe.dat#0009",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
               },
               {
                 "id": "quirks01.dat#0001",
@@ -725,214 +594,178 @@
                 "reason": "line 6: expected \"    <table>\", got \"      <table>\""
               },
               {
-                "id": "plain-text-unsafe.dat#0010",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
-              },
-              {
-                "id": "svg.dat#0002",
+                "id": "tests1.dat#0030",
                 "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<svg svg>\", got nil"
+                "reason": "line 5: expected \"      <b>\", got \"      <option>\""
               },
               {
-                "id": "plain-text-unsafe.dat#0011",
-                "bucket": "parse error",
-                "reason": "parse error: ArgumentError: string contains null byte"
+                "id": "tests1.dat#0100",
+                "bucket": "tree mismatch",
+                "reason": "line 5: expected \"      <b>\", got \"      <option>\""
+              },
+              {
+                "id": "tests10.dat#0004",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"      <svg svg>\", got nil"
+              },
+              {
+                "id": "tests10.dat#0005",
+                "bucket": "tree mismatch",
+                "reason": "line 7: expected \"        <svg svg>\", got nil"
+              },
+              {
+                "id": "tests10.dat#0017",
+                "bucket": "tree mismatch",
+                "reason": "line 10: expected \"              <svg svg>\", got \"              \\\"foobarbaz\\\"\""
+              },
+              {
+                "id": "tests10.dat#0018",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"      <svg svg>\", got \"      \\\"foobarbaz\\\"\""
+              },
+              {
+                "id": "tests10.dat#0023",
+                "bucket": "tree mismatch",
+                "reason": "line 7: expected \"      xlink href=\\\"foo\\\"\", got \"      xlink:href=\\\"foo\\\"\""
+              },
+              {
+                "id": "tests10.dat#0024",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"    xml:lang=\\\"en\\\"\", got \"    xml lang=\\\"en\\\"\""
+              },
+              {
+                "id": "tests10.dat#0025",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"    xml:lang=\\\"en\\\"\", got \"    xml lang=\\\"en\\\"\""
+              },
+              {
+                "id": "tests10.dat#0026",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"    xml:lang=\\\"en\\\"\", got \"    xml lang=\\\"en\\\"\""
+              },
+              {
+                "id": "tests14.dat#0004",
+                "bucket": "tree mismatch",
+                "reason": "line 3: expected \"  xml:lang=\\\"bar\\\"\", got \"  xml lang=\\\"bar\\\"\""
+              },
+              {
+                "id": "tests18.dat#0014",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"      <plaintext>\", got \"      \\\"X\\\"\""
+              },
+              {
+                "id": "tests18.dat#0015",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"      <plaintext>\", got \"      \\\"a\\\"\""
+              },
+              {
+                "id": "tests4.dat#0009",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected \"\\\"<!-- inside </script> -->\\\"\", got \"\\\"<!-- inside \\\"\""
+              },
+              {
+                "id": "tests6.dat#0027",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected \"<col>\", got \"\\\"foo\\\"\""
+              },
+              {
+                "id": "tests6.dat#0030",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected \"<frame>\", got nil"
+              },
+              {
+                "id": "tests6.dat#0037",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected \"<tr>\", got nil"
+              },
+              {
+                "id": "tests6.dat#0039",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected \"<tr>\", got nil"
+              },
+              {
+                "id": "tests6.dat#0044",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected \"<tbody>\", got nil"
+              },
+              {
+                "id": "tests7.dat#0034",
+                "bucket": "tree mismatch",
+                "reason": "line 5: expected \"      <keygen>\", got \"    <keygen>\""
+              },
+              {
+                "id": "tests9.dat#0005",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"      <math math>\", got nil"
+              },
+              {
+                "id": "tests9.dat#0006",
+                "bucket": "tree mismatch",
+                "reason": "line 7: expected \"        <math math>\", got nil"
+              },
+              {
+                "id": "tests9.dat#0018",
+                "bucket": "tree mismatch",
+                "reason": "line 10: expected \"              <math math>\", got \"              \\\"foobarbaz\\\"\""
+              },
+              {
+                "id": "tests9.dat#0019",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"      <math math>\", got \"      \\\"foobarbaz\\\"\""
+              },
+              {
+                "id": "tests9.dat#0024",
+                "bucket": "tree mismatch",
+                "reason": "line 7: expected \"      xlink href=\\\"foo\\\"\", got \"      xlink:href=\\\"foo\\\"\""
+              },
+              {
+                "id": "tests9.dat#0025",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"    xml:lang=\\\"en\\\"\", got \"    xml lang=\\\"en\\\"\""
+              },
+              {
+                "id": "tests9.dat#0026",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"    xml:lang=\\\"en\\\"\", got \"    xml lang=\\\"en\\\"\""
+              },
+              {
+                "id": "tests9.dat#0027",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected \"    xml:lang=\\\"en\\\"\", got \"    xml lang=\\\"en\\\"\""
               }
             ]
           },
           "unsupported": {
-            "count": 104,
-            "sample": [
-              {
-                "id": "adoption01.dat#0018",
-                "reason": "fragment context \"div\" (moxml-ruby fragment API supports body + table contexts)"
-              },
-              {
-                "id": "foreign-fragment.dat#0001",
-                "reason": "foreign fragment context \"svg path\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0002",
-                "reason": "foreign fragment context \"svg path\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0003",
-                "reason": "foreign fragment context \"svg path\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0004",
-                "reason": "foreign fragment context \"svg path\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0005",
-                "reason": "foreign fragment context \"svg path\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0006",
-                "reason": "foreign fragment context \"svg foreignObject\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0007",
-                "reason": "foreign fragment context \"svg desc\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0008",
-                "reason": "foreign fragment context \"svg title\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0009",
-                "reason": "foreign fragment context \"svg svg\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0010",
-                "reason": "foreign fragment context \"math mfenced\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0011",
-                "reason": "foreign fragment context \"math malignmark\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0012",
-                "reason": "foreign fragment context \"math math\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0013",
-                "reason": "foreign fragment context \"math annotation-xml\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0014",
-                "reason": "foreign fragment context \"math mtext\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0015",
-                "reason": "foreign fragment context \"math mi\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0016",
-                "reason": "foreign fragment context \"math mo\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0017",
-                "reason": "foreign fragment context \"math mn\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0018",
-                "reason": "foreign fragment context \"math ms\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0019",
-                "reason": "foreign fragment context \"math ms\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0020",
-                "reason": "foreign fragment context \"math ms\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0021",
-                "reason": "foreign fragment context \"math ms\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0022",
-                "reason": "foreign fragment context \"math ms\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0023",
-                "reason": "foreign fragment context \"math mn\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0024",
-                "reason": "foreign fragment context \"math mn\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0025",
-                "reason": "foreign fragment context \"math mn\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0026",
-                "reason": "foreign fragment context \"math mn\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0027",
-                "reason": "foreign fragment context \"math mo\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0028",
-                "reason": "foreign fragment context \"math mo\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0029",
-                "reason": "foreign fragment context \"math mo\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0030",
-                "reason": "foreign fragment context \"math mo\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0031",
-                "reason": "foreign fragment context \"math mi\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0032",
-                "reason": "foreign fragment context \"math mi\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0033",
-                "reason": "foreign fragment context \"math mi\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0034",
-                "reason": "foreign fragment context \"math mi\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0035",
-                "reason": "foreign fragment context \"math mtext\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0036",
-                "reason": "foreign fragment context \"math mtext\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0037",
-                "reason": "foreign fragment context \"math mtext\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0038",
-                "reason": "foreign fragment context \"math mtext\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0039",
-                "reason": "foreign fragment context \"math annotation-xml\" (fragment API takes one tag name)"
-              }
-            ]
+            "count": 0,
+            "sample": []
           }
         },
         "xsd": {
           "metrics": {
             "total": 39387,
             "scored": 39268,
-            "passed": 35430,
-            "failed": 3838,
+            "passed": 38372,
+            "failed": 896,
             "not_scored": 82,
             "not_applicable": 37,
             "missing": 0,
-            "pass_rate": 0.902261,
+            "pass_rate": 0.977182,
             "failure_buckets": {
               "instance: invalid accepted": 330,
               "instance: other": 3,
               "instance: valid rejected": 176,
-              "schema: invalid accepted": 3329
+              "schema: invalid accepted": 387
             },
             "breakdown": {
               "schema": {
                 "total": 14342,
                 "scored": 14330,
-                "passed": 11001,
-                "failed": 3329,
+                "passed": 13943,
+                "failed": 387,
                 "not_scored": 12,
                 "not_applicable": 0,
                 "missing": 0,
-                "pass_rate": 0.76769
+                "pass_rate": 0.972994
               },
               "instance": {
                 "total": 25045,
@@ -951,7 +784,7 @@
             }
           },
           "known_failures": {
-            "count": 3838,
+            "count": 896,
             "sample": [
               {
                 "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-5:NISTXML-SV-II-atomic-decimal-fractionDigits-1-1",
@@ -963,7 +796,7 @@
                 "id": "sunMeta/Wildcard.testSet:pscontents00201m1:Negative",
                 "kind": "instance",
                 "bucket": "instance: other",
-                "reason": "instance error: Moxml::ParseError: leptris_parse_string failed: XML parse error at byte 323: Opening and ending tag mismatch: expected </date>, got </test:a>\n  Hint: Check XML syntax and ensure all tags are properly closed"
+                "reason": "instance error: Moxml::ParseError: XML parse error at byte 323: Opening and ending tag mismatch: expected </date>, got </test:a> (tag mismatch) (rule: element)\n  Line: 14\n  Column: 10\n  Hint: Check XML syntax and ensure all tags are properl..."
               },
               {
                 "id": "common/introspection.testSet:introspection:introspect-testSet-introspection-1",
@@ -972,7 +805,7 @@
                 "reason": "expected valid, got invalid: element 'testSet' @2:42: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:idc002.e:idc002.e",
+                "id": "sunMeta/suntest.testSet:xsd007.e:xsd007.e",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
@@ -987,7 +820,7 @@
                 "id": "sunMeta/Wildcard.testSet:pscontents00301m2:Negative",
                 "kind": "instance",
                 "bucket": "instance: other",
-                "reason": "instance error: Moxml::ParseError: leptris_parse_string failed: XML parse error at byte 325: Opening and ending tag mismatch: expected </test:date>, got </date>\n  Hint: Check XML syntax and ensure all tags are properly closed"
+                "reason": "instance error: Moxml::ParseError: XML parse error at byte 325: Opening and ending tag mismatch: expected </test:date>, got </date> (tag mismatch) (rule: element)\n  Line: 13\n  Column: 29\n  Hint: Check XML syntax and ensure all tags are prop..."
               },
               {
                 "id": "common/introspection.testSet:introspection:introspect-testSet-NIST2004-01-14-2",
@@ -996,7 +829,7 @@
                 "reason": "expected valid, got invalid: element 'testSet' @2:46: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:idc002b.e:idc002b.e",
+                "id": "sunMeta/ElemDecl.testSet:name00501m10:name00501m10",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
@@ -1011,7 +844,7 @@
                 "id": "sunMeta/Wildcard.testSet:pscontents00302m2:Negative",
                 "kind": "instance",
                 "bucket": "instance: other",
-                "reason": "instance error: Moxml::ParseError: leptris_parse_string failed: XML parse error at byte 315: malformed input\n  Hint: Check XML syntax and ensure all tags are properly closed"
+                "reason": "instance error: Moxml::ParseError: XML parse error at byte 315: whitespace is required between attributes (rule: attribute)\n  Line: 13\n  Column: 20\n  Hint: Check XML syntax and ensure all tags are properly closed"
               },
               {
                 "id": "common/introspection.testSet:introspection:introspect-testSet-suntest-3",
@@ -1020,7 +853,7 @@
                 "reason": "expected valid, got invalid: element 'testSet' @4:25: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:idc003.e:idc003.e",
+                "id": "sunMeta/ElemDecl.testSet:name00501m4:name00501m4",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
@@ -1038,7 +871,7 @@
                 "reason": "expected valid, got invalid: element 'testSet' @4:25: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:idc004a.e:idc004a.e",
+                "id": "sunMeta/ElemDecl.testSet:name00501m6:name00501m6",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
@@ -1056,7 +889,7 @@
                 "reason": "expected valid, got invalid: element 'testSet' @4:25: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:xsd003-1.e:xsd003-1.e",
+                "id": "sunMeta/ElemDecl.testSet:substgrpexcl00202m2:substGrpExcl00202m2",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
@@ -1074,7 +907,7 @@
                 "reason": "expected valid, got invalid: element 'testSet' @4:25: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:xsd003-2.e:xsd003-2.e",
+                "id": "sunMeta/ElemDecl.testSet:substgrpexcl00303m2:substGrpExcl00303m2",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
@@ -1092,7 +925,7 @@
                 "reason": "expected valid, got invalid: element 'testSet' @4:25: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:xsd003b.e:xsd003b.e",
+                "id": "sunMeta/ElemDecl.testSet:valueconstraint00401m6:valueConstraint00401m6",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
@@ -1110,7 +943,7 @@
                 "reason": "expected valid, got invalid: element 'testSet' @1:289: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:xsd007.e:xsd007.e",
+                "id": "sunMeta/ElemDecl.testSet:valueconstraint00402m6:valueConstraint00402m6",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
@@ -1128,7 +961,7 @@
                 "reason": "expected valid, got invalid: element 'testSet' @4:25: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:xsd009.e:xsd009.e",
+                "id": "sunMeta/Notation.testSet:name00101m2:name00101m2",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
@@ -1146,7 +979,7 @@
                 "reason": "expected valid, got invalid: element 'testSet' @4:25: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:xsd010.e:xsd010.e",
+                "id": "msMeta/Additional_w3c.xml:addB041:addB041",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
@@ -1164,7 +997,7 @@
                 "reason": "expected valid, got invalid: element 'testSet' @4:25: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:xsd013.e:xsd013.e",
+                "id": "msMeta/Additional_w3c.xml:addB053:addB053",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
@@ -1182,7 +1015,7 @@
                 "reason": "expected valid, got invalid: element 'testSet' @4:25: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:xsd014.e:xsd014.e",
+                "id": "msMeta/Additional_w3c.xml:addB113:addB113",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
@@ -1382,11 +1215,12 @@
           "metrics": {
             "total": 76,
             "scored": 76,
-            "passed": 19,
-            "failed": 57,
-            "pass_rate": 0.25,
+            "passed": 20,
+            "failed": 56,
+            "pass_rate": 0.263158,
             "failure_buckets": {
-              "canonical form mismatch": 51,
+              "canonical form mismatch": 47,
+              "canonicalization error": 3,
               "subset evaluation error": 6
             },
             "breakdown": {
@@ -1400,9 +1234,9 @@
               "full": {
                 "total": 18,
                 "scored": 18,
-                "passed": 8,
-                "failed": 10,
-                "pass_rate": 0.444444
+                "passed": 9,
+                "failed": 9,
+                "pass_rate": 0.5
               },
               "subset": {
                 "total": 58,
@@ -1428,9 +1262,9 @@
               "without-comments": {
                 "total": 20,
                 "scored": 20,
-                "passed": 5,
-                "failed": 15,
-                "pass_rate": 0.25
+                "passed": 6,
+                "failed": 14,
+                "pass_rate": 0.3
               }
             },
             "scoring": {
@@ -1439,13 +1273,19 @@
             }
           },
           "known_failures": {
-            "count": 57,
+            "count": 56,
             "sample": [
               {
                 "id": "1-1-without-comments/example-3",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
                 "reason": "byte 268: expected \":a=\\\"http://www.w3.org\\\">\\n       <e7 xmlns\", got \"=\\\"\\\" xmlns:a=\\\"http://www.w3.org\\\">\\n       \""
+              },
+              {
+                "id": "1-1-without-comments/example-5",
+                "kind": "1-1-without-comments",
+                "bucket": "canonicalization error",
+                "reason": "Moxml::Error: external entity &ent2; cannot be expanded"
               },
               {
                 "id": "1-1-without-comments/example-7",
@@ -1460,19 +1300,13 @@
                 "reason": "byte 340: expected \"' &#xD;&#xA;&#x9; '\\\"></normId>\\n</doc>\", got \" '    &#xD;&#xA;&#x9;   ' \\\"></normId>\\n</\""
               },
               {
+                "id": "with-comments/example-5",
+                "kind": "with-comments",
+                "bucket": "canonicalization error",
+                "reason": "Moxml::Error: external entity &ent2; cannot be expanded"
+              },
+              {
                 "id": "1-1-without-comments/example-8",
-                "kind": "1-1-without-comments",
-                "bucket": "subset evaluation error",
-                "reason": "NoMethodError: undefined method 'type' for nil"
-              },
-              {
-                "id": "1-1-without-comments/example-5",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 29: expected \"Hello, world!\\n</doc>\", got \", !\\n</doc>\""
-              },
-              {
-                "id": "1-1-without-comments/xmlbase-c14n11spec-102",
                 "kind": "1-1-without-comments",
                 "bucket": "subset evaluation error",
                 "reason": "NoMethodError: undefined method 'type' for nil"
@@ -1484,7 +1318,13 @@
                 "reason": "length differs: expected 58 byte(s), got 0 byte(s); expected \"<a xml:base=\\\"foo/bar\\\"><d xml:base=\\\"../..\", got \"\""
               },
               {
-                "id": "1-1-without-comments/xmlbase-c14n11spec2-102",
+                "id": "without-comments/example-5",
+                "kind": "without-comments",
+                "bucket": "canonicalization error",
+                "reason": "Moxml::Error: external entity &ent2; cannot be expanded"
+              },
+              {
+                "id": "1-1-without-comments/xmlbase-c14n11spec-102",
                 "kind": "1-1-without-comments",
                 "bucket": "subset evaluation error",
                 "reason": "NoMethodError: undefined method 'type' for nil"
@@ -1496,8 +1336,8 @@
                 "reason": "length differs: expected 493 byte(s), got 0 byte(s); expected \"<ietf:c14n11XmlBaseDoc1 xmlns:ietf=\\\"http\", got \"\""
               },
               {
-                "id": "with-comments/example-7",
-                "kind": "with-comments",
+                "id": "1-1-without-comments/xmlbase-c14n11spec2-102",
+                "kind": "1-1-without-comments",
                 "bucket": "subset evaluation error",
                 "reason": "NoMethodError: undefined method 'type' for nil"
               },
@@ -1508,8 +1348,8 @@
                 "reason": "length differs: expected 347 byte(s), got 0 byte(s); expected \"<ietf:e1 xmlns:ietf=\\\"http://www.ietf.org\", got \"\""
               },
               {
-                "id": "without-comments/example-7",
-                "kind": "without-comments",
+                "id": "with-comments/example-7",
+                "kind": "with-comments",
                 "bucket": "subset evaluation error",
                 "reason": "NoMethodError: undefined method 'type' for nil"
               },
@@ -1518,6 +1358,12 @@
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
                 "reason": "length differs: expected 196 byte(s), got 0 byte(s); expected \"<ietf:e11 xmlns:ietf=\\\"http://www.ietf.or\", got \"\""
+              },
+              {
+                "id": "without-comments/example-7",
+                "kind": "without-comments",
+                "bucket": "subset evaluation error",
+                "reason": "NoMethodError: undefined method 'type' for nil"
               },
               {
                 "id": "1-1-without-comments/xmlbase-prop-4",
@@ -1668,18 +1514,6 @@
                 "kind": "exc-without-comments",
                 "bucket": "canonical form mismatch",
                 "reason": "byte 29: expected \" xmlns=\\\"http://www.ietf.org\\\">\\n          \", got \">\\n           <e8 a:foo=\\\"bar\\\">\\n          \""
-              },
-              {
-                "id": "exc-without-comments/test-1",
-                "kind": "exc-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 4: expected \"xmlns:a=\\\"http://www.w3.org\\\" test=\\\"../baz\", got \"test=\\\"../baz\\\">\\n       <e7>\\n           <e\""
-              },
-              {
-                "id": "exc-without-comments/test-2",
-                "kind": "exc-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 11: expected \" xmlns=\\\"http://www.w3.org/2000/09/xmldsi\", got \">\\n    <ds:CanonicalizationMethod Algorit\""
               }
             ]
           }
@@ -1688,29 +1522,29 @@
           "metrics": {
             "total": 159,
             "scored": 159,
-            "passed": 121,
-            "failed": 38,
-            "pass_rate": 0.761006,
+            "passed": 142,
+            "failed": 17,
+            "pass_rate": 0.893082,
             "failure_buckets": {
-              "expected invalid, accepted": 16,
-              "expected valid, rejected": 7,
-              "schema compile failed": 11,
+              "expected invalid, accepted": 5,
+              "expected valid, rejected": 3,
+              "schema compile failed": 5,
               "schema unexpectedly compiled": 4
             },
             "breakdown": {
               "valid": {
                 "total": 112,
                 "scored": 112,
-                "passed": 96,
-                "failed": 16,
-                "pass_rate": 0.857143
+                "passed": 104,
+                "failed": 8,
+                "pass_rate": 0.928571
               },
               "invalid": {
                 "total": 42,
                 "scored": 42,
-                "passed": 24,
-                "failed": 18,
-                "pass_rate": 0.571429
+                "passed": 37,
+                "failed": 5,
+                "pass_rate": 0.880952
               },
               "schema_error": {
                 "total": 5,
@@ -1726,7 +1560,7 @@
             }
           },
           "known_failures": {
-            "count": 38,
+            "count": 17,
             "sample": [
               {
                 "id": "307377/307377_0",
@@ -1735,16 +1569,16 @@
                 "reason": "accepted invalid instance"
               },
               {
-                "id": "OpenDocumentSub/OpenDocumentSub_0",
+                "id": "pattern3/pattern3_1",
                 "kind": "valid",
                 "bucket": "expected valid, rejected",
-                "reason": "3:1189: error: element \"document-styles\" not allowed anywhere; expected element \"office:document-styles\""
+                "reason": "1:19: error: character content of element \"test\" invalid; must be a token"
               },
               {
-                "id": "710744/710744_1",
+                "id": "include0/include0_0",
                 "kind": "valid",
                 "bucket": "schema compile failed",
-                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: attribute: missing @name"
+                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: include include0.inc: unexpected <div>"
               },
               {
                 "id": "tutor11_3/tutor11_3_1",
@@ -1759,130 +1593,10 @@
                 "reason": "accepted invalid instance"
               },
               {
-                "id": "comps/comps_0",
-                "kind": "valid",
-                "bucket": "expected valid, rejected",
-                "reason": "2:9: error: element \"comps\" incomplete; missing required element \"grouphierarchy\""
-              },
-              {
-                "id": "710744/710744_2",
-                "kind": "invalid",
-                "bucket": "schema compile failed",
-                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: attribute: missing @name"
-              },
-              {
-                "id": "tutor3_7/tutor3_7_1",
-                "kind": "schema_error",
-                "bucket": "schema unexpectedly compiled",
-                "reason": "schema compiled although the corpus expects rejection"
-              },
-              {
-                "id": "565219/565219_0",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
-                "id": "libvirt/libvirt_0",
-                "kind": "valid",
-                "bucket": "expected valid, rejected",
-                "reason": "18:38: error: element \"source\" not allowed here; expected the element end-tag"
-              },
-              {
-                "id": "ambig_name-class/ambig_name-class_0",
-                "kind": "valid",
-                "bucket": "schema compile failed",
-                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: attribute: missing @name"
-              },
-              {
-                "id": "tutor4_4/tutor4_4_1",
-                "kind": "schema_error",
-                "bucket": "schema unexpectedly compiled",
-                "reason": "schema compiled although the corpus expects rejection"
-              },
-              {
-                "id": "565219/565219_2",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
-                "id": "pattern3/pattern3_1",
-                "kind": "valid",
-                "bucket": "expected valid, rejected",
-                "reason": "1:19: error: character content of element \"test\" invalid; must be a token"
-              },
-              {
-                "id": "anyName0/anyName0_0",
-                "kind": "valid",
-                "bucket": "schema compile failed",
-                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: element: missing @name"
-              },
-              {
-                "id": "tutor5_3/tutor5_3_1",
-                "kind": "schema_error",
-                "bucket": "schema unexpectedly compiled",
-                "reason": "schema compiled although the corpus expects rejection"
-              },
-              {
-                "id": "choice0/choice0_5",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
-                "id": "spec1/spec1_1",
-                "kind": "valid",
-                "bucket": "expected valid, rejected",
-                "reason": "2:57: error: element \"bar1\" not allowed anywhere; expected element \"ex1:bar1\" or \"ex2:bar2\""
-              },
-              {
-                "id": "anyName1/anyName1_0",
-                "kind": "valid",
-                "bucket": "schema compile failed",
-                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: element: missing @name"
-              },
-              {
-                "id": "choice0/choice0_6",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
-                "id": "tutor10_9/tutor10_9_1",
-                "kind": "valid",
-                "bucket": "expected valid, rejected",
-                "reason": "1:61: error: element \"addressBook\" not allowed anywhere; expected element \"ab:addressBook\""
-              },
-              {
-                "id": "include0/include0_0",
-                "kind": "valid",
-                "bucket": "schema compile failed",
-                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: include include0.inc: unexpected <div>"
-              },
-              {
-                "id": "list/list_1",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
                 "id": "tutor6_1/tutor6_1_4",
                 "kind": "valid",
                 "bucket": "expected valid, rejected",
                 "reason": "1:76: error: value of attribute \"preferredFormat\" is invalid; must be equal to \"html\" or \"text\""
-              },
-              {
-                "id": "simplifyChoiceNotAllowed/simplifyChoiceNotAllowed_0",
-                "kind": "invalid",
-                "bucket": "schema compile failed",
-                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: element: missing @name"
-              },
-              {
-                "id": "tutor11_2/tutor11_2_2",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
               },
               {
                 "id": "spec/spec_0",
@@ -1891,10 +1605,22 @@
                 "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: unknown pattern element: grammar"
               },
               {
-                "id": "tutor11_2/tutor11_2_3",
+                "id": "tutor3_7/tutor3_7_1",
+                "kind": "schema_error",
+                "bucket": "schema unexpectedly compiled",
+                "reason": "schema compiled although the corpus expects rejection"
+              },
+              {
+                "id": "list/list_1",
                 "kind": "invalid",
                 "bucket": "expected invalid, accepted",
                 "reason": "accepted invalid instance"
+              },
+              {
+                "id": "tutor6_2/tutor6_2_3",
+                "kind": "valid",
+                "bucket": "expected valid, rejected",
+                "reason": "4:46: error: character content of element \"preferredFormat\" invalid"
               },
               {
                 "id": "tutor13_1/tutor13_1_1",
@@ -1903,7 +1629,13 @@
                 "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: unknown pattern element: grammar"
               },
               {
-                "id": "tutor6_2/tutor6_2_4",
+                "id": "tutor4_4/tutor4_4_1",
+                "kind": "schema_error",
+                "bucket": "schema unexpectedly compiled",
+                "reason": "schema compiled although the corpus expects rejection"
+              },
+              {
+                "id": "tutor7_3/tutor7_3_4",
                 "kind": "invalid",
                 "bucket": "expected invalid, accepted",
                 "reason": "accepted invalid instance"
@@ -1915,7 +1647,13 @@
                 "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: externalRef pattern1.rng: root element is not in the RELAX NG namespace"
               },
               {
-                "id": "tutor7_1/tutor7_1_2",
+                "id": "tutor5_3/tutor5_3_1",
+                "kind": "schema_error",
+                "bucket": "schema unexpectedly compiled",
+                "reason": "schema compiled although the corpus expects rejection"
+              },
+              {
+                "id": "tutor7_3/tutor7_3_5",
                 "kind": "invalid",
                 "bucket": "expected invalid, accepted",
                 "reason": "accepted invalid instance"
@@ -1925,36 +1663,6 @@
                 "kind": "valid",
                 "bucket": "schema compile failed",
                 "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: externalRef pattern1.rng: root element is not in the RELAX NG namespace"
-              },
-              {
-                "id": "tutor7_1/tutor7_1_3",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
-                "id": "tutor7_2/tutor7_2_4",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
-                "id": "tutor7_3/tutor7_3_4",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
-                "id": "tutor7_3/tutor7_3_5",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
-                "id": "tutor9_5/tutor9_5_2",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
               }
             ]
           }
@@ -1964,19 +1672,19 @@
         "ruby": "4.1.0",
         "adapter": "leptris",
         "engines": {
-          "leptris": "1.10.22.0",
-          "yeptris": "0.6.123.0",
-          "teptris": "0.3.40.0",
+          "leptris": "1.10.31.0",
+          "yeptris": "0.6.124.0",
+          "teptris": "0.3.42.0",
           "canon": "0.3.146"
         },
         "language": "ruby"
       },
-      "version": "0.6.88",
+      "version": "0.6.93",
       "pin_match": true,
       "engine_pins": {
-        "leptris": "1.10.22.0",
-        "yeptris": "0.6.123.0",
-        "teptris": "0.3.40.0",
+        "leptris": "1.10.31.0",
+        "yeptris": "0.6.124.0",
+        "teptris": "0.3.42.0",
         "canon": "0.3.146"
       },
       "engine_pin_match": {
@@ -1987,7 +1695,7 @@
       }
     },
     "moxml-rs": {
-      "pin": "0.1.19",
+      "pin": "0.1.22",
       "language": "rust",
       "suites": {
         "xmlts": {
@@ -2292,69 +2000,45 @@
         "html5lib-tree-construction": {
           "metrics": {
             "total": 1792,
-            "scored": 1721,
-            "passed": 788,
-            "failed": 933,
-            "unsupported": 71,
+            "scored": 1792,
+            "passed": 1722,
+            "failed": 70,
+            "unsupported": 0,
             "missing": 0,
-            "pass_rate": 0.457873,
+            "pass_rate": 0.960938,
             "failure_buckets": {
-              "DOCTYPE mismatch": 681,
-              "parse error": 66,
-              "tree mismatch": 186
+              "DOCTYPE mismatch": 8,
+              "tree mismatch": 62
             },
-            "unsupported_buckets": {
-              "foreign fragment context (svg/math)": 63,
-              "script-on (no scripting flag)": 8
-            },
+            "unsupported_buckets": {},
             "by_kind": {
               "document": {
-                "scored": 1592,
-                "passed": 763,
-                "failed": 829,
-                "unsupported": 8,
-                "pass_rate": 0.479271
+                "scored": 1600,
+                "passed": 1552,
+                "failed": 48,
+                "unsupported": 0,
+                "pass_rate": 0.97
               },
               "fragment": {
-                "scored": 129,
-                "passed": 25,
-                "failed": 104,
-                "unsupported": 63,
-                "pass_rate": 0.193798
+                "scored": 192,
+                "passed": 170,
+                "failed": 22,
+                "unsupported": 0,
+                "pass_rate": 0.885417
               }
             },
             "scoring": {
               "method": "exact tree match (html5lib tree-dump format)",
-              "notes": "parser errors are not compared; #script-on tests and foreign (svg/math) fragment contexts are unsupported and not scored."
+              "notes": "parser errors are not compared; #script-on tests, foreign (svg/math) fragment contexts and template contents are scored (template children serialize under the content pseudo-node)."
             }
           },
           "known_failures": {
-            "count": 933,
+            "count": 70,
             "sample": [
               {
-                "id": "blocks.dat#0001",
+                "id": "doctype01.dat#0017",
                 "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<html>\")"
-              },
-              {
-                "id": "math.dat#0007",
-                "bucket": "parse error",
-                "reason": "fragment parse error: invalid content: fragment context <tbody> not found"
-              },
-              {
-                "id": "adoption01.dat#0012",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected Some(\"    \\\"AC\\\"\"), got Some(\"    \\\"A\\\"\")"
-              },
-              {
-                "id": "blocks.dat#0002",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<html>\")"
-              },
-              {
-                "id": "math.dat#0008",
-                "bucket": "parse error",
-                "reason": "fragment parse error: invalid content: fragment context <tbody> not found"
+                "reason": "line 1: expected Some(\"<!DOCTYPE potato>\"), got Some(\"<!DOCTYPE potato \\\"\\\" \\\"ddd\\\">\")"
               },
               {
                 "id": "adoption02.dat#0003",
@@ -2362,134 +2046,69 @@
                 "reason": "line 6: expected Some(\"      <table>\"), got Some(\"        <nobr>\")"
               },
               {
-                "id": "blocks.dat#0003",
+                "id": "doctype01.dat#0024",
                 "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<html>\")"
+                "reason": "line 1: expected Some(\"<!DOCTYPE potato \\\"go\\\" \\\"\\\">\"), got Some(\"<!DOCTYPE potato \\\"go\\\" \\\">Hello\\\">\")"
               },
               {
-                "id": "svg.dat#0007",
-                "bucket": "parse error",
-                "reason": "fragment parse error: invalid content: fragment context <tbody> not found"
-              },
-              {
-                "id": "domjs-unsafe.dat#0002",
+                "id": "foreign-fragment.dat#0004",
                 "bucket": "tree mismatch",
-                "reason": "line 5: expected Some(\"      \\\"foo\"), got Some(\"      \\\"foo\\rbar\\\"\")"
+                "reason": "line 2: expected Some(\"  \\\"X\\\"\"), got Some(\"\\\"X\\\"\")"
               },
               {
-                "id": "blocks.dat#0004",
+                "id": "doctype01.dat#0031",
                 "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<html>\")"
+                "reason": "line 1: expected Some(\"<!DOCTYPE root-element>\"), got Some(\"<!DOCTYPE root-element \\\"uri\\\" \\\"\\\">\")"
               },
               {
-                "id": "svg.dat#0008",
-                "bucket": "parse error",
-                "reason": "fragment parse error: invalid content: fragment context <tbody> not found"
-              },
-              {
-                "id": "domjs-unsafe.dat#0003",
+                "id": "foreign-fragment.dat#0052",
                 "bucket": "tree mismatch",
-                "reason": "line 5: expected Some(\"      \\\"foo\"), got Some(\"      \\\"foo\\r\")"
+                "reason": "line 1: expected Some(\"\\\"X\\\"\"), got Some(\"\")"
               },
               {
-                "id": "blocks.dat#0005",
+                "id": "tests2.dat#0035",
                 "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<html>\")"
+                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  X -->\")"
               },
               {
-                "id": "tests6.dat#0018",
-                "bucket": "parse error",
-                "reason": "fragment parse error: invalid content: fragment context <caption> not found"
-              },
-              {
-                "id": "math.dat#0001",
+                "id": "foreign-fragment.dat#0062",
                 "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"<math math>\"), got Some(\"<math mo>\")"
+                "reason": "line 2: expected Some(\"<svg foo>\"), got Some(\"<foo>\")"
               },
               {
-                "id": "blocks.dat#0006",
+                "id": "tests2.dat#0042",
                 "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<html>\")"
+                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  XXX - XXX  -->\")"
               },
               {
-                "id": "tests6.dat#0021",
-                "bucket": "parse error",
-                "reason": "fragment parse error: invalid content: fragment context <caption> not found"
-              },
-              {
-                "id": "math.dat#0002",
+                "id": "foreign-fragment.dat#0063",
                 "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"<math math>\"), got Some(\"<math td>\")"
+                "reason": "line 2: expected Some(\"<svg foo>\"), got Some(\"<foo>\")"
               },
               {
-                "id": "blocks.dat#0007",
+                "id": "tests2.dat#0043",
                 "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<html>\")"
+                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  XXX - XXX -->\")"
               },
               {
-                "id": "tests6.dat#0025",
-                "bucket": "parse error",
-                "reason": "fragment parse error: invalid content: fragment context <td> not found"
-              },
-              {
-                "id": "math.dat#0003",
+                "id": "foreign-fragment.dat#0066",
                 "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"<math math>\"), got Some(\"<math mo>\")"
+                "reason": "line 2: expected Some(\"<svg foo>\"), got Some(\"<foo>\")"
               },
               {
-                "id": "blocks.dat#0008",
+                "id": "tests2.dat#0044",
                 "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<html>\")"
+                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  XXX - XXX - XXX  -->\")"
               },
               {
-                "id": "tests6.dat#0027",
-                "bucket": "parse error",
-                "reason": "fragment parse error: invalid node handle"
-              },
-              {
-                "id": "math.dat#0004",
+                "id": "menuitem-element.dat#0014",
                 "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"<math math>\"), got Some(\"<math mo>\")"
+                "reason": "line 6: expected Some(\"      <menuitem>\"), got None"
               },
               {
-                "id": "blocks.dat#0009",
+                "id": "tests2.dat#0060",
                 "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<html>\")"
-              },
-              {
-                "id": "tests6.dat#0030",
-                "bucket": "parse error",
-                "reason": "fragment parse error: invalid content: fragment context <frameset> not found"
-              },
-              {
-                "id": "math.dat#0005",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"<math math>\"), got Some(\"<math mo>\")"
-              },
-              {
-                "id": "blocks.dat#0010",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<html>\")"
-              },
-              {
-                "id": "tests6.dat#0034",
-                "bucket": "parse error",
-                "reason": "fragment parse error: invalid content: fragment context <tr> not found"
-              },
-              {
-                "id": "math.dat#0006",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"<math math>\"), got Some(\"<math mo>\")"
-              },
-              {
-                "id": "blocks.dat#0011",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<html>\")"
-              },
-              {
-                "id": "tests6.dat#0035",
-                "bucket": "parse error",
-                "reason": "fragment parse error: invalid content: fragment context <tr> not found"
+                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!-- x -->\")"
               },
               {
                 "id": "plain-text-unsafe.dat#0001",
@@ -2497,246 +2116,168 @@
                 "reason": "line 4: expected Some(\"    \\\"FOO\\rZOO\\\"\"), got Some(\"    \\\"FOO\")"
               },
               {
-                "id": "blocks.dat#0012",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<html>\")"
+                "id": "quirks01.dat#0001",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"    <table>\"), got Some(\"      <table>\")"
+              },
+              {
+                "id": "tests1.dat#0030",
+                "bucket": "tree mismatch",
+                "reason": "line 5: expected Some(\"      <b>\"), got Some(\"      <option>\")"
+              },
+              {
+                "id": "tests1.dat#0100",
+                "bucket": "tree mismatch",
+                "reason": "line 5: expected Some(\"      <b>\"), got Some(\"      <option>\")"
+              },
+              {
+                "id": "tests10.dat#0004",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"      <svg svg>\"), got None"
+              },
+              {
+                "id": "tests10.dat#0005",
+                "bucket": "tree mismatch",
+                "reason": "line 7: expected Some(\"        <svg svg>\"), got None"
+              },
+              {
+                "id": "tests10.dat#0017",
+                "bucket": "tree mismatch",
+                "reason": "line 10: expected Some(\"              <svg svg>\"), got Some(\"              \\\"foobarbaz\\\"\")"
+              },
+              {
+                "id": "tests10.dat#0018",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"      <svg svg>\"), got Some(\"      \\\"foobarbaz\\\"\")"
+              },
+              {
+                "id": "tests10.dat#0023",
+                "bucket": "tree mismatch",
+                "reason": "line 7: expected Some(\"      xlink href=\\\"foo\\\"\"), got Some(\"      xlink:href=\\\"foo\\\"\")"
+              },
+              {
+                "id": "tests10.dat#0024",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"    xml:lang=\\\"en\\\"\"), got Some(\"    xml lang=\\\"en\\\"\")"
+              },
+              {
+                "id": "tests10.dat#0025",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"    xml:lang=\\\"en\\\"\"), got Some(\"    xml lang=\\\"en\\\"\")"
+              },
+              {
+                "id": "tests10.dat#0026",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"    xml:lang=\\\"en\\\"\"), got Some(\"    xml lang=\\\"en\\\"\")"
+              },
+              {
+                "id": "tests14.dat#0004",
+                "bucket": "tree mismatch",
+                "reason": "line 3: expected Some(\"  xml:lang=\\\"bar\\\"\"), got Some(\"  xml lang=\\\"bar\\\"\")"
+              },
+              {
+                "id": "tests18.dat#0014",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"      <plaintext>\"), got Some(\"      \\\"X\\\"\")"
+              },
+              {
+                "id": "tests18.dat#0015",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"      <plaintext>\"), got Some(\"      \\\"a\\\"\")"
+              },
+              {
+                "id": "tests4.dat#0009",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected Some(\"\\\"<!-- inside </script> -->\\\"\"), got Some(\"\\\"<!-- inside \\\"\")"
+              },
+              {
+                "id": "tests6.dat#0027",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected Some(\"<col>\"), got Some(\"\\\"foo\\\"\")"
+              },
+              {
+                "id": "tests6.dat#0030",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected Some(\"<frame>\"), got Some(\"\")"
               },
               {
                 "id": "tests6.dat#0037",
-                "bucket": "parse error",
-                "reason": "fragment parse error: invalid content: fragment context <tbody> not found"
-              },
-              {
-                "id": "svg.dat#0001",
                 "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"<svg svg>\"), got Some(\"<svg title>\")"
-              },
-              {
-                "id": "blocks.dat#0013",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<html>\")"
+                "reason": "line 1: expected Some(\"<tr>\"), got Some(\"\")"
               },
               {
                 "id": "tests6.dat#0039",
-                "bucket": "parse error",
-                "reason": "fragment parse error: invalid content: fragment context <tbody> not found"
-              },
-              {
-                "id": "svg.dat#0002",
                 "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"<svg svg>\"), got Some(\"<svg td>\")"
+                "reason": "line 1: expected Some(\"<tr>\"), got Some(\"\")"
               },
               {
-                "id": "blocks.dat#0014",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<html>\")"
+                "id": "tests6.dat#0044",
+                "bucket": "tree mismatch",
+                "reason": "line 1: expected Some(\"<tbody>\"), got Some(\"\")"
+              },
+              {
+                "id": "tests7.dat#0034",
+                "bucket": "tree mismatch",
+                "reason": "line 5: expected Some(\"      <keygen>\"), got Some(\"    <keygen>\")"
+              },
+              {
+                "id": "tests9.dat#0005",
+                "bucket": "tree mismatch",
+                "reason": "line 6: expected Some(\"      <math math>\"), got None"
+              },
+              {
+                "id": "tests9.dat#0006",
+                "bucket": "tree mismatch",
+                "reason": "line 7: expected Some(\"        <math math>\"), got None"
+              },
+              {
+                "id": "tests9.dat#0018",
+                "bucket": "tree mismatch",
+                "reason": "line 10: expected Some(\"              <math math>\"), got Some(\"              \\\"foobarbaz\\\"\")"
               }
             ]
           },
           "unsupported": {
-            "count": 71,
-            "sample": [
-              {
-                "id": "foreign-fragment.dat#0001",
-                "reason": "foreign fragment context \"svg path\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0002",
-                "reason": "foreign fragment context \"svg path\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0003",
-                "reason": "foreign fragment context \"svg path\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0004",
-                "reason": "foreign fragment context \"svg path\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0005",
-                "reason": "foreign fragment context \"svg path\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0006",
-                "reason": "foreign fragment context \"svg foreignObject\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0007",
-                "reason": "foreign fragment context \"svg desc\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0008",
-                "reason": "foreign fragment context \"svg title\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0009",
-                "reason": "foreign fragment context \"svg svg\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0010",
-                "reason": "foreign fragment context \"math mfenced\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0011",
-                "reason": "foreign fragment context \"math malignmark\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0012",
-                "reason": "foreign fragment context \"math math\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0013",
-                "reason": "foreign fragment context \"math annotation-xml\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0014",
-                "reason": "foreign fragment context \"math mtext\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0015",
-                "reason": "foreign fragment context \"math mi\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0016",
-                "reason": "foreign fragment context \"math mo\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0017",
-                "reason": "foreign fragment context \"math mn\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0018",
-                "reason": "foreign fragment context \"math ms\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0019",
-                "reason": "foreign fragment context \"math ms\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0020",
-                "reason": "foreign fragment context \"math ms\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0021",
-                "reason": "foreign fragment context \"math ms\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0022",
-                "reason": "foreign fragment context \"math ms\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0023",
-                "reason": "foreign fragment context \"math mn\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0024",
-                "reason": "foreign fragment context \"math mn\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0025",
-                "reason": "foreign fragment context \"math mn\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0026",
-                "reason": "foreign fragment context \"math mn\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0027",
-                "reason": "foreign fragment context \"math mo\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0028",
-                "reason": "foreign fragment context \"math mo\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0029",
-                "reason": "foreign fragment context \"math mo\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0030",
-                "reason": "foreign fragment context \"math mo\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0031",
-                "reason": "foreign fragment context \"math mi\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0032",
-                "reason": "foreign fragment context \"math mi\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0033",
-                "reason": "foreign fragment context \"math mi\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0034",
-                "reason": "foreign fragment context \"math mi\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0035",
-                "reason": "foreign fragment context \"math mtext\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0036",
-                "reason": "foreign fragment context \"math mtext\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0037",
-                "reason": "foreign fragment context \"math mtext\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0038",
-                "reason": "foreign fragment context \"math mtext\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0039",
-                "reason": "foreign fragment context \"math annotation-xml\" (fragment API takes one tag name)"
-              },
-              {
-                "id": "foreign-fragment.dat#0040",
-                "reason": "foreign fragment context \"math annotation-xml\" (fragment API takes one tag name)"
-              }
-            ]
+            "count": 0,
+            "sample": []
           }
         },
         "xsd": {
           "metrics": {
             "total": 39387,
             "scored": 39268,
-            "passed": 35657,
-            "failed": 3611,
+            "passed": 38319,
+            "failed": 949,
             "not_scored": 82,
             "not_applicable": 37,
             "missing": 0,
-            "pass_rate": 0.908042,
+            "pass_rate": 0.975833,
             "failure_buckets": {
-              "instance: blocked by schema compile failure": 479,
-              "instance: invalid accepted": 345,
+              "instance: invalid accepted": 371,
               "instance: other": 3,
-              "instance: valid rejected": 73,
-              "schema: invalid accepted": 2140,
-              "schema: valid rejected": 571
+              "instance: valid rejected": 188,
+              "schema: invalid accepted": 387
             },
             "breakdown": {
               "schema": {
                 "total": 14342,
                 "scored": 14330,
-                "passed": 11619,
-                "failed": 2711,
+                "passed": 13943,
+                "failed": 387,
                 "not_scored": 12,
                 "not_applicable": 0,
                 "missing": 0,
-                "pass_rate": 0.810816
+                "pass_rate": 0.972994
               },
               "instance": {
                 "total": 25045,
                 "scored": 24938,
-                "passed": 24038,
-                "failed": 900,
+                "passed": 24376,
+                "failed": 562,
                 "not_scored": 70,
                 "not_applicable": 37,
                 "missing": 0,
-                "pass_rate": 0.96391
+                "pass_rate": 0.977464
               }
             },
             "scoring": {
@@ -2745,14 +2286,8 @@
             }
           },
           "known_failures": {
-            "count": 3611,
+            "count": 949,
             "sample": [
-              {
-                "id": "common/introspection.testSet:introspection:introspect-testSet-introspection-1",
-                "kind": "instance",
-                "bucket": "instance: blocked by schema compile failure",
-                "reason": "schema compile failed: invalid content: src-element.2: The QName value '{http://www.w3.org/1999/xlink}type' does not resolve to a(n) attribute declaration"
-              },
               {
                 "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-5:NISTXML-SV-II-atomic-decimal-fractionDigits-1-1",
                 "kind": "instance",
@@ -2766,28 +2301,16 @@
                 "reason": "instance parse failed: malformed XML at byte 322: end tag 'test:a' does not match 'date'"
               },
               {
-                "id": "sunMeta/suntest.testSet:identitytestsuitetest001:test.1.v",
+                "id": "common/introspection.testSet:introspection:introspect-testSet-introspection-1",
                 "kind": "instance",
                 "bucket": "instance: valid rejected",
-                "reason": "expected valid, got invalid: keyref 'key': reference does not resolve to any key"
+                "reason": "expected valid, got invalid: element 'testSet' @2:211: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:idc002.e:idc002.e",
+                "id": "sunMeta/suntest.testSet:xsd007.e:xsd007.e",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
-              },
-              {
-                "id": "common/introspection.testSet:introspection:introspect-testSet-schema",
-                "kind": "schema",
-                "bucket": "schema: valid rejected",
-                "reason": "schema compile failed: invalid content: src-element.2: The QName value '{http://www.w3.org/1999/xlink}type' does not resolve to a(n) attribute declaration"
-              },
-              {
-                "id": "common/introspection.testSet:introspection:introspect-testSet-NIST2004-01-14-2",
-                "kind": "instance",
-                "bucket": "instance: blocked by schema compile failure",
-                "reason": "schema compile failed: invalid content: src-element.2: The QName value '{http://www.w3.org/1999/xlink}type' does not resolve to a(n) attribute declaration"
               },
               {
                 "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-5:NISTXML-SV-II-atomic-decimal-fractionDigits-1-2",
@@ -2802,28 +2325,16 @@
                 "reason": "instance parse failed: malformed XML at byte 324: end tag 'date' does not match 'test:date'"
               },
               {
-                "id": "sunMeta/suntest.testSet:identitytestsuitetest002:test.2.v",
+                "id": "common/introspection.testSet:introspection:introspect-testSet-NIST2004-01-14-2",
                 "kind": "instance",
                 "bucket": "instance: valid rejected",
-                "reason": "expected valid, got invalid: keyref 'key': reference does not resolve to any key"
+                "reason": "expected valid, got invalid: element 'testSet' @2:296: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:idc002b.e:idc002b.e",
+                "id": "sunMeta/ElemDecl.testSet:name00501m10:name00501m10",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
-              },
-              {
-                "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-QName-maxLength:NISTSchema-SV-IV-atomic-QName-maxLength-1",
-                "kind": "schema",
-                "bucket": "schema: valid rejected",
-                "reason": "schema compile failed: invalid content: facet-applicability: the maxLength facet is not applicable to its xs:QName base"
-              },
-              {
-                "id": "common/introspection.testSet:introspection:introspect-testSet-suntest-3",
-                "kind": "instance",
-                "bucket": "instance: blocked by schema compile failure",
-                "reason": "schema compile failed: invalid content: src-element.2: The QName value '{http://www.w3.org/1999/xlink}type' does not resolve to a(n) attribute declaration"
               },
               {
                 "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-5:NISTXML-SV-II-atomic-decimal-fractionDigits-1-3",
@@ -2838,28 +2349,16 @@
                 "reason": "instance parse failed: malformed XML at byte 315: expected whitespace before attribute"
               },
               {
-                "id": "sunMeta/suntest.testSet:xsd003b:xsd003b.v00",
+                "id": "common/introspection.testSet:introspection:introspect-testSet-suntest-3",
                 "kind": "instance",
                 "bucket": "instance: valid rejected",
-                "reason": "expected valid, got invalid: element 'root' @6:29: attribute 'add': not declared (strict)"
+                "reason": "expected valid, got invalid: element 'testSet' @2:288: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:idc003.e:idc003.e",
+                "id": "sunMeta/ElemDecl.testSet:name00501m4:name00501m4",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
-              },
-              {
-                "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-QName-maxLength-1:NISTSchema-SV-IV-atomic-QName-maxLength-2",
-                "kind": "schema",
-                "bucket": "schema: valid rejected",
-                "reason": "schema compile failed: invalid content: facet-applicability: the maxLength facet is not applicable to its xs:QName base"
-              },
-              {
-                "id": "common/introspection.testSet:introspection:introspect-testSet-AGroupDef-4",
-                "kind": "instance",
-                "bucket": "instance: blocked by schema compile failure",
-                "reason": "schema compile failed: invalid content: src-element.2: The QName value '{http://www.w3.org/1999/xlink}type' does not resolve to a(n) attribute declaration"
               },
               {
                 "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-5:NISTXML-SV-II-atomic-decimal-fractionDigits-1-4",
@@ -2868,28 +2367,16 @@
                 "reason": "expected invalid, got valid"
               },
               {
-                "id": "sunMeta/CType.testSet:targetns00101m:targetNS00101m1_p",
+                "id": "common/introspection.testSet:introspection:introspect-testSet-AGroupDef-4",
                 "kind": "instance",
                 "bucket": "instance: valid rejected",
-                "reason": "expected valid, got invalid: element 'test' @7:149: element 'test': not declared (strict)"
+                "reason": "expected valid, got invalid: element 'testSet' @2:290: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:idc004a.e:idc004a.e",
+                "id": "sunMeta/ElemDecl.testSet:name00501m6:name00501m6",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
-              },
-              {
-                "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-QName-maxLength-2:NISTSchema-SV-IV-atomic-QName-maxLength-3",
-                "kind": "schema",
-                "bucket": "schema: valid rejected",
-                "reason": "schema compile failed: invalid content: facet-applicability: the maxLength facet is not applicable to its xs:QName base"
-              },
-              {
-                "id": "common/introspection.testSet:introspection:introspect-testSet-AttrDecl-5",
-                "kind": "instance",
-                "bucket": "instance: blocked by schema compile failure",
-                "reason": "schema compile failed: invalid content: src-element.2: The QName value '{http://www.w3.org/1999/xlink}type' does not resolve to a(n) attribute declaration"
               },
               {
                 "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-5:NISTXML-SV-II-atomic-decimal-fractionDigits-1-5",
@@ -2898,28 +2385,16 @@
                 "reason": "expected invalid, got valid"
               },
               {
-                "id": "sunMeta/ElemDecl.testSet:targetns00101m:targetNS00101m1_p",
+                "id": "common/introspection.testSet:introspection:introspect-testSet-AttrDecl-5",
                 "kind": "instance",
                 "bucket": "instance: valid rejected",
-                "reason": "expected valid, got invalid: element 'number' @7:231: element 'number': not declared (strict)"
+                "reason": "expected valid, got invalid: element 'testSet' @2:289: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:xsd003-1.e:xsd003-1.e",
+                "id": "sunMeta/ElemDecl.testSet:substgrpexcl00202m2:substGrpExcl00202m2",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
-              },
-              {
-                "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-QName-maxLength-3:NISTSchema-SV-IV-atomic-QName-maxLength-4",
-                "kind": "schema",
-                "bucket": "schema: valid rejected",
-                "reason": "schema compile failed: invalid content: facet-applicability: the maxLength facet is not applicable to its xs:QName base"
-              },
-              {
-                "id": "common/introspection.testSet:introspection:introspect-testSet-AttrUse-6",
-                "kind": "instance",
-                "bucket": "instance: blocked by schema compile failure",
-                "reason": "schema compile failed: invalid content: src-element.2: The QName value '{http://www.w3.org/1999/xlink}type' does not resolve to a(n) attribute declaration"
               },
               {
                 "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-6:NISTXML-SV-II-atomic-decimal-fractionDigits-2-1",
@@ -2928,28 +2403,16 @@
                 "reason": "expected invalid, got valid"
               },
               {
-                "id": "sunMeta/ElemDecl.testSet:typedef00601m:typeDef00601m1_p",
+                "id": "common/introspection.testSet:introspection:introspect-testSet-AttrUse-6",
                 "kind": "instance",
                 "bucket": "instance: valid rejected",
-                "reason": "expected valid, got invalid: element 'root' @7:220: element 'root': xsi:type prefix is not bound in the instance"
+                "reason": "expected valid, got invalid: element 'testSet' @2:288: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:xsd003-2.e:xsd003-2.e",
+                "id": "sunMeta/ElemDecl.testSet:substgrpexcl00303m2:substGrpExcl00303m2",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
-              },
-              {
-                "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-QName-maxLength-4:NISTSchema-SV-IV-atomic-QName-maxLength-5",
-                "kind": "schema",
-                "bucket": "schema: valid rejected",
-                "reason": "schema compile failed: invalid content: facet-applicability: the maxLength facet is not applicable to its xs:QName base"
-              },
-              {
-                "id": "common/introspection.testSet:introspection:introspect-testSet-CType-7",
-                "kind": "instance",
-                "bucket": "instance: blocked by schema compile failure",
-                "reason": "schema compile failed: invalid content: src-element.2: The QName value '{http://www.w3.org/1999/xlink}type' does not resolve to a(n) attribute declaration"
               },
               {
                 "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-6:NISTXML-SV-II-atomic-decimal-fractionDigits-2-2",
@@ -2958,31 +2421,109 @@
                 "reason": "expected invalid, got valid"
               },
               {
-                "id": "sunMeta/IdConstrDefs.testSet:fields00202m3:Positive",
+                "id": "common/introspection.testSet:introspection:introspect-testSet-CType-7",
                 "kind": "instance",
                 "bucket": "instance: valid rejected",
-                "reason": "expected valid, got invalid: unique 'UNIQUENESS': duplicate key tuple"
+                "reason": "expected valid, got invalid: element 'testSet' @2:286: element 'testSet': not declared (strict)"
               },
               {
-                "id": "sunMeta/suntest.testSet:xsd003b.e:xsd003b.e",
+                "id": "sunMeta/ElemDecl.testSet:valueconstraint00401m6:valueConstraint00401m6",
                 "kind": "schema",
                 "bucket": "schema: invalid accepted",
                 "reason": "schema unexpectedly accepted"
               },
               {
-                "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-QName-minLength:NISTSchema-SV-IV-atomic-QName-minLength-1",
-                "kind": "schema",
-                "bucket": "schema: valid rejected",
-                "reason": "schema compile failed: invalid content: facet-applicability: the minLength facet is not applicable to its xs:QName base"
+                "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-6:NISTXML-SV-II-atomic-decimal-fractionDigits-2-3",
+                "kind": "instance",
+                "bucket": "instance: invalid accepted",
+                "reason": "expected invalid, got valid"
               },
               {
                 "id": "common/introspection.testSet:introspection:introspect-testSet-ElemDecl-8",
                 "kind": "instance",
-                "bucket": "instance: blocked by schema compile failure",
-                "reason": "schema compile failed: invalid content: src-element.2: The QName value '{http://www.w3.org/1999/xlink}type' does not resolve to a(n) attribute declaration"
+                "bucket": "instance: valid rejected",
+                "reason": "expected valid, got invalid: element 'testSet' @1:289: element 'testSet': not declared (strict)"
               },
               {
-                "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-6:NISTXML-SV-II-atomic-decimal-fractionDigits-2-3",
+                "id": "sunMeta/ElemDecl.testSet:valueconstraint00402m6:valueConstraint00402m6",
+                "kind": "schema",
+                "bucket": "schema: invalid accepted",
+                "reason": "schema unexpectedly accepted"
+              },
+              {
+                "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-6:NISTXML-SV-II-atomic-decimal-fractionDigits-2-4",
+                "kind": "instance",
+                "bucket": "instance: invalid accepted",
+                "reason": "expected invalid, got valid"
+              },
+              {
+                "id": "common/introspection.testSet:introspection:introspect-testSet-IdConstrDefs-9",
+                "kind": "instance",
+                "bucket": "instance: valid rejected",
+                "reason": "expected valid, got invalid: element 'testSet' @2:293: element 'testSet': not declared (strict)"
+              },
+              {
+                "id": "sunMeta/Notation.testSet:name00101m2:name00101m2",
+                "kind": "schema",
+                "bucket": "schema: invalid accepted",
+                "reason": "schema unexpectedly accepted"
+              },
+              {
+                "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-6:NISTXML-SV-II-atomic-decimal-fractionDigits-2-5",
+                "kind": "instance",
+                "bucket": "instance: invalid accepted",
+                "reason": "expected invalid, got valid"
+              },
+              {
+                "id": "common/introspection.testSet:introspection:introspect-testSet-MGroup-10",
+                "kind": "instance",
+                "bucket": "instance: valid rejected",
+                "reason": "expected valid, got invalid: element 'testSet' @2:287: element 'testSet': not declared (strict)"
+              },
+              {
+                "id": "msMeta/Additional_w3c.xml:addB041:addB041",
+                "kind": "schema",
+                "bucket": "schema: invalid accepted",
+                "reason": "schema unexpectedly accepted"
+              },
+              {
+                "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-7:NISTXML-SV-II-atomic-decimal-fractionDigits-3-1",
+                "kind": "instance",
+                "bucket": "instance: invalid accepted",
+                "reason": "expected invalid, got valid"
+              },
+              {
+                "id": "common/introspection.testSet:introspection:introspect-testSet-MGroupDef-11",
+                "kind": "instance",
+                "bucket": "instance: valid rejected",
+                "reason": "expected valid, got invalid: element 'testSet' @2:290: element 'testSet': not declared (strict)"
+              },
+              {
+                "id": "msMeta/Additional_w3c.xml:addB053:addB053",
+                "kind": "schema",
+                "bucket": "schema: invalid accepted",
+                "reason": "schema unexpectedly accepted"
+              },
+              {
+                "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-7:NISTXML-SV-II-atomic-decimal-fractionDigits-3-2",
+                "kind": "instance",
+                "bucket": "instance: invalid accepted",
+                "reason": "expected invalid, got valid"
+              },
+              {
+                "id": "common/introspection.testSet:introspection:introspect-testSet-Notation-12",
+                "kind": "instance",
+                "bucket": "instance: valid rejected",
+                "reason": "expected valid, got invalid: element 'testSet' @2:289: element 'testSet': not declared (strict)"
+              },
+              {
+                "id": "msMeta/Additional_w3c.xml:addB113:addB113",
+                "kind": "schema",
+                "bucket": "schema: invalid accepted",
+                "reason": "schema unexpectedly accepted"
+              },
+              {
+                "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-7:NISTXML-SV-II-atomic-decimal-fractionDigits-3-3",
                 "kind": "instance",
                 "bucket": "instance: invalid accepted",
                 "reason": "expected invalid, got valid"
@@ -3167,20 +2708,20 @@
           "metrics": {
             "total": 76,
             "scored": 76,
-            "passed": 14,
-            "failed": 62,
-            "pass_rate": 0.184211,
+            "passed": 16,
+            "failed": 60,
+            "pass_rate": 0.210526,
             "failure_buckets": {
-              "canonical form mismatch": 56,
+              "canonical form mismatch": 54,
               "parse error": 6
             },
             "breakdown": {
               "1-1-without-comments": {
                 "total": 28,
                 "scored": 28,
-                "passed": 2,
-                "failed": 26,
-                "pass_rate": 0.071429
+                "passed": 4,
+                "failed": 24,
+                "pass_rate": 0.142857
               },
               "full": {
                 "total": 18,
@@ -3192,9 +2733,9 @@
               "subset": {
                 "total": 58,
                 "scored": 58,
-                "passed": 8,
-                "failed": 50,
-                "pass_rate": 0.137931
+                "passed": 10,
+                "failed": 48,
+                "pass_rate": 0.172414
               },
               "exc-without-comments": {
                 "total": 21,
@@ -3224,7 +2765,7 @@
             }
           },
           "known_failures": {
-            "count": 62,
+            "count": 60,
             "sample": [
               {
                 "id": "1-1-without-comments/example-3",
@@ -3278,7 +2819,7 @@
                 "id": "1-1-without-comments/xmlbase-c14n11spec-102",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 1: expected \"e1 xmlns=\\\"http://www.ietf.org\\\" xmlns:w3c\", got \"doc xml:base=\\\"http://www.example.com/som\""
+                "reason": "byte 7: expected \"ns=\\\"http://www.ietf.org\\\" xmlns:w3c=\\\"http\", got \":base=\\\"http://www.example.com/something/\""
               },
               {
                 "id": "without-comments/example-1",
@@ -3290,7 +2831,7 @@
                 "id": "1-1-without-comments/xmlbase-c14n11spec2-102",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 1: expected \"e1 xmlns=\\\"http://www.ietf.org\\\" xmlns:w3c\", got \"doc xml:base=\\\"something/else\\\"></doc>\""
+                "reason": "byte 7: expected \"ns=\\\"http://www.ietf.org\\\" xmlns:w3c=\\\"http\", got \":base=\\\"something/else\\\"><e3 id=\\\"E3\\\" xml:b\""
               },
               {
                 "id": "without-comments/example-5",
@@ -3302,109 +2843,97 @@
                 "id": "1-1-without-comments/xmlbase-c14n11spec3-102",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 22: expected \"<d xml:base=\\\"../../x\\\">\\n     </d></a>\", got \"\\n    </a>\""
-              },
-              {
-                "id": "1-1-without-comments/xmlbase-prop-1",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 27: expected \"ns:ietf=\\\"http://www.ietf.org\\\" xmlns:w3c=\", got \":base=\\\"http://xmlbase.example.org/xmlbas\""
+                "reason": "byte 2: expected \" xml:base=\\\"foo/bar\\\"><d xml:base=\\\"../../x\", got \"><d xml:base=\\\"x\\\">\\n     </d></a>\""
               },
               {
                 "id": "1-1-without-comments/xmlbase-prop-2",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 6: expected \"e1 xmlns:ietf=\\\"http://www.ietf.org\\\" xmln\", got \"c14n11XmlBaseDoc1 xml:base=\\\"http://xmlba\""
+                "reason": "byte 12: expected \"ns:ietf=\\\"http://www.ietf.org\\\" xmlns:w3c=\", got \":base=\\\"/xmlbase1/\\\">\\n      <ietf:e11 xml:\""
               },
               {
                 "id": "1-1-without-comments/xmlbase-prop-3",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 6: expected \"e11 xmlns:ietf=\\\"http://www.ietf.org\\\" xml\", got \"c14n11XmlBaseDoc1 xml:base=\\\"http://xmlba\""
+                "reason": "byte 13: expected \"ns:ietf=\\\"http://www.ietf.org\\\" xmlns:w3c=\", got \":base=\\\"/xmlbase11/\\\">\\n        <ietf:e111 \""
               },
               {
                 "id": "1-1-without-comments/xmlbase-prop-4",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 6: expected \"e111 xmlns:ietf=\\\"http://www.ietf.org\\\" xm\", got \"c14n11XmlBaseDoc1 xml:base=\\\"http://xmlba\""
+                "reason": "byte 14: expected \"ns:ietf=\\\"http://www.ietf.org\\\" xmlns:w3c=\", got \":base=\\\"/xmlbase111/\\\"></ietf:e111>\""
               },
               {
                 "id": "1-1-without-comments/xmlbase-prop-5",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 6: expected \"e21 xmlns:ietf=\\\"http://www.ietf.org\\\" xml\", got \"c14n11XmlBaseDoc1 xml:base=\\\"http://xmlba\""
+                "reason": "byte 13: expected \"ns:ietf=\\\"http://www.ietf.org\\\" xmlns:w3c=\", got \":base=\\\"/xmlbase21/\\\"></ietf:e21>\""
               },
               {
                 "id": "1-1-without-comments/xmlbase-prop-6",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 6: expected \"e3 xmlns:ietf=\\\"http://www.ietf.org\\\" xmln\", got \"c14n11XmlBaseDoc1>\\n</ietf:c14n11XmlBaseD\""
-              },
-              {
-                "id": "1-1-without-comments/xmlbase-prop-7",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 27: expected \"ns:ietf=\\\"http://www.ietf.org\\\" xmlns:w3c=\", got \":base=\\\"http://xmlbase.example.org/xmlbas\""
+                "reason": "byte 12: expected \"ns:ietf=\\\"http://www.ietf.org\\\" xmlns:w3c=\", got \":base=\\\"http://xmlbase.example.org/xmlbas\""
               },
               {
                 "id": "1-1-without-comments/xmlid-prop-1",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 6: expected \"e1 xmlns:ietf=\\\"http://www.ietf.org\\\" xmln\", got \"c14n11XmlIdDoc1>\\n        \\n     \\n     </i\""
+                "reason": "byte 12: expected \"ns:ietf=\\\"http://www.ietf.org\\\" xmlns:w3c=\", got \":id=\\\"IdInterop\\\">\\n        <ietf:e11>\\n    \""
               },
               {
                 "id": "1-1-without-comments/xmlid-prop-2",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 6: expected \"e11 xmlns:ietf=\\\"http://www.ietf.org\\\" xml\", got \"c14n11XmlIdDoc1>\\n        \\n     </ietf:c1\""
+                "reason": "byte 9: expected \" xmlns:ietf=\\\"http://www.ietf.org\\\" xmlns:\", got \">\\n           <ietf:e111></ietf:e111>\\n   \""
               },
               {
                 "id": "1-1-without-comments/xmllang-prop-1",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 6: expected \"e1 xmlns:ietf=\\\"http://www.ietf.org\\\" xmln\", got \"c14n11Xmllang>\\n        \\n     \\n     </iet\""
+                "reason": "byte 12: expected \"ns:ietf=\\\"http://www.ietf.org\\\" xmlns:w3c=\", got \":lang=\\\"EN\\\">\\n        <ietf:e11>\\n         \""
               },
               {
                 "id": "1-1-without-comments/xmllang-prop-2",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 6: expected \"e2 xmlns:ietf=\\\"http://www.ietf.org\\\" xmln\", got \"c14n11Xmllang>\\n</ietf:c14n11Xmllang>\""
+                "reason": "byte 8: expected \" xmlns:ietf=\\\"http://www.ietf.org\\\" xmlns:\", got \">\\n        <ietf:e21></ietf:e21>\\n     </i\""
               },
               {
                 "id": "1-1-without-comments/xmllang-prop-3",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 6: expected \"e11 xmlns:ietf=\\\"http://www.ietf.org\\\" xml\", got \"c14n11Xmllang>\\n        </ietf:c14n11Xmll\""
+                "reason": "byte 13: expected \"ns:ietf=\\\"http://www.ietf.org\\\" xmlns:w3c=\", got \":lang=\\\"EN\\\">\\n           <ietf:e111></ietf\""
               },
               {
                 "id": "1-1-without-comments/xmllang-prop-4",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 6: expected \"e11 xmlns:ietf=\\\"http://www.ietf.org\\\" xml\", got \"c14n11Xmllang>\\n        \\n     </ietf:c14n\""
+                "reason": "byte 13: expected \"ns:ietf=\\\"http://www.ietf.org\\\" xmlns:w3c=\", got \":lang=\\\"EN\\\">\\n           <ietf:e111></ietf\""
               },
               {
                 "id": "1-1-without-comments/xmlspace-prop-1",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 6: expected \"e1 xmlns:ietf=\\\"http://www.ietf.org\\\" xmln\", got \"c14n11XmlSpaceDoc1>\\n        \\n     \\n     \""
+                "reason": "byte 12: expected \"ns:ietf=\\\"http://www.ietf.org\\\" xmlns:w3c=\", got \":space=\\\"true\\\">\\n        <ietf:e11>\\n      \""
               },
               {
                 "id": "1-1-without-comments/xmlspace-prop-2",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 6: expected \"e2 xmlns:ietf=\\\"http://www.ietf.org\\\" xmln\", got \"c14n11XmlSpaceDoc1>\\n</ietf:c14n11XmlSpac\""
+                "reason": "byte 8: expected \" xmlns:ietf=\\\"http://www.ietf.org\\\" xmlns:\", got \">\\n        <ietf:e21></ietf:e21>\\n     </i\""
               },
               {
                 "id": "1-1-without-comments/xmlspace-prop-3",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 6: expected \"e11 xmlns:ietf=\\\"http://www.ietf.org\\\" xml\", got \"c14n11XmlSpaceDoc1>\\n        </ietf:c14n1\""
+                "reason": "byte 13: expected \"ns:ietf=\\\"http://www.ietf.org\\\" xmlns:w3c=\", got \":space=\\\"true\\\">\\n           <ietf:e111></i\""
               },
               {
                 "id": "1-1-without-comments/xmlspace-prop-4",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 6: expected \"e11 xmlns:ietf=\\\"http://www.ietf.org\\\" xml\", got \"c14n11XmlSpaceDoc1>\\n        \\n     </ietf\""
+                "reason": "byte 13: expected \"ns:ietf=\\\"http://www.ietf.org\\\" xmlns:w3c=\", got \":space=\\\"true\\\">\\n           <ietf:e111></i\""
               },
               {
                 "id": "exc-without-comments/merlin-c14n-two-09",
@@ -3465,6 +2994,18 @@
                 "kind": "exc-without-comments",
                 "bucket": "canonical form mismatch",
                 "reason": "byte 1: expected \"bar:Something>\\n     <foo:Something>\\n    \", got \"foo:Root><bar:Something>\\n     <foo:Somet\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-24",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "length differs: expected 140 byte(s), got 0 byte(s); expected \" xmlns=\\\"http://example.org/\\\" xmlns=\\\"http\", got \"\""
+              },
+              {
+                "id": "exc-without-comments/merlin-c14n-two-26",
+                "kind": "exc-without-comments",
+                "bucket": "canonical form mismatch",
+                "reason": "byte 35: expected \" xmlns=\\\"http://example.org/\\\">\\n        <b\", got \">\\n        <bar:Something>\\n           <fo\""
               }
             ]
           }
@@ -3473,30 +3014,30 @@
           "metrics": {
             "total": 159,
             "scored": 159,
-            "passed": 120,
-            "failed": 39,
-            "pass_rate": 0.754717,
+            "passed": 139,
+            "failed": 20,
+            "pass_rate": 0.874214,
             "failure_buckets": {
-              "expected invalid, accepted": 11,
-              "expected valid, rejected": 11,
+              "expected invalid, accepted": 5,
+              "expected valid, rejected": 4,
               "instance parse error": 2,
-              "schema compile failed": 11,
+              "schema compile failed": 5,
               "schema unexpectedly compiled": 4
             },
             "breakdown": {
               "valid": {
                 "total": 112,
                 "scored": 112,
-                "passed": 90,
-                "failed": 22,
-                "pass_rate": 0.803571
+                "passed": 101,
+                "failed": 11,
+                "pass_rate": 0.901786
               },
               "invalid": {
                 "total": 42,
                 "scored": 42,
-                "passed": 29,
-                "failed": 13,
-                "pass_rate": 0.690476
+                "passed": 37,
+                "failed": 5,
+                "pass_rate": 0.880952
               },
               "schema_error": {
                 "total": 5,
@@ -3512,7 +3053,7 @@
             }
           },
           "known_failures": {
-            "count": 39,
+            "count": 20,
             "sample": [
               {
                 "id": "307377/307377_0",
@@ -3521,10 +3062,10 @@
                 "reason": "accepted invalid instance"
               },
               {
-                "id": "OpenDocumentSub/OpenDocumentSub_0",
+                "id": "libvirt/libvirt_0",
                 "kind": "valid",
                 "bucket": "expected valid, rejected",
-                "reason": "2:1189: error: element \"document-styles\" not allowed anywhere; expected element \"office:document-styles\""
+                "reason": "RELAX NG validation failed"
               },
               {
                 "id": "docbook/docbook_0",
@@ -3533,10 +3074,10 @@
                 "reason": "external entities are never resolved"
               },
               {
-                "id": "710744/710744_1",
+                "id": "include0/include0_0",
                 "kind": "valid",
                 "bucket": "schema compile failed",
-                "reason": "RELAX NG error: attribute: missing @name"
+                "reason": "RELAX NG error: include include0.inc: unexpected <div>"
               },
               {
                 "id": "tutor11_3/tutor11_3_1",
@@ -3551,10 +3092,10 @@
                 "reason": "accepted invalid instance"
               },
               {
-                "id": "comps/comps_0",
+                "id": "pattern3/pattern3_1",
                 "kind": "valid",
                 "bucket": "expected valid, rejected",
-                "reason": "2:9: error: element \"comps\" incomplete; missing required element \"grouphierarchy\""
+                "reason": "1:19: error: character content of element \"test\" invalid; must be a token"
               },
               {
                 "id": "tutor11_1/tutor11_1_3",
@@ -3563,10 +3104,10 @@
                 "reason": "input is not valid UTF-8"
               },
               {
-                "id": "710744/710744_2",
-                "kind": "invalid",
+                "id": "spec/spec_0",
+                "kind": "valid",
                 "bucket": "schema compile failed",
-                "reason": "RELAX NG error: attribute: missing @name"
+                "reason": "RELAX NG error: unknown pattern element: grammar"
               },
               {
                 "id": "tutor3_7/tutor3_7_1",
@@ -3575,145 +3116,7 @@
                 "reason": "schema compiled although the corpus expects rejection"
               },
               {
-                "id": "565219/565219_0",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
-                "id": "libvirt/libvirt_0",
-                "kind": "valid",
-                "bucket": "expected valid, rejected",
-                "reason": "18:37: error: element \"source\" not allowed here; expected the element end-tag"
-              },
-              {
-                "id": "ambig_name-class/ambig_name-class_0",
-                "kind": "valid",
-                "bucket": "schema compile failed",
-                "reason": "RELAX NG error: attribute: missing @name"
-              },
-              {
-                "id": "tutor4_4/tutor4_4_1",
-                "kind": "schema_error",
-                "bucket": "schema unexpectedly compiled",
-                "reason": "schema compiled although the corpus expects rejection"
-              },
-              {
-                "id": "565219/565219_2",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
-                "id": "pattern3/pattern3_1",
-                "kind": "valid",
-                "bucket": "expected valid, rejected",
-                "reason": "1:19: error: character content of element \"test\" invalid; must be a token"
-              },
-              {
-                "id": "anyName0/anyName0_0",
-                "kind": "valid",
-                "bucket": "schema compile failed",
-                "reason": "RELAX NG error: element: missing @name"
-              },
-              {
-                "id": "tutor5_3/tutor5_3_1",
-                "kind": "schema_error",
-                "bucket": "schema unexpectedly compiled",
-                "reason": "schema compiled although the corpus expects rejection"
-              },
-              {
-                "id": "choice0/choice0_5",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
-                "id": "spec1/spec1_1",
-                "kind": "valid",
-                "bucket": "expected valid, rejected",
-                "reason": "2:56: error: element \"bar1\" not allowed anywhere; expected element \"ex1:bar1\" or \"ex2:bar2\""
-              },
-              {
-                "id": "anyName1/anyName1_0",
-                "kind": "valid",
-                "bucket": "schema compile failed",
-                "reason": "RELAX NG error: element: missing @name"
-              },
-              {
-                "id": "choice0/choice0_6",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
-                "id": "tutor10_5/tutor10_5_1",
-                "kind": "valid",
-                "bucket": "expected valid, rejected",
-                "reason": "RELAX NG validation failed"
-              },
-              {
-                "id": "include0/include0_0",
-                "kind": "valid",
-                "bucket": "schema compile failed",
-                "reason": "RELAX NG error: include include0.inc: unexpected <div>"
-              },
-              {
                 "id": "list/list_1",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
-                "id": "tutor10_7/tutor10_7_1",
-                "kind": "valid",
-                "bucket": "expected valid, rejected",
-                "reason": "RELAX NG validation failed"
-              },
-              {
-                "id": "simplifyChoiceNotAllowed/simplifyChoiceNotAllowed_0",
-                "kind": "invalid",
-                "bucket": "schema compile failed",
-                "reason": "RELAX NG error: element: missing @name"
-              },
-              {
-                "id": "tutor11_2/tutor11_2_2",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
-                "id": "tutor10_7/tutor10_7_2",
-                "kind": "valid",
-                "bucket": "expected valid, rejected",
-                "reason": "RELAX NG validation failed"
-              },
-              {
-                "id": "spec/spec_0",
-                "kind": "valid",
-                "bucket": "schema compile failed",
-                "reason": "RELAX NG error: unknown pattern element: grammar"
-              },
-              {
-                "id": "tutor11_2/tutor11_2_3",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
-                "id": "tutor10_9/tutor10_9_1",
-                "kind": "valid",
-                "bucket": "expected valid, rejected",
-                "reason": "1:61: error: element \"addressBook\" not allowed anywhere; expected element \"ab:addressBook\""
-              },
-              {
-                "id": "tutor13_1/tutor13_1_1",
-                "kind": "valid",
-                "bucket": "schema compile failed",
-                "reason": "RELAX NG error: unknown pattern element: grammar"
-              },
-              {
-                "id": "tutor7_3/tutor7_3_4",
                 "kind": "invalid",
                 "bucket": "expected invalid, accepted",
                 "reason": "accepted invalid instance"
@@ -3725,13 +3128,19 @@
                 "reason": "1:75: error: value of attribute \"preferredFormat\" is invalid; must be equal to \"html\" or \"text\""
               },
               {
-                "id": "tutor9_2/tutor9_2_1",
+                "id": "tutor13_1/tutor13_1_1",
                 "kind": "valid",
                 "bucket": "schema compile failed",
-                "reason": "RELAX NG error: externalRef pattern1.rng: root element is not in the RELAX NG namespace"
+                "reason": "RELAX NG error: unknown pattern element: grammar"
               },
               {
-                "id": "tutor7_3/tutor7_3_5",
+                "id": "tutor4_4/tutor4_4_1",
+                "kind": "schema_error",
+                "bucket": "schema unexpectedly compiled",
+                "reason": "schema compiled although the corpus expects rejection"
+              },
+              {
+                "id": "tutor7_3/tutor7_3_4",
                 "kind": "invalid",
                 "bucket": "expected invalid, accepted",
                 "reason": "accepted invalid instance"
@@ -3740,7 +3149,25 @@
                 "id": "tutor6_2/tutor6_2_3",
                 "kind": "valid",
                 "bucket": "expected valid, rejected",
-                "reason": "4:0: error: element \"preferredFormat\": content mismatch"
+                "reason": "4:46: error: character content of element \"preferredFormat\" invalid"
+              },
+              {
+                "id": "tutor9_2/tutor9_2_1",
+                "kind": "valid",
+                "bucket": "schema compile failed",
+                "reason": "RELAX NG error: externalRef pattern1.rng: root element is not in the RELAX NG namespace"
+              },
+              {
+                "id": "tutor5_3/tutor5_3_1",
+                "kind": "schema_error",
+                "bucket": "schema unexpectedly compiled",
+                "reason": "schema compiled although the corpus expects rejection"
+              },
+              {
+                "id": "tutor7_3/tutor7_3_5",
+                "kind": "invalid",
+                "bucket": "expected invalid, accepted",
+                "reason": "accepted invalid instance"
               },
               {
                 "id": "tutor9_2/tutor9_2_2",
@@ -3754,25 +3181,25 @@
       },
       "runtime": {
         "engines": {
-          "yeptris": "0.6.121",
-          "teptris": "0.3.40"
+          "yeptris": "0.6.126",
+          "teptris": "0.3.42"
         },
         "language": "rust"
       },
-      "version": "0.1.19",
+      "version": "0.1.22",
       "pin_match": true,
       "engine_pins": {
-        "yeptris": "0.6.121",
-        "teptris": "0.3.40"
+        "yeptris": "0.6.126",
+        "teptris": "0.3.42"
       },
       "engine_pin_match": {
         "teptris": true,
         "yeptris": true
       },
       "crate_pins": {
-        "leptris": "1.10.28",
-        "yeptris": "0.6.121",
-        "teptris": "0.4.7",
+        "leptris": "1.10.34",
+        "yeptris": "0.6.126",
+        "teptris": "0.4.9",
         "canon-rs": "0.1.4"
       }
     }
@@ -3846,7 +3273,7 @@
       "id": "schematron",
       "title": "ISO Schematron conformance suite (Schematron/schematron)",
       "status": "not_yet_wired",
-      "reason": "A public conformance suite exists (Schematron/schematron conformance-xslt.txt), but the pinned moxml 0.6.88 / 0.1.19 releases ship no Schematron face; wire when the native Schematron validator lands."
+      "reason": "A public conformance suite exists (Schematron/schematron conformance-xslt.txt), but the pinned moxml 0.6.93 / 0.1.22 releases ship no Schematron face; wire when the native Schematron validator lands."
     },
     {
       "id": "xpath-qt3",
@@ -3858,7 +3285,7 @@
       "id": "xslt",
       "title": "W3C XSLT test suite",
       "status": "not_yet_wired",
-      "reason": "The W3C XSLT 2.0/3.0 test suite is not pinned and the pinned moxml 0.6.88 / 0.1.19 runtimes do not ship XSLT 2.0; wire when the XSLT track (moxml#919) lands."
+      "reason": "The W3C XSLT 2.0/3.0 test suite is not pinned and the pinned moxml 0.6.93 / 0.1.22 runtimes do not ship XSLT 2.0; wire when the XSLT track (moxml#919) lands."
     },
     {
       "id": "xml-catalogs-xinclude",
