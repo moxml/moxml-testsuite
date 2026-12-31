@@ -1,0 +1,523 @@
+{
+  "schema": "moxml-bench/1",
+  "generated_at": "2026-12-31T14:32:51Z",
+  "publishable": false,
+  "environment": {
+    "platform": "darwin23",
+    "machine": "arm64",
+    "cpus": 10,
+    "loadavg_1m": 611.63,
+    "ruby": "4.0.7",
+    "python": "Python 3.10.5",
+    "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18) (Homebrew)",
+    "node": "v24.24.0",
+    "cpu_model": "Apple M1 Max"
+  },
+  "workloads": {
+    "small": {
+      "records": 250,
+      "fields_per_record": 4,
+      "bytes": 61233,
+      "sha256": "2a014f0bb0a408c6ed97f0ea38f48ac4edb3358a2673414511cff68c5a14066f",
+      "expected_elements": 1251,
+      "expected_fields": 1000,
+      "expected_xpath_matches": 250
+    },
+    "large": {
+      "records": 12000,
+      "fields_per_record": 4,
+      "bytes": 3028483,
+      "sha256": "e508b65f36154c6ae6e0b717d3a79bfb81404e31118538a702f876ac59e80e1e",
+      "expected_elements": 60001,
+      "expected_fields": 48000,
+      "expected_xpath_matches": 12000
+    }
+  },
+  "operations": {
+    "parse": "parse the workload XML into the engine document model",
+    "serialize": "serialize the parsed document back to XML",
+    "xpath": "evaluate //field[@unit=\"u2\"] and count nodes",
+    "walk": "traverse every element in document order and count elements"
+  },
+  "engines": [
+    {
+      "id": "moxml-ruby",
+      "family": "moxml",
+      "language": "ruby",
+      "runtime": {
+        "ruby": "4.0.7",
+        "adapter": "leptris"
+      },
+      "library": {
+        "name": "moxml",
+        "version": "0.6.96",
+        "engines": {
+          "leptris": "1.10.32.0"
+        }
+      },
+      "clock": "cpu",
+      "results": {
+        "small": {
+          "parse": {
+            "p50_us": 634.9999999999411,
+            "p99_us": 634.9999999999411,
+            "n": 1,
+            "samples_us": [
+              634.9999999999411
+            ]
+          },
+          "serialize": {
+            "p50_us": 248.99999999994373,
+            "p99_us": 248.99999999994373,
+            "n": 1,
+            "samples_us": [
+              248.99999999994373
+            ]
+          },
+          "xpath": {
+            "p50_us": 10904.000000000025,
+            "p99_us": 10904.000000000025,
+            "n": 1,
+            "samples_us": [
+              10904.000000000025
+            ]
+          },
+          "walk": {
+            "p50_us": 1149.9999999999843,
+            "p99_us": 1149.9999999999843,
+            "n": 1,
+            "samples_us": [
+              1149.9999999999843
+            ]
+          }
+        },
+        "large": {
+          "parse": {
+            "p50_us": 25533.00000000003,
+            "p99_us": 25533.00000000003,
+            "n": 1,
+            "samples_us": [
+              25533.00000000003
+            ]
+          },
+          "serialize": {
+            "p50_us": 9592.999999999962,
+            "p99_us": 9592.999999999962,
+            "n": 1,
+            "samples_us": [
+              9592.999999999962
+            ]
+          },
+          "xpath": {
+            "p50_us": 17113.99999999985,
+            "p99_us": 17113.99999999985,
+            "n": 1,
+            "samples_us": [
+              17113.99999999985
+            ]
+          },
+          "walk": {
+            "p50_us": 70344.00000000019,
+            "p99_us": 70344.00000000019,
+            "n": 1,
+            "samples_us": [
+              70344.00000000019
+            ]
+          }
+        }
+      },
+      "memory": {
+        "peak_rss_bytes": 133496832,
+        "rss_after_parse_bytes": 130433024
+      },
+      "checks": {
+        "small": {
+          "elements": 1251,
+          "serialized_bytes": 61233,
+          "xpath_matches": 250,
+          "walk_elements": 1251
+        },
+        "large": {
+          "elements": 60001,
+          "serialized_bytes": 3028483,
+          "xpath_matches": 12000,
+          "walk_elements": 60001
+        }
+      },
+      "unsupported": {}
+    },
+    {
+      "id": "nokogiri",
+      "family": "baseline",
+      "language": "ruby",
+      "runtime": {
+        "ruby": "4.0.7"
+      },
+      "library": {
+        "name": "nokogiri",
+        "version": "1.20.0"
+      },
+      "clock": "cpu",
+      "results": {
+        "small": {
+          "parse": {
+            "p50_us": 662.0000000000514,
+            "p99_us": 662.0000000000514,
+            "n": 1,
+            "samples_us": [
+              662.0000000000514
+            ]
+          },
+          "serialize": {
+            "p50_us": 807.0000000000022,
+            "p99_us": 807.0000000000022,
+            "n": 1,
+            "samples_us": [
+              807.0000000000022
+            ]
+          },
+          "xpath": {
+            "p50_us": 549.0000000000217,
+            "p99_us": 549.0000000000217,
+            "n": 1,
+            "samples_us": [
+              549.0000000000217
+            ]
+          },
+          "walk": {
+            "p50_us": 1415.999999999973,
+            "p99_us": 1415.999999999973,
+            "n": 1,
+            "samples_us": [
+              1415.999999999973
+            ]
+          }
+        },
+        "large": {
+          "parse": {
+            "p50_us": 44402.99999999997,
+            "p99_us": 44402.99999999997,
+            "n": 1,
+            "samples_us": [
+              44402.99999999997
+            ]
+          },
+          "serialize": {
+            "p50_us": 22675.0,
+            "p99_us": 22675.0,
+            "n": 1,
+            "samples_us": [
+              22675.0
+            ]
+          },
+          "xpath": {
+            "p50_us": 33618.999999999956,
+            "p99_us": 33618.999999999956,
+            "n": 1,
+            "samples_us": [
+              33618.999999999956
+            ]
+          },
+          "walk": {
+            "p50_us": 123723.99999999994,
+            "p99_us": 123723.99999999994,
+            "n": 1,
+            "samples_us": [
+              123723.99999999994
+            ]
+          }
+        }
+      },
+      "memory": {
+        "peak_rss_bytes": 76808192,
+        "rss_after_parse_bytes": 75661312
+      },
+      "checks": {
+        "small": {
+          "elements": 1251,
+          "serialized_bytes": 61255,
+          "xpath_matches": 250,
+          "walk_elements": 1251
+        },
+        "large": {
+          "elements": 60001,
+          "serialized_bytes": 3028505,
+          "xpath_matches": 12000,
+          "walk_elements": 60001
+        }
+      },
+      "unsupported": {}
+    },
+    {
+      "id": "lxml",
+      "family": "baseline",
+      "language": "python",
+      "runtime": {
+        "python": "3.10.5"
+      },
+      "library": {
+        "name": "lxml",
+        "version": "6.0.2"
+      },
+      "clock": "cpu",
+      "results": {
+        "small": {
+          "parse": {
+            "p50_us": 543.0000000000018,
+            "p99_us": 543.0000000000018,
+            "n": 1,
+            "samples_us": [
+              543.0000000000018
+            ]
+          },
+          "serialize": {
+            "p50_us": 1046.0000000000052,
+            "p99_us": 1046.0000000000052,
+            "n": 1,
+            "samples_us": [
+              1046.0000000000052
+            ]
+          },
+          "xpath": {
+            "p50_us": 1509.9999999999975,
+            "p99_us": 1509.9999999999975,
+            "n": 1,
+            "samples_us": [
+              1509.9999999999975
+            ]
+          },
+          "walk": {
+            "p50_us": 869.0000000000086,
+            "p99_us": 869.0000000000086,
+            "n": 1,
+            "samples_us": [
+              869.0000000000086
+            ]
+          }
+        },
+        "large": {
+          "parse": {
+            "p50_us": 29470.999999999996,
+            "p99_us": 29470.999999999996,
+            "n": 1,
+            "samples_us": [
+              29470.999999999996
+            ]
+          },
+          "serialize": {
+            "p50_us": 53657.00000000001,
+            "p99_us": 53657.00000000001,
+            "n": 1,
+            "samples_us": [
+              53657.00000000001
+            ]
+          },
+          "xpath": {
+            "p50_us": 30698.999999999975,
+            "p99_us": 30698.999999999975,
+            "n": 1,
+            "samples_us": [
+              30698.999999999975
+            ]
+          },
+          "walk": {
+            "p50_us": 34412.99999999997,
+            "p99_us": 34412.99999999997,
+            "n": 1,
+            "samples_us": [
+              34412.99999999997
+            ]
+          }
+        }
+      },
+      "memory": {
+        "peak_rss_bytes": 85245952,
+        "rss_after_parse_bytes": 85245952
+      },
+      "checks": {
+        "small": {
+          "elements": 1251,
+          "serialized_bytes": 61232,
+          "xpath_matches": 250,
+          "walk_elements": 1251
+        },
+        "large": {
+          "elements": 60001,
+          "serialized_bytes": 3028482,
+          "xpath_matches": 12000,
+          "walk_elements": 60001
+        }
+      },
+      "unsupported": {}
+    },
+    {
+      "id": "moxml-rs",
+      "family": "moxml",
+      "language": "rust",
+      "runtime": {
+        "rust": "rustc 1.98.0 (88d9e12ae 2026-08-18) (Homebrew)"
+      },
+      "library": {
+        "name": "moxml",
+        "version": "0.1.23"
+      },
+      "clock": "cpu",
+      "results": {
+        "small": {
+          "parse": {
+            "p50_us": 1905.0,
+            "p99_us": 1905.0,
+            "n": 1,
+            "samples_us": [
+              1905.0
+            ]
+          },
+          "serialize": {
+            "p50_us": 260.0,
+            "p99_us": 260.0,
+            "n": 1,
+            "samples_us": [
+              260.0
+            ]
+          },
+          "xpath": {
+            "p50_us": 886.0,
+            "p99_us": 886.0,
+            "n": 1,
+            "samples_us": [
+              886.0
+            ]
+          },
+          "walk": {
+            "p50_us": 110.0,
+            "p99_us": 110.0,
+            "n": 1,
+            "samples_us": [
+              110.0
+            ]
+          }
+        },
+        "large": {
+          "parse": {
+            "p50_us": 106411.0,
+            "p99_us": 106411.0,
+            "n": 1,
+            "samples_us": [
+              106411.0
+            ]
+          },
+          "serialize": {
+            "p50_us": 14246.0,
+            "p99_us": 14246.0,
+            "n": 1,
+            "samples_us": [
+              14246.0
+            ]
+          },
+          "xpath": {
+            "p50_us": 58752.0,
+            "p99_us": 58752.0,
+            "n": 1,
+            "samples_us": [
+              58752.0
+            ]
+          },
+          "walk": {
+            "p50_us": 13081.0,
+            "p99_us": 13081.0,
+            "n": 1,
+            "samples_us": [
+              13081.0
+            ]
+          }
+        }
+      },
+      "memory": {
+        "peak_rss_bytes": 5095424,
+        "rss_after_parse_bytes": 5095424
+      },
+      "checks": {
+        "small": {
+          "elements": 1251,
+          "serialized_bytes": 61232,
+          "xpath_matches": 250,
+          "walk_elements": 1251
+        },
+        "large": {
+          "elements": 60001,
+          "serialized_bytes": 3028482,
+          "xpath_matches": 12000,
+          "walk_elements": 60001
+        }
+      },
+      "unsupported": {}
+    },
+    {
+      "id": "quick-xml",
+      "family": "baseline",
+      "language": "rust",
+      "runtime": null,
+      "library": {
+        "name": "quick-xml",
+        "version": "0.36.2"
+      },
+      "clock": "cpu",
+      "results": {
+        "small": {
+          "parse": {
+            "p50_us": 101.0,
+            "p99_us": 101.0,
+            "n": 1,
+            "samples_us": [
+              101.0
+            ]
+          },
+          "serialize": {
+            "p50_us": 120.0,
+            "p99_us": 120.0,
+            "n": 1,
+            "samples_us": [
+              120.0
+            ]
+          }
+        },
+        "large": {
+          "parse": {
+            "p50_us": 4672.0,
+            "p99_us": 4672.0,
+            "n": 1,
+            "samples_us": [
+              4672.0
+            ]
+          },
+          "serialize": {
+            "p50_us": 6160.0,
+            "p99_us": 6160.0,
+            "n": 1,
+            "samples_us": [
+              6160.0
+            ]
+          }
+        }
+      },
+      "memory": {
+        "peak_rss_bytes": 5013504,
+        "rss_after_parse_bytes": 5013504
+      },
+      "checks": {
+        "small": {
+          "events": 5004,
+          "serialized_bytes": 61233
+        },
+        "large": {
+          "events": 240004,
+          "serialized_bytes": 3028483
+        }
+      },
+      "unsupported": {
+        "xpath": "quick-xml is a streaming pull parser with no XPath engine",
+        "walk": "quick-xml is a streaming pull parser with no DOM tree to walk"
+      }
+    }
+  ]
+}

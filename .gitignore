@@ -3,3 +3,4 @@
 /pkg/
 /tmp/
 *.gem
+/benchmarks/.cache/
