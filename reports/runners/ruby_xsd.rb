@@ -49,13 +49,6 @@ abort "usage: ruby_xsd.rb <manifest.json> <out.json>" unless manifest_path && ou
 
 manifest = JSON.parse(File.read(manifest_path))
 schema_version = manifest["schema_version"] || "1.0"
-if schema_version == "1.1" && ENV["MOXML_XSD11_ENABLE_GC"] != "1"
-  # Workaround for leptris/leptris#2630: GC finalizers calling
-  # leptris_xsd_free abort after compiling a sequence of XSD 1.1 schemas.
-  # The runner is a short-lived process; the caller can re-enable GC via
-  # MOXML_XSD11_ENABLE_GC=1 once the engine fix lands.
-  GC.disable
-end
 context = Moxml.new
 results = []
 
@@ -171,9 +164,3 @@ payload = {
 }
 
 File.write(out_path, "#{JSON.pretty_generate(payload)}\n")
-if schema_version == "1.1" && ENV["MOXML_XSD11_ENABLE_GC"] != "1"
-  # Skip Ruby's at-exit finalizers while leptris/leptris#2630 is open.
-  STDOUT.flush
-  STDERR.flush
-  exit!(0)
-end

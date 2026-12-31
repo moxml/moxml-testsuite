@@ -227,13 +227,17 @@ Every suite's rules live in `reports/lib/scoring.rb`:
 - **XSD 1.1 (optional) — same schema/instance scoring as XSD 1.0.** Selected
   by the catalog's `@version` metadata (nil, `1.1`, or `full-xpath-in-CTA`)
   and `@expected` version/profile; uses `schema_version: "1.1"`. The Ruby
-  runner disables GC and skips at-exit finalizers while leptris/leptris#2630
-  (SIGABRT in `leptris_xsd_free` across a sequence of XSD 1.1 schemas) is
-  open; set `MOXML_XSD11_ENABLE_GC=1` to measure with GC enabled once fixed.
+  runner runs with GC enabled: the leptris/leptris#2630 double-free in
+  `leptris_xsd_free` across a sequence of XSD 1.1 schemas is fixed in
+  leptris PR #2640, and the full 2,320-row XSD 1.1 manifest completes
+  without abort under GC (the former `GC.disable`/`exit!` workaround has
+  been removed).
   First measured baseline (moxml-ruby main 0.6.96 + leptris 1.10.31.0):
   1714/2319 scored (73.91%) — schema 789/1028, instances 925/1291; failures
   include facade XSD 1.0-only structural constraints rejecting valid XSD 1.1
-  constructs and XSD 1.1 engine gaps. The Rust runner needs
+  constructs and XSD 1.1 engine gaps. Measured with the leptris PR #2640
+  engine and the XSD 1.1 facade acceptances on moxml-ruby main: 2198/2319
+  scored (94.78%) — schema 956/1028, instances 1242/1291. The Rust runner needs
   `compile_file_with_version` (0.1.24) and is not wired yet.
 - **Schematron (optional) — XSpec expectation agreement.** The manifest is
   derived from the official `Schematron/schematron-test` XSpec files
@@ -454,8 +458,9 @@ schema 789/1028, instances 925/1291); html5lib encoding sniff 75/82
 (91.46%) — the 7 failures are legacy fixtures placing a meta charset after
 the 1024-byte prescan limit (WHATWG and html5lib 1.1 return the default);
 html5lib serializer 230/230 (100%, secondary xhtml expected variants not
-scored). The XSD 1.1 runner applies a
-documented GC/exit workaround for leptris/leptris#2630. The same snapshot
+scored). The XSD 1.1 runner now runs with GC enabled after the
+leptris/leptris#2630 fix (leptris PR #2640); the baseline above predates
+that engine fix and the XSD 1.1 facade acceptances. The same snapshot
 is stored machine-readably in `reports/optional-baseline.json` (with
 suggested floors and failing-id allowlists) so it can be merged into
 `baseline.json`/`thresholds.json` once the pinned release exposes the
@@ -467,7 +472,8 @@ These suites are deliberately listed in `latest.json` and the summary with
 `status: not_yet_wired` and a reason; no results are fabricated for them:
 
 - Full W3C XSD 1.1 suite in the default report / Rust XSD 1.1 lane — wired
-  as optional pending a pinned release and leptris/leptris#2630;
+  as optional pending a pinned release containing the leptris#2640 GC fix
+  and the Rust `compile_file_with_version` face;
 - Full ISO Schematron conformance (`Schematron/schematron` conformance log) —
   a pinned representative XSpec subset is wired as optional;
 - Full W3C XPath 3.1 QT3 suite — a pinned self-contained function-library
