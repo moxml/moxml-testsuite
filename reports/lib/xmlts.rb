@@ -51,6 +51,20 @@ module Reports
       end
     end
 
+    # True when the document's DOCTYPE names an external subset
+    # (SYSTEM/PUBLIC). A non-validating parser that does not read the
+    # external subset cannot see well-formedness errors defined only
+    # there; the XMLTS catalog's ENTITIES attribute does not always
+    # mark these (e.g. IBM P77 n13-n15), so detect them from the source.
+    def external_subset?(path)
+      return false unless path && File.file?(path)
+
+      head = File.binread(path, 8192)
+      head.match?(/<!DOCTYPE\s+[^\s>\[]+[^>\[]*(?:SYSTEM|PUBLIC)/m)
+    rescue StandardError
+      false
+    end
+
     def walk(element, base_dir, tests)
       base = base_dir
       element.attributes.each_attribute do |attr|
@@ -66,9 +80,13 @@ module Reports
           "uri" => uri,
           "entities" => element.attributes["ENTITIES"],
           "xml_version" => element.attributes["VERSION"],
+          "edition" => element.attributes["EDITION"],
+          "recommendation" => element.attributes["RECOMMENDATION"],
+          "namespace" => element.attributes["NAMESPACE"],
           "sections" => element.attributes["SECTIONS"],
           "path" => path,
-          "exists" => !path.nil? && File.file?(path)
+          "exists" => !path.nil? && File.file?(path),
+          "external_subset" => external_subset?(path)
         }
       end
 

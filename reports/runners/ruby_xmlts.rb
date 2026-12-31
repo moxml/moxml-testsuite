@@ -21,6 +21,14 @@ manifest_path, out_path = ARGV
 abort "usage: ruby_xmlts.rb <manifest.json> <out.json>" unless manifest_path && out_path
 
 manifest = JSON.parse(File.read(manifest_path))
+
+# require_declared_entities is the opt-in XML 1.0 WFC used for
+# conformance fixtures; older pinned releases do not accept the keyword.
+strict_entities =
+  defined?(Moxml::StrictWF) &&
+  Moxml::StrictWF.instance_method(:initialize).parameters.any? do |_kind, name|
+    name == :require_declared_entities
+  end
 results = manifest.fetch("tests").map do |test|
   path = test["path"]
   unless path && File.file?(path)
@@ -32,7 +40,9 @@ results = manifest.fetch("tests").map do |test|
   end
 
   begin
-    Moxml.parse(File.binread(path))
+    options = { strict: true, base_uri: path }
+    options[:require_declared_entities] = true if strict_entities
+    Moxml.parse(File.binread(path), **options)
     { "id" => test["id"], "outcome" => "accepted" }
   rescue StandardError => e
     reason = "#{e.class}: #{e.message}"

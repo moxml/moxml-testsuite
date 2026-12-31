@@ -155,11 +155,27 @@ Every suite's rules live in `reports/lib/scoring.rb`:
   DTD-invalid: DTD validity is not evaluated, so they are counted as not
   scored (N/A), not as passes. The 9 catalog entries whose files are absent
   from the tarball (`hst-bh-001`–`hst-bh-006`, `hst-lhs-007`–`hst-lhs-009`)
-  are reported as missing and excluded from the pass rate. Each category in
-  `metrics.categories` carries `total`, `accepted`, `rejected`, `scored`,
-  `passed`, `failed`, `skipped`, `pass_rate`, `expectation`, and (when
-  non-empty) `exclusions` such as `"DTD validity not evaluated"` or
-  `"missing file"`; `metrics.exclusions` aggregates those reasons.
+  are reported as missing and excluded from the pass rate. Applicability
+  follows the suite's own metadata (`testcases.dtd`): tests whose `EDITION`
+  does not include XML 1.0 5th edition (e.g. `"1 2 3 4"`) are excluded as
+  legacy editions; `NAMESPACE="no"` tests are excluded because the runtimes
+  are namespace-aware; and `not-wf` tests that require external entities or
+  an external DTD subset are excluded because the runners are
+  non-validating and do not read external resources (XMLTS explicitly
+  permits accepting such tests in that case). The manifest records
+  `edition`, `recommendation`, `namespace` and `external_subset` for each
+  test. Each category in `metrics.categories` carries `total`, `accepted`,
+  `rejected`, `scored`, `passed`, `failed`, `not_scored`,
+  `not_applicable`, `skipped`, `pass_rate`, `expectation`, and (when
+  non-empty) `exclusions` such as `"DTD validity not evaluated"`,
+  `"legacy XML 1.0 edition (1-4)"`, `"NAMESPACE=no (namespace-unaware test)"`,
+  `"external-entity not-wf (non-validating parser)"`,
+  `"external-subset not-wf (non-validating parser)"` or `"missing file"`;
+  `metrics.exclusions` aggregates those reasons. The Ruby runner opts into
+  `require_declared_entities: true` when the pinned moxml release supports
+  it so undeclared named entities in DTD-less documents are rejected;
+  releases without the keyword keep the default entity-preservation
+  behaviour and the failure is reported rather than hidden.
 - **html5lib / wpt-html-parsing tree-construction — exact tree match.** The
   runner parses each `.dat` input, serializes the resulting tree in
   html5lib's tree-dump format, and compares the full tree string exactly.

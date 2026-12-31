@@ -134,6 +134,11 @@ module Reports
                "are well-formed but DTD-invalid; DTD validity is not evaluated, so they are " \
                "reported (N/A) and not scored."
       lines << ""
+      lines << "Applicability follows the XMLTS catalog: legacy XML 1.0 editions (1–4), " \
+               "`NAMESPACE=\"no\"` tests, and external-entity/external-subset `not-wf` tests " \
+               "for a non-validating parser are excluded with explicit reasons in the category " \
+               "tables below."
+      lines << ""
       each_result(latest) do |suite_id, _suite, impl_id, impl, result|
         next unless suite_id == "xmlts"
 
