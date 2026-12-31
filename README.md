@@ -24,18 +24,26 @@ reference, moxml-rs, moxml-py, moxml-ts, ...) must pass.
   exact row tuples. Its reference implementation is moxml-rs
   (`cargo run --bin export_rows`), distinct from the model answers'
   exporter - the two datasets version separately.
+- `tests/capability-matrix.json` - the generated cross-runtime
+  capability matrix (schema 1, 24 model capability names, four runtimes):
+  each cell is a boolean produced by that runtime's own capability API.
+  False cells carry a rationale and GitHub issue link; the generator
+  fails closed on unexplained false cells or stale notes.
 - `schema/test.schema.json`, `schema/data-plane-rows.schema.json`,
-  `schema/identity-corpus.schema.json` - JSON Schema (2020-12) for
-  every row. All three are closed schemas (`additionalProperties:
-  false`).
-- `tools/` - gem-free validators, the corpus bridge, and the identity
-  certifier.
+  `schema/identity-corpus.schema.json`,
+  `schema/capability-matrix.schema.json` - JSON Schema (2020-12) for
+  the datasets. All are closed schemas (`additionalProperties: false`).
+- `tools/` - gem-free validators, the capability-matrix generator, the
+  corpus bridge, and the identity certifier.
 
 ## Contract rules
 
 1. Language independence: no implementation class names or engine
    identifiers anywhere in the data. Each implementation maps its native
-   errors onto its own surface - the dataset only commits ANSWERS.
+   errors onto its own surface - the dataset only commits ANSWERS. (The
+   capability matrix is the deliberate exception: its purpose is to name
+   each runtime and record what that runtime's own capability report
+   answers.)
 2. Rows pin SHAPES, not only answers: the row tuples the cross-language
    runners compare (columns, order, encoding) are part of the contract.
 3. MECE: each committed answer appears exactly once; id-carrying
@@ -65,7 +73,8 @@ The corpus validates itself without the moxml gem:
     rake validate            # identity: the cases match the moxml export (tools/validate.rb)
     rake schema              # every row against schema/test.schema.json (tools/validate_schema.rb)
     rake identity            # identity corpus structure + invariants (tools/validate_identity.rb)
-    rake all                 # all three
+    rake capabilities        # capability matrix structure, gaps and evidence links
+    rake all                 # all four
 
 `tools/validate_identity.rb` validates every identity row against
 `schema/identity-corpus.schema.json` through the fail-closed subset
@@ -76,6 +85,26 @@ independence. An empty dataset can never look like a pass.
 
 CI (`.github/workflows/validate.yml`) runs the structure gates on every
 push/PR with plain ruby, and the identity gate against moxml/moxml-ruby@main.
+
+### Cross-runtime capability matrix
+
+`tools/capability_matrix.rb` queries the four runtimes' own capability
+reports and generates `tests/capability-matrix.json`; it never types a
+cell by hand. The committed snapshot is checked in CI by
+`tools/validate_capability_matrix.rb` (schema + gap coverage). To
+regenerate when a runtime's capabilities change:
+
+    MOXML_RUBY_PATH=../moxml-ruby \
+    MOXML_RS_PATH=../moxml-rs \
+    MOXML_PYTHON=/path/to/venv-with-moxml/bin/python \
+    MOXML_TS_PATH=../moxml-ts \
+    ruby tools/capability_matrix.rb --out tests/capability-matrix.json
+
+Ruby is probed with `ruby -Ilib` using `Moxml.capabilities`, Rust with
+`cargo run --example capabilities`, Python with `moxml.capabilities()`,
+and TypeScript with `capabilities()` from its built `dist/`. A false
+cell must carry a rationale and issue link in the generator's
+`GAP_NOTES`; adding a runtime gap without one fails generation.
 
 Status: SCHEMA VALIDATION PASS (177 rows, 7 families); IDENTITY PASS
 (177 cases match the moxml reference export); IDENTITY SCHEMA PASS

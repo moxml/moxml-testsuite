@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/moxml/moxml-testsuite/tests/capability-matrix-1.0.0.json",
+  "title": "moxml-testsuite cross-runtime capability matrix",
+  "description": "Generated snapshot of the 24 model capability names reported by the Ruby, Rust, Python and TypeScript runtimes. Values come from each runtime's own capability report; false cells require a gap entry with a rationale and issue link.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "generator",
+    "keys",
+    "features",
+    "runtimes",
+    "gaps",
+    "evidence"
+  ],
+  "properties": {
+    "schema": { "const": 1 },
+    "generator": { "const": "tools/capability_matrix.rb" },
+    "keys": {
+      "type": "array",
+      "minItems": 24,
+      "maxItems": 24,
+      "items": { "$ref": "#/$defs/capability_key" }
+    },
+    "features": {
+      "type": "array",
+      "minItems": 24,
+      "maxItems": 24,
+      "items": { "$ref": "#/$defs/feature" }
+    },
+    "runtimes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ruby", "rust", "python", "typescript"],
+      "properties": {
+        "ruby": { "$ref": "#/$defs/runtime" },
+        "rust": { "$ref": "#/$defs/runtime" },
+        "python": { "$ref": "#/$defs/runtime" },
+        "typescript": { "$ref": "#/$defs/runtime" }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "maxItems": 40,
+      "items": { "$ref": "#/$defs/gap" }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability_reports", "identity_corpus", "conformance_reports", "benchmarks", "roadmap"],
+      "properties": {
+        "capability_reports": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ruby", "rust", "python", "typescript"],
+          "properties": {
+            "ruby": { "type": "string" },
+            "rust": { "type": "string" },
+            "python": { "type": "string" },
+            "typescript": { "type": "string" }
+          }
+        },
+        "identity_corpus": { "type": "string" },
+        "conformance_reports": { "type": "string" },
+        "benchmarks": { "type": "string" },
+        "roadmap": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "capability_key": {
+      "enum": [
+        "parse",
+        "dom",
+        "xpath",
+        "xpath2",
+        "css",
+        "xsd",
+        "xsd_set",
+        "relaxng",
+        "schematron",
+        "xslt",
+        "c14n",
+        "streaming",
+        "digest",
+        "html",
+        "signature",
+        "source_spans",
+        "parse_error_positions",
+        "recover_diagnostics",
+        "untrusted_profile",
+        "data_plane_rows",
+        "unified",
+        "yaml",
+        "json",
+        "toml"
+      ]
+    },
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "description"],
+      "properties": {
+        "key": { "$ref": "#/$defs/capability_key" },
+        "description": { "type": "string" }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parse",
+        "dom",
+        "xpath",
+        "xpath2",
+        "css",
+        "xsd",
+        "xsd_set",
+        "relaxng",
+        "schematron",
+        "xslt",
+        "c14n",
+        "streaming",
+        "digest",
+        "html",
+        "signature",
+        "source_spans",
+        "parse_error_positions",
+        "recover_diagnostics",
+        "untrusted_profile",
+        "data_plane_rows",
+        "unified",
+        "yaml",
+        "json",
+        "toml"
+      ],
+      "properties": {
+        "parse": { "type": "boolean" },
+        "dom": { "type": "boolean" },
+        "xpath": { "type": "boolean" },
+        "xpath2": { "type": "boolean" },
+        "css": { "type": "boolean" },
+        "xsd": { "type": "boolean" },
+        "xsd_set": { "type": "boolean" },
+        "relaxng": { "type": "boolean" },
+        "schematron": { "type": "boolean" },
+        "xslt": { "type": "boolean" },
+        "c14n": { "type": "boolean" },
+        "streaming": { "type": "boolean" },
+        "digest": { "type": "boolean" },
+        "html": { "type": "boolean" },
+        "signature": { "type": "boolean" },
+        "source_spans": { "type": "boolean" },
+        "parse_error_positions": { "type": "boolean" },
+        "recover_diagnostics": { "type": "boolean" },
+        "untrusted_profile": { "type": "boolean" },
+        "data_plane_rows": { "type": "boolean" },
+        "unified": { "type": "boolean" },
+        "yaml": { "type": "boolean" },
+        "json": { "type": "boolean" },
+        "toml": { "type": "boolean" }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "capabilities"],
+      "properties": {
+        "version": { "type": "string", "pattern": "^[0-9][^\\s]*$" },
+        "capabilities": { "$ref": "#/$defs/capabilities" }
+      }
+    },
+    "gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runtime", "capability", "reason", "issue"],
+      "properties": {
+        "runtime": { "enum": ["ruby", "rust", "python", "typescript"] },
+        "capability": { "$ref": "#/$defs/capability_key" },
+        "reason": { "type": "string", "pattern": "\\S" },
+        "issue": { "type": "string", "pattern": "^https://github\\.com/moxml/" }
+      }
+    }
+  }
+}
