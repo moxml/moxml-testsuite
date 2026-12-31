@@ -30,7 +30,7 @@ module Reports
             "source" => "#{SOURCE_PREFIX}/#{file}",
             "description" => Html5lib.present(test["description"]),
             "data" => test.fetch("data", ""),
-            "expected" => Html5lib.normalize_expected(test.fetch("document", "")),
+            "expected" => Html5lib.normalize_expected(test.fetch("document", "")).sub(/\n+\z/, ""),
             "fragment" => Html5lib.present(test["document-fragment"]),
             "script_on" => test.key?("script-on"),
             "script_off" => test.key?("script-off")
