@@ -72,10 +72,6 @@ module CapabilityMatrix
   # Every false cell must be explained here. Keys are "runtime.key".
   # The generator rejects missing notes and stale notes alike.
   GAP_NOTES = {
-    "ruby.schematron" => {
-      "reason" => "Ruby runtime has no ISO Schematron validator; Rust and Python serve the native schema validator.",
-      "issue" => ISSUE,
-    },
     "ruby.source_spans" => {
       "reason" => "Ruby exposes Node#byte_offset on leptris but no complete node/attribute byte-span API (Node#source_span is nil).",
       "issue" => ISSUE,
