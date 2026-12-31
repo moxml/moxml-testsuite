@@ -111,26 +111,26 @@
     "moxml-ruby": {
       "language": "ruby",
       "package": "moxml",
-      "pin": "0.6.88",
+      "pin": "0.6.93",
       "engines": {
-        "leptris": "1.10.22.0",
-        "yeptris": "0.6.123.0",
-        "teptris": "0.3.40.0",
+        "leptris": "1.10.31.0",
+        "yeptris": "0.6.124.0",
+        "teptris": "0.3.42.0",
         "canon": "0.3.146"
       }
     },
     "moxml-rs": {
       "language": "rust",
       "crate": "moxml",
-      "pin": "0.1.19",
+      "pin": "0.1.22",
       "engines": {
-        "yeptris": "0.6.121",
-        "teptris": "0.3.40"
+        "yeptris": "0.6.126",
+        "teptris": "0.4.9"
       },
       "crates": {
-        "leptris": "1.10.28",
-        "yeptris": "0.6.121",
-        "teptris": "0.4.7",
+        "leptris": "1.10.34",
+        "yeptris": "0.6.126",
+        "teptris": "0.4.9",
         "canon-rs": "0.1.4"
       }
     }
@@ -146,7 +146,7 @@
       "id": "schematron",
       "title": "ISO Schematron conformance suite (Schematron/schematron)",
       "status": "not_yet_wired",
-      "reason": "A public conformance suite exists (Schematron/schematron conformance-xslt.txt), but the pinned moxml 0.6.88 / 0.1.19 releases ship no Schematron face; wire when the native Schematron validator lands."
+      "reason": "A public conformance suite exists (Schematron/schematron conformance-xslt.txt), but the pinned moxml 0.6.93 / 0.1.22 releases ship no Schematron face; wire when the native Schematron validator lands."
     },
     {
       "id": "xpath-qt3",
@@ -158,7 +158,7 @@
       "id": "xslt",
       "title": "W3C XSLT test suite",
       "status": "not_yet_wired",
-      "reason": "The W3C XSLT 2.0/3.0 test suite is not pinned and the pinned moxml 0.6.88 / 0.1.19 runtimes do not ship XSLT 2.0; wire when the XSLT track (moxml#919) lands."
+      "reason": "The W3C XSLT 2.0/3.0 test suite is not pinned and the pinned moxml 0.6.93 / 0.1.22 runtimes do not ship XSLT 2.0; wire when the XSLT track (moxml#919) lands."
     },
     {
       "id": "xml-catalogs-xinclude",
