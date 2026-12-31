@@ -71,6 +71,18 @@ Notes on the sources:
   html5lib-tests repository; they are listed under `not_yet_wired` with the
   API prerequisites (tokenizer event stream / serializer token-input API),
   not reported with invented numbers.
+
+  First measured WPT run (pinned commit `2d060912`): `moxml-ruby` 1806/1967
+  scored (91.81%), `moxml-rs` 1801/1967 (91.56%), with 6 `#script-on` tests
+  excluded per runtime as requiring host JavaScript execution. The runner
+  tree-dump fixes also lifted the legacy html5lib snapshot from 1727/1792 to
+  1737/1792 (Ruby) and 1722/1792 to 1732/1792 (Rust). Remaining WPT failures
+  are engine gaps in the pinned libleptris HTML tokenizer/tree builder:
+  processing-instruction syntax (84 cases per runtime; old WHATWG bogus-
+  comment behavior), CDATA inside foreign content, script-context fragment
+  parsing, and newer HTML tree-builder rules (select customization, template
+  and form handling, table/fragment insertion modes). They belong to the
+  engine repo, not the testsuite runner.
 - The XSD run covers the XSD 1.0 contributor sets (`common`, `nistMeta`,
   `sunMeta`, `msMeta`, `boeingMeta`, `wgMeta`); XSD 1.1-only contributor
   sets are listed as not yet wired.
