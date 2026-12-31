@@ -17,8 +17,8 @@ Both are written by `reports/harness.rb` — do not edit them by hand.
 | `reports/suites.json` | Pinned suite sources (URL/tarball + SHA-256, or git repo + commit + content digest), implementation pins (moxml version + runtime engine pins), not-wired list. |
 | `reports/thresholds.json` | Per-suite regression-gate thresholds: pass-rate floors per implementation, targets, and the allowed max pass-rate drop. |
 | `reports/harness.rb` | Downloads/verifies suites, runs the wired runners, scores results, writes `latest.json` + summary + full failing-case sets, and appends a dated snapshot to `history.json`. |
-| `reports/lib/` | Suite catalog resolvers (`xmlts.rb`, `html5lib.rb`, `wpt_html_parsing.rb`, `dtd.rb`, `xsd.rb`, `schematron.rb`, `qt3.rb`, `xslt.rb`, `toml.rb`, `yaml.rb`, `json_tests.rb`, `c14n.rb`, `relaxng.rb`), cache, scoring, summary renderer, history store. |
-| `reports/runners/` | Ruby runners (`ruby_*.rb`, including `ruby_dtd.rb`, `ruby_schematron.rb`, `ruby_qt3.rb`, `ruby_xslt.rb`) and the Rust workspace (`rust-xmlts`, `rust-html5lib`, `rust-xsd`, `rust-toml`, `rust-yaml`, `rust-json`, `rust-json-jcs`, `rust-c14n`, `rust-relaxng`) depending on crates.io `moxml = "=0.1.23"` and `canon-rs = "=0.1.4"`. |
+| `reports/lib/` | Suite catalog resolvers (`xmlts.rb`, `html5lib.rb`, `wpt_html_parsing.rb`, `html_encoding.rb`, `dtd.rb`, `xsd.rb`, `schematron.rb`, `qt3.rb`, `xslt.rb`, `toml.rb`, `yaml.rb`, `json_tests.rb`, `c14n.rb`, `relaxng.rb`), cache, scoring, summary renderer, history store. |
+| `reports/runners/` | Ruby runners (`ruby_*.rb`, including `ruby_dtd.rb`, `ruby_schematron.rb`, `ruby_qt3.rb`, `ruby_xslt.rb`, `ruby_html_encoding.rb`) and the Rust workspace (`rust-xmlts`, `rust-html5lib`, `rust-xsd`, `rust-toml`, `rust-yaml`, `rust-json`, `rust-json-jcs`, `rust-c14n`, `rust-relaxng`) depending on crates.io `moxml = "=0.1.23"` and `canon-rs = "=0.1.4"`. |
 | `reports/latest.json` | Machine-readable report, schema version 1: suite metadata, per-implementation metrics, failure buckets, breakdown, scoring notes, embedded thresholds, bounded failure samples. |
 | `reports/baseline.json` | Committed regression baseline: pass counts, scored/total counts, and the full failing-case allowlist. |
 | `reports/history.json` | Dated report snapshots (commit, runtime/engine versions, per-suite pass counts and pass rates) for trend rendering. |
@@ -49,6 +49,7 @@ content digest over the checked-out files), and never committed.
 | `schematron` (optional) | Schematron/schematron-test XSpec expectations | `schematron-test@efde643458073aa681b2dc4c3836b323af1da2ae`, sha256 `e58d887d…c09945` |
 | `xpath-qt3` (optional) | W3C QT3 XPath 3.1 function-library subset | `qt3tests@201a6e466940cdfc727f4babfedcde5332b9f578`, sha256 `1b65f660…bd7b65` |
 | `xslt` (optional) | W3C XSLT 3.0 `tests/insn/choose` + `tests/insn/element` assert-xml subset | `xslt30-test@fddf1cf920087e791f13315d68dfbe874d97dc56`, shallow sparse fetch |
+| `html5lib-encoding` (optional) | html5lib-tests HTML encoding sniffing (`encoding/*.dat`) via `Moxml::HtmlEncoding.sniff` (BOM > transport > 1024-byte meta prescan > windows-1252) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
 
 Notes on the sources:
 
@@ -148,6 +149,7 @@ Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
 | ISO Schematron (optional) | yes (`Context#schematron_file` + `Schema#validate`, main/next release) | runner not wired yet (native face exists; runner pending) |
 | XPath 3.1 QT3 subset (optional) | yes (`Moxml::XPath2`) | runner not wired yet |
 | XSLT 3.0 subset (optional) | yes (`Context#xslt_file` + `Stylesheet#apply_to_string`) | runner not wired yet |
+| HTML encoding sniffing (optional) | yes (`Moxml::HtmlEncoding.sniff` / `.decode`, byte-oriented BOM/meta prescan) | not yet exposed |
 | TOML 1.0 | yes (`Teptris::TOML.load(..., strict: :toml_1_0)`) | yes (`teptris::Document::parse_with(..., LoadOptions::strict_toml_1_0(true))`) |
 | YAML 1.2 | yes (`Yeptris::Document.parse(..., schema: :core_12)`) | yes (`moxml::yeptris::parse_stream`) |
 | JSON (RFC 8259) | yes (`Yeptris::JSON.load`) | yes (`moxml::json::parse`) |
@@ -437,7 +439,7 @@ when the pins advance.
 
 ```bash
 MOXML_PATH=/path/to/moxml-ruby ruby reports/harness.rb \
-  --suites schematron,xpath-qt3,xslt,xsd-1.1 \
+  --suites schematron,xpath-qt3,xslt,xsd-1.1,html5lib-encoding \
   --cache /path/to/cache --out /tmp/optional-latest.json \
   --summary /tmp/optional-README.md --full-out /tmp/optional-full.json --no-history
 ```
@@ -445,7 +447,9 @@ MOXML_PATH=/path/to/moxml-ruby ruby reports/harness.rb \
 Measured reference baseline (moxml-ruby main source 0.6.96, leptris
 1.10.31.0 pinned): Schematron 20/20 (100%); XPath QT3 subset 275/280
 (98.21%); XSLT 3.0 subset 50/64 (78.12%); XSD 1.1 1714/2319 (73.91%,
-schema 789/1028, instances 925/1291). The XSD 1.1 runner applies a
+schema 789/1028, instances 925/1291); html5lib encoding sniff 75/82
+(91.46%) — the 7 failures are legacy fixtures placing a meta charset after
+the 1024-byte prescan limit (WHATWG and html5lib 1.1 return the default). The XSD 1.1 runner applies a
 documented GC/exit workaround for leptris/leptris#2630. The same snapshot
 is stored machine-readably in `reports/optional-baseline.json` (with
 suggested floors and failing-id allowlists) so it can be merged into
@@ -472,9 +476,6 @@ These suites are deliberately listed in `latest.json` and the summary with
 - HTML tokenizer vectors (`html5lib-tests` `tokenizer/*.test`) — WPT has no
   tokenizer suite at the pinned commit and the moxml runtimes expose no
   tokenizer event API yet;
-- HTML encoding sniffing vectors (`html5lib-tests` `encoding/*.dat`) — WPT
-  charset/encoding tests are browser tests and moxml `parse_html` takes
-  decoded strings, not raw bytes with sniffing;
 - HTML fragment serializer vectors (`html5lib-tests` `serializer/*.test`) —
   WPT serializer tests are browser DOM tests and moxml has no token-stream
   tree input API for serializer vectors.

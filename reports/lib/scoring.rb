@@ -417,6 +417,69 @@ module Reports
       }
     end
 
+    def html_encoding(manifest, results)
+      check_ids!("html5lib-encoding", manifest.map { |t| t["id"] }, results)
+      by_id = results.each_with_object({}) { |row, hash| hash[row["id"]] = row }
+      totals = Hash.new(0)
+      failing = []
+      failed_entries = []
+      failure_buckets = Hash.new(0)
+
+      manifest.each do |test|
+        row = by_id[test["id"]]
+        status = row["status"]
+        totals[status] += 1
+        next unless status == "fail"
+
+        failing << test["id"]
+        reason = row["reason"].to_s
+        bucket = row["expected"] ? "#{row['expected']} mismatch" : "other"
+        failure_buckets[bucket] += 1
+        failed_entries << {
+          "id" => test["id"],
+          "bucket" => bucket,
+          "reason" => reason
+        }
+      end
+
+      scored = totals["pass"] + totals["fail"]
+      {
+        "metrics" => {
+          "total" => manifest.length,
+          "scored" => scored,
+          "passed" => totals["pass"],
+          "failed" => totals["fail"],
+          "unsupported" => 0,
+          "missing" => 0,
+          "not_scored" => manifest.length - scored,
+          "pass_rate" => rate(totals["pass"], scored),
+          "failure_buckets" => failure_buckets.sort.to_h,
+          "breakdown" => {
+            "encoding-sniff" => {
+              "total" => manifest.length,
+              "scored" => scored,
+              "passed" => totals["pass"],
+              "failed" => totals["fail"],
+              "not_scored" => manifest.length - scored,
+              "pass_rate" => rate(totals["pass"], scored)
+            }
+          },
+          "scoring" => {
+            "method" => "exact canonical HTML encoding label match",
+            "notes" => "html5lib-tests encoding/*.dat: BOM > transport > first-1024-byte " \
+                       "meta prescan > windows-1252 default. Seven legacy vectors place a " \
+                       "meta declaration after the 1024-byte prescan limit and expect the " \
+                       "pre-limit behavior; WHATWG and html5lib 1.1 return the default."
+          }
+        },
+        "failing_ids" => failing.sort,
+        "known_failures" => {
+          "count" => totals["fail"],
+          "sample" => sample_entries(failed_entries, SAMPLE_LIMIT)
+        }
+      }
+    end
+
     def html5lib_unsupported_bucket(reason)
       if reason.start_with?("script-on")
         "script-on (no scripting flag)"

@@ -25,7 +25,8 @@ module Reports
       "1-1-without-comments" => "inclusive 1.1, without comments",
       "subset" => "subset (XPath node-set)",
       "full" => "full document",
-      "schema_error" => "schema_error (schema must be rejected)"
+      "schema_error" => "schema_error (schema must be rejected)",
+      "encoding-sniff" => "encoding sniff (html5lib .dat)"
     }.freeze
 
     module_function
@@ -66,6 +67,7 @@ module Reports
       render_gates(lines, latest)
       render_xmlts(lines, latest)
       render_html5lib(lines, latest)
+      render_status_suite(lines, latest, "html5lib-encoding")
       render_xsd(lines, latest)
       render_toml(lines, latest)
       render_yaml(lines, latest)
