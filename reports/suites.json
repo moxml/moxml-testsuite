@@ -187,7 +187,7 @@
         "oracleMeta",
         "saxonMeta"
       ],
-      "note": "Promoted to the default report: measured with native XSD 1.1 schema_version support (moxml-ruby 0.6.98 + leptris 1.10.33.0: 2319/2319; moxml-rs 0.1.27 + leptris-rs git snapshot fe38b40a9945c422856103e1b0556d76a3890da6: 1684/2319)."
+      "note": "Promoted to the default report: measured with native XSD 1.1 schema_version support (moxml-ruby 0.6.98 + leptris 1.10.34.0: 2319/2319; moxml-rs 0.1.27 + leptris-rs git snapshot fe38b40a9945c422856103e1b0556d76a3890da6: 1684/2319)."
     },
     "schematron": {
       "title": "ISO Schematron conformance fixtures (Schematron/schematron-test XSpec expectations)",
@@ -236,7 +236,7 @@
       "package": "moxml",
       "pin": "0.6.98",
       "engines": {
-        "leptris": "1.10.33.0",
+        "leptris": "1.10.34.0",
         "yeptris": "0.6.124.0",
         "teptris": "0.3.42.0",
         "canon": "0.3.146"
