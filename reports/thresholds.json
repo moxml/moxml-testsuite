@@ -7,29 +7,35 @@
   "suites": {
     "xmlts": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.99895,
-        "moxml-rs": 0.664391
+        "moxml-ruby": 1.0,
+        "moxml-rs": 1.0
       }
     },
     "html5lib-tree-construction": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.963728,
-        "moxml-rs": 0.960938
+        "moxml-ruby": 0.997768,
+        "moxml-rs": 0.979911
       },
       "target": 0.95
     },
     "wpt-html-parsing": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.918149,
-        "moxml-rs": 0.915608
+        "moxml-ruby": 1.0,
+        "moxml-rs": 0.927809
       },
       "target": 1.0
     },
     "xsd": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.902261,
-        "moxml-rs": 0.908042
+        "moxml-ruby": 0.979271,
+        "moxml-rs": 0.975858
       }
+    },
+    "xsd-1.1": {
+      "pass_rate_floor": {
+        "moxml-ruby": 1.0
+      },
+      "target": 1.0
     },
     "toml": {
       "pass_rate_floor": {
@@ -59,20 +65,59 @@
     },
     "c14n": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.315789,
-        "moxml-rs": 0.184211
+        "moxml-ruby": 0.960526,
+        "moxml-rs": 0.210526
       }
     },
     "relaxng": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.761006,
-        "moxml-rs": 0.754717
+        "moxml-ruby": 0.981132,
+        "moxml-rs": 0.874214
       }
     },
     "dtd-validation": {
       "pass_rate_floor": {
         "moxml-ruby": 0.962185
       }
+    },
+    "schematron": {
+      "pass_rate_floor": {
+        "moxml-ruby": 1.0
+      },
+      "target": 1.0
+    },
+    "xpath-qt3": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.982143
+      },
+      "target": 1.0
+    },
+    "xslt": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.78125
+      },
+      "target": 1.0
+    },
+    "html5lib-encoding": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.914634,
+        "moxml-rs": 0.914634
+      },
+      "target": 0.95
+    },
+    "html5lib-serializer": {
+      "pass_rate_floor": {
+        "moxml-ruby": 1.0,
+        "moxml-rs": 1.0
+      },
+      "target": 1.0
+    },
+    "html5lib-tokenizer": {
+      "pass_rate_floor": {
+        "moxml-ruby": 1.0,
+        "moxml-rs": 1.0
+      },
+      "target": 1.0
     }
   }
 }

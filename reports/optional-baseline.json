@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "generated_at": "2026-12-31T17:17:22Z",
-  "note": "Optional XML/HTML conformance suites measured on moxml-ruby 0.6.96 and moxml-rs 0.1.26 source; wired suites are promoted to the default report once the pinned releases publish and are measured with moxml-ruby 0.6.97, leptris 1.10.33.0 and moxml-rs 0.1.27.",
+  "note": "Historical snapshot of the optional-suite measurements before promotion; authoritative baselines and thresholds live in reports/baseline.json and reports/thresholds.json (measured with moxml-ruby 0.6.98, local leptris 1.10.33.0 and moxml-rs 0.1.27).",
   "implementations": {
     "moxml-ruby": {
       "version": "0.6.96",
