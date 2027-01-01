@@ -20,6 +20,8 @@ const IMPLEMENTATION_VERSION: &str = "0.1.27";
 
 #[derive(Deserialize)]
 struct Manifest {
+    #[serde(default)]
+    schema_version: Option<String>,
     groups: Vec<Group>,
 }
 
@@ -102,6 +104,7 @@ fn main() {
 
     let manifest_text = fs::read_to_string(&args[1]).expect("read manifest");
     let manifest: Manifest = serde_json::from_str(&manifest_text).expect("parse manifest");
+    let version_label = manifest.schema_version.as_deref().unwrap_or("1.0");
 
     let policy = ParserPolicy {
         allow_doctype: true,
@@ -158,7 +161,7 @@ fn main() {
                 &schema_test.id,
                 "schema",
                 "not_scored",
-                Some("no XSD 1.0 expectation in catalog".into()),
+                Some(format!("no XSD {version_label} expectation in catalog").into()),
             ));
             for instance in &group.instances {
                 results.push(row(
@@ -186,7 +189,7 @@ fn main() {
                     &instance.id,
                     "instance",
                     "not_applicable",
-                    Some("schema expected invalid under XSD 1.0".into()),
+                    Some(format!("schema expected invalid under XSD {version_label}").into()),
                 ));
             }
             continue;
@@ -248,7 +251,7 @@ fn main() {
                             &instance.id,
                             "instance",
                             "not_scored",
-                            Some("no XSD 1.0 expectation in catalog".into()),
+                            Some(format!("no XSD {version_label} expectation in catalog").into()),
                         ));
                         continue;
                     };

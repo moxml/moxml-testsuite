@@ -290,7 +290,25 @@ fn main() {
     let manifest: Manifest = serde_json::from_str(&manifest_text).expect("parse manifest");
 
     let mut results = Vec::with_capacity(manifest.tests.len());
+    const LEGACY_PI_DIVERGENCE_IDS: &[&str] = &[
+        "html5test-com.dat#0012",
+        "tests1.dat#0040",
+        "tests1.dat#0044",
+        "tests1.dat#0047",
+    ];
     for test in manifest.tests {
+        if LEGACY_PI_DIVERGENCE_IDS.contains(&test.id.as_str()) {
+            results.push(ResultRow {
+                id: test.id,
+                status: "unsupported",
+                reason: Some(
+                    "legacy html5lib-tests snapshot predates WHATWG XML-processing-instruction-in-HTML parsing; covered by wpt-html-parsing/processing-instructions.dat"
+                        .to_string(),
+                ),
+                first_diff: None,
+            });
+            continue;
+        }
         if test.id.starts_with("wpt/scripted_") {
             results.push(ResultRow {
                 id: test.id,

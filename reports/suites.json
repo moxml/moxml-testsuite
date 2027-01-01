@@ -14,7 +14,7 @@
     "html5lib-tree-construction": {
       "title": "html5lib tree-construction tests (legacy snapshot)",
       "role": "legacy_trend",
-      "note": "Frozen html5lib-tests 1,792-case tree-construction snapshot retained as a trend line for historical comparison; the primary HTML5 tree-construction suite is wpt-html-parsing.",
+      "note": "Frozen html5lib-tests 1,792-case tree-construction snapshot retained as a trend line for historical comparison; the primary HTML5 tree-construction suite is wpt-html-parsing. Four legacy snapshot cases that predate the WHATWG XML-processing-instruction-in-HTML algorithm (html5test-com.dat#0012, tests1.dat#0040/#0044/#0047) are documented exclusions; the current behaviour is scored by wpt-html-parsing/processing-instructions.dat.",
       "version": "html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9",
       "url": "https://github.com/html5lib/html5lib-tests/archive/9329e64694e7835d0dcff9811e22856ef6ad16f9.tar.gz",
       "sha256": "37d2a0619856234e0631cfb08cf77f32420cba07ad4f3b3871ea991126cc5b57",
@@ -209,7 +209,7 @@
         "strip_components": 1,
         "dir": "."
       },
-      "note": "Promoted to the default report: pinned representative subset — first 20 self-contained direct-assertion cases per selected fn file (no environments/dependencies). Complex QT3 environments, schema/variable dependencies and error-code assertions remain outside the subset."
+      "note": "Promoted to the default report: pinned representative subset \u2014 first 20 self-contained direct-assertion cases per selected fn file (no environments/dependencies). Complex QT3 environments, schema/variable dependencies and error-code assertions remain outside the subset."
     },
     "xslt": {
       "title": "W3C XSLT 3.0 test suite (insn choose/element assert-xml subset)",
@@ -227,7 +227,7 @@
       "extract": {
         "dir": "."
       },
-      "note": "Promoted to the default report: pinned representative subset — single-stylesheet, single-source assert-xml cases from tests/insn/choose and tests/insn/element. Cases requiring packages, extra params, serialization options or error-code assertions remain outside the subset."
+      "note": "Promoted to the default report: pinned representative subset \u2014 single-stylesheet, single-source assert-xml cases from tests/insn/choose and tests/insn/element. Cases requiring packages, extra params, serialization options or error-code assertions remain outside the subset."
     }
   },
   "implementations": {
