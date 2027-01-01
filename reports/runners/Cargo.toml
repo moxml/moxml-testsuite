@@ -27,3 +27,6 @@ moxml = "=0.1.27"
 canon-rs = "=0.1.4"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+
+[patch.crates-io]
+leptris = { git = "https://github.com/leptris/leptris-rs", rev = "fe38b40a9945c422856103e1b0556d76a3890da6" }
