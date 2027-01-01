@@ -187,7 +187,7 @@
         "oracleMeta",
         "saxonMeta"
       ],
-      "note": "Promoted to the default report: measured with native XSD 1.1 schema_version support (moxml-ruby 0.6.98 + leptris 1.10.33.0); Rust XSD 1.1 runner not wired yet."
+      "note": "Promoted to the default report: measured with native XSD 1.1 schema_version support (moxml-ruby 0.6.98 + leptris 1.10.33.0: 2319/2319; moxml-rs 0.1.27 + leptris-rs git snapshot fe38b40a9945c422856103e1b0556d76a3890da6: 1684/2319)."
     },
     "schematron": {
       "title": "ISO Schematron conformance fixtures (Schematron/schematron-test XSpec expectations)",
@@ -209,7 +209,7 @@
         "strip_components": 1,
         "dir": "."
       },
-      "note": "Promoted to the default report: pinned representative subset \u2014 first 20 self-contained direct-assertion cases per selected fn file (no environments/dependencies). Complex QT3 environments, schema/variable dependencies and error-code assertions remain outside the subset."
+      "note": "Promoted to the default report: pinned representative subset — first 20 self-contained direct-assertion cases per selected fn file (no environments/dependencies). Complex QT3 environments, schema/variable dependencies and error-code assertions remain outside the subset."
     },
     "xslt": {
       "title": "W3C XSLT 3.0 test suite (insn choose/element assert-xml subset)",
@@ -227,7 +227,7 @@
       "extract": {
         "dir": "."
       },
-      "note": "Promoted to the default report: pinned representative subset \u2014 single-stylesheet, single-source assert-xml cases from tests/insn/choose and tests/insn/element. Cases requiring packages, extra params, serialization options or error-code assertions remain outside the subset."
+      "note": "Promoted to the default report: pinned representative subset — single-stylesheet, single-source assert-xml cases from tests/insn/choose and tests/insn/element. Cases requiring packages, extra params, serialization options or error-code assertions remain outside the subset."
     }
   },
   "implementations": {
@@ -251,7 +251,7 @@
         "teptris": "0.3.42"
       },
       "crates": {
-        "leptris": "1.10.34",
+        "leptris": "1.10.36",
         "yeptris": "0.6.126",
         "teptris": "0.4.9",
         "canon-rs": "0.1.4"

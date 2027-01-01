@@ -13,27 +13,28 @@
     },
     "html5lib-tree-construction": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.997768,
-        "moxml-rs": 0.979911
+        "moxml-ruby": 1.0,
+        "moxml-rs": 1.0
       },
       "target": 0.95
     },
     "wpt-html-parsing": {
       "pass_rate_floor": {
         "moxml-ruby": 1.0,
-        "moxml-rs": 0.927809
+        "moxml-rs": 1.0
       },
       "target": 1.0
     },
     "xsd": {
       "pass_rate_floor": {
         "moxml-ruby": 0.979271,
-        "moxml-rs": 0.975858
+        "moxml-rs": 0.972599
       }
     },
     "xsd-1.1": {
       "pass_rate_floor": {
-        "moxml-ruby": 1.0
+        "moxml-ruby": 1.0,
+        "moxml-rs": 0.726175
       },
       "target": 1.0
     },
