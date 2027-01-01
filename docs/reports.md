@@ -131,7 +131,7 @@ matches the pin in `reports/suites.json`.
 Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
 `engine_pin_match` in `latest.json`):
 
-- Ruby gems: `moxml 0.6.97`, `leptris 1.10.33.0`, `yeptris 0.6.124.0`,
+- Ruby gems: `moxml 0.6.98`, `leptris 1.10.33.0`, `yeptris 0.6.124.0`,
   `teptris 0.3.42.0`, `canon 0.3.146`. The harness generates a prelude
   (`pins.rb`) and activates these exact gem versions in every Ruby runner
   process before the runner loads them, so local measurements match CI.
@@ -512,7 +512,7 @@ ruby reports/regression_gate.rb reports/latest.json reports/baseline.json
 ```
 
 Prerequisites: Ruby (the reference lane requires the pinned gems from
-`reports/suites.json`: `moxml 0.6.97`, `leptris 1.10.33.0`,
+`reports/suites.json`: `moxml 0.6.98`, `leptris 1.10.33.0`,
 `yeptris 0.6.124.0`, `teptris 0.3.42.0`, `canon 0.3.146`; or `MOXML_PATH`
 pointing at a moxml-ruby checkout), Rust/Cargo (the harness builds the
 runner workspace with `cargo build --release`), `curl`/`tar` for the pinned

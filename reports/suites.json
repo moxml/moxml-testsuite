@@ -187,7 +187,7 @@
         "oracleMeta",
         "saxonMeta"
       ],
-      "note": "Promoted to the default report: measured with native XSD 1.1 schema_version support (moxml-ruby 0.6.97 + leptris 1.10.33.0); Rust XSD 1.1 runner not wired yet."
+      "note": "Promoted to the default report: measured with native XSD 1.1 schema_version support (moxml-ruby 0.6.98 + leptris 1.10.33.0); Rust XSD 1.1 runner not wired yet."
     },
     "schematron": {
       "title": "ISO Schematron conformance fixtures (Schematron/schematron-test XSpec expectations)",
@@ -198,7 +198,7 @@
         "strip_components": 1,
         "dir": "."
       },
-      "note": "Promoted to the default report: cases are parsed from the upstream XSpec expectations (universalTests.sch and universalTests-xslt2.sch); native Schematron is available in moxml-ruby 0.6.97. Rust runner is not wired yet."
+      "note": "Promoted to the default report: cases are parsed from the upstream XSpec expectations (universalTests.sch and universalTests-xslt2.sch); native Schematron is available in moxml-ruby 0.6.98. Rust runner is not wired yet."
     },
     "xpath-qt3": {
       "title": "W3C QT3 XPath 3.1 test suite (function-library subset)",
@@ -234,7 +234,7 @@
     "moxml-ruby": {
       "language": "ruby",
       "package": "moxml",
-      "pin": "0.6.97",
+      "pin": "0.6.98",
       "engines": {
         "leptris": "1.10.33.0",
         "yeptris": "0.6.124.0",
