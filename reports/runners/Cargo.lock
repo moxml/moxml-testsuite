@@ -510,9 +510,8 @@ dependencies = [
 
 [[package]]
 name = "leptris"
-version = "1.10.34"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "61f2d99de80056a7df6b0dc5b30f6c1a06b60c7b856e5b3807947bd1f9a16ebe"
+version = "1.10.36"
+source = "git+https://github.com/leptris/leptris-rs?rev=fe38b40a9945c422856103e1b0556d76a3890da6#fe38b40a9945c422856103e1b0556d76a3890da6"
 dependencies = [
  "cc",
  "js-sys",
@@ -523,8 +522,7 @@ dependencies = [
 [[package]]
 name = "leptris-descriptor"
 version = "1.9.381"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "884b873390fd3b5b0751a749c38a2f53f5a6b9a569a33e1ef691347f2b6150e8"
+source = "git+https://github.com/leptris/leptris-rs?rev=fe38b40a9945c422856103e1b0556d76a3890da6#fe38b40a9945c422856103e1b0556d76a3890da6"
 
 [[package]]
 name = "libc"
