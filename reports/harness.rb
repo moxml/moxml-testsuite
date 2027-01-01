@@ -76,6 +76,7 @@ module Reports
     %w[xsd moxml-ruby] => { type: :ruby, script: "runners/ruby_xsd.rb" },
     %w[xsd moxml-rs] => { type: :cargo, bin: "rust-xsd" },
     %w[xsd-1.1 moxml-ruby] => { type: :ruby, script: "runners/ruby_xsd.rb" },
+    %w[xsd-1.1 moxml-rs] => { type: :cargo, bin: "rust-xsd" },
     %w[schematron moxml-ruby] => { type: :ruby, script: "runners/ruby_schematron.rb" },
     %w[xpath-qt3 moxml-ruby] => { type: :ruby, script: "runners/ruby_qt3.rb" },
     %w[xslt moxml-ruby] => { type: :ruby, script: "runners/ruby_xslt.rb" },

@@ -125,7 +125,21 @@ abort "usage: ruby_html5lib.rb <manifest.json> <out.json>" unless manifest_path 
 
 manifest = JSON.parse(File.read(manifest_path))
 context = Moxml.new
+LEGACY_PI_DIVERGENCE_IDS = %w[
+  html5test-com.dat#0012
+  tests1.dat#0040
+  tests1.dat#0044
+  tests1.dat#0047
+].freeze
+
 results = manifest.fetch("tests").map do |test|
+  if LEGACY_PI_DIVERGENCE_IDS.include?(test["id"])
+    next {
+      "id" => test["id"],
+      "status" => "unsupported",
+      "reason" => "legacy html5lib-tests snapshot predates WHATWG XML-processing-instruction-in-HTML parsing; covered by wpt-html-parsing/processing-instructions.dat"
+    }
+  end
   if test["id"].start_with?("wpt/scripted_")
     next {
       "id" => test["id"],

@@ -622,6 +622,8 @@ module Reports
     def html5lib_unsupported_bucket(reason)
       if reason.start_with?("script-on")
         "script-on (no scripting flag)"
+      elsif reason.include?("legacy html5lib-tests snapshot")
+        "legacy snapshot spec drift (WHATWG processing instructions)"
       elsif reason.include?("foreign fragment context")
         "foreign fragment context (svg/math)"
       elsif reason.include?("fragment context")
