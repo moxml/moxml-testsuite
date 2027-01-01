@@ -69,7 +69,7 @@
     "html5lib-tokenizer": {
       "title": "html5lib HTML tokenizer suite (tokenizer/*.test)",
       "role": "primary",
-      "note": "Pinned html5lib-tests tokenizer vectors (contentModelFlags, domjs, entities, escapeFlag, namedEntities, numericEntities, pendingSpecChanges, test1-4, unicodeChars, unicodeCharsProblematic, xmlViolation) wired against moxml-ruby's Moxml::HtmlTokenizer event API; xmlViolation vectors run with the spec's optional XML infoset coercion option.",
+      "note": "Pinned html5lib-tests tokenizer vectors (contentModelFlags, domjs, entities, escapeFlag, namedEntities, numericEntities, pendingSpecChanges, test1-4, unicodeChars, unicodeCharsProblematic, xmlViolation) wired against moxml-ruby's Moxml::HtmlTokenizer and moxml-rs's moxml::html_tokenizer event APIs; xmlViolation vectors run with the spec's optional XML infoset coercion option.",
       "version": "html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9",
       "url": "https://github.com/html5lib/html5lib-tests/archive/9329e64694e7835d0dcff9811e22856ef6ad16f9.tar.gz",
       "sha256": "37d2a0619856234e0631cfb08cf77f32420cba07ad4f3b3871ea991126cc5b57",
@@ -187,7 +187,7 @@
         "oracleMeta",
         "saxonMeta"
       ],
-      "note": "Optional suite: measured with native XSD 1.1 schema_version support; Rust runner landing follows moxml-rs 0.1.24."
+      "note": "Promoted to the default report: measured with native XSD 1.1 schema_version support (moxml-ruby 0.6.98 + leptris 1.10.33.0); Rust XSD 1.1 runner not wired yet."
     },
     "schematron": {
       "title": "ISO Schematron conformance fixtures (Schematron/schematron-test XSpec expectations)",
@@ -198,7 +198,7 @@
         "strip_components": 1,
         "dir": "."
       },
-      "note": "Optional suite: cases are parsed from the upstream XSpec expectations (universalTests.sch and universalTests-xslt2.sch); native Schematron is available in moxml-ruby main and in the next release. Rust runner is not wired yet."
+      "note": "Promoted to the default report: cases are parsed from the upstream XSpec expectations (universalTests.sch and universalTests-xslt2.sch); native Schematron is available in moxml-ruby 0.6.98. Rust runner is not wired yet."
     },
     "xpath-qt3": {
       "title": "W3C QT3 XPath 3.1 test suite (function-library subset)",
@@ -209,7 +209,7 @@
         "strip_components": 1,
         "dir": "."
       },
-      "note": "Optional suite: pinned representative subset — first 20 self-contained direct-assertion cases per selected fn file (no environments/dependencies). Complex QT3 environments, schema/variable dependencies and error-code assertions remain outside the subset."
+      "note": "Promoted to the default report: pinned representative subset — first 20 self-contained direct-assertion cases per selected fn file (no environments/dependencies). Complex QT3 environments, schema/variable dependencies and error-code assertions remain outside the subset."
     },
     "xslt": {
       "title": "W3C XSLT 3.0 test suite (insn choose/element assert-xml subset)",
@@ -227,16 +227,16 @@
       "extract": {
         "dir": "."
       },
-      "note": "Optional suite: pinned representative subset — single-stylesheet, single-source assert-xml cases from tests/insn/choose and tests/insn/element. Cases requiring packages, extra params, serialization options or error-code assertions remain outside the subset."
+      "note": "Promoted to the default report: pinned representative subset — single-stylesheet, single-source assert-xml cases from tests/insn/choose and tests/insn/element. Cases requiring packages, extra params, serialization options or error-code assertions remain outside the subset."
     }
   },
   "implementations": {
     "moxml-ruby": {
       "language": "ruby",
       "package": "moxml",
-      "pin": "0.6.95",
+      "pin": "0.6.98",
       "engines": {
-        "leptris": "1.10.31.0",
+        "leptris": "1.10.33.0",
         "yeptris": "0.6.124.0",
         "teptris": "0.3.42.0",
         "canon": "0.3.146"
@@ -245,7 +245,7 @@
     "moxml-rs": {
       "language": "rust",
       "crate": "moxml",
-      "pin": "0.1.23",
+      "pin": "0.1.27",
       "engines": {
         "yeptris": "0.6.126",
         "teptris": "0.3.42"

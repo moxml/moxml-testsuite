@@ -11,10 +11,10 @@
 use std::fs;
 use std::path::Path;
 
-use moxml::document::{Document, ParserPolicy};
+use moxml::document::{Document, ParseConfig};
 use serde::{Deserialize, Serialize};
 
-const IMPLEMENTATION_VERSION: &str = "0.1.23";
+const IMPLEMENTATION_VERSION: &str = "0.1.27";
 
 #[derive(Deserialize)]
 struct Manifest {
@@ -66,11 +66,12 @@ fn main() {
     let manifest: Manifest = serde_json::from_str(&manifest_text).expect("parse manifest");
 
     // The suite is a well-formedness conformance suite: accept DOCTYPEs
-    // under the public moxml policy (external entities remain disabled by
-    // the policy). Everything else uses the default parser policy.
-    let policy = ParserPolicy {
+    // and external references as opaque (non-validating parser mode, no
+    // file/network access). Everything else uses safe defaults.
+    let config = ParseConfig {
         allow_doctype: true,
-        ..ParserPolicy::default()
+        allow_external_references: true,
+        ..ParseConfig::default()
     };
 
     let mut results = Vec::with_capacity(manifest.tests.len());
@@ -103,7 +104,7 @@ fn main() {
                 continue;
             }
         };
-        match Document::parse_with(&bytes, &policy) {
+        match Document::parse_with_config(&bytes, &config) {
             Ok(_) => results.push(ResultRow {
                 id: test.id,
                 outcome: "accepted",

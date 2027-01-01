@@ -30,8 +30,8 @@ jobs:
         # reports/suites.json; the harness also activates them from
         # there before each runner loads them.
         run: |
-          gem install moxml -v 0.6.95 --no-document
-          gem install leptris -v 1.10.31.0 --no-document
+          gem install moxml -v 0.6.98 --no-document
+          gem install leptris -v 1.10.33.0 --no-document
           gem install yeptris -v 0.6.124.0 --no-document
           gem install teptris -v 0.3.42.0 --no-document
           gem install canon -v 0.3.146 --no-document

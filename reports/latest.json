@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T14:11:15Z",
-  "commit": "0bdcbfbd9379f6df35694f9ee2fa007812bbe2ba",
+  "generated_at": "2027-01-01T05:33:23Z",
+  "commit": "dca5ee4",
   "environment": {
-    "ruby": "4.1.0",
-    "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
-    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
-    "platform": "linux"
+    "ruby": "4.0.7",
+    "cargo": "cargo 1.98.0 (797e8a9bc 2026-08-05) (Homebrew)",
+    "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18) (Homebrew)",
+    "platform": "darwin23"
   },
   "suites": {
     "xmlts": {
@@ -124,6 +124,89 @@
       ],
       "missing_files": 0
     },
+    "xsd-1.1": {
+      "title": "W3C XML Schema Test Suite (XSD 1.1 test sets)",
+      "version": "xsdtests@7bc3365c652a322f3d762021b3879eb92dae7e30",
+      "source_url": "https://github.com/w3c/xsdtests/archive/7bc3365c652a322f3d762021b3879eb92dae7e30.tar.gz",
+      "sha256": "2aeff935632a3a13967fbe3d9a99a874de4bad7d9dde2987ac7adcc517b603ab",
+      "status": "wired",
+      "test_sets": [
+        "saxonMeta/All.testSet",
+        "saxonMeta/Assert.testSet",
+        "saxonMeta/Complex.testSet",
+        "saxonMeta/CTA.testSet",
+        "saxonMeta/Id.testSet",
+        "saxonMeta/Missing.testSet",
+        "saxonMeta/Open.testSet",
+        "saxonMeta/Override.testSet",
+        "saxonMeta/Simple.testSet",
+        "saxonMeta/Subsgroup.testSet",
+        "saxonMeta/TargetNS.testSet",
+        "saxonMeta/VC.testSet",
+        "saxonMeta/Wild.testSet",
+        "saxonMeta/XmlVersions.testSet",
+        "saxonMeta/Zone.testSet",
+        "oracleMeta/Zone.testSet",
+        "ibmMeta/allGroup.testSet",
+        "ibmMeta/anyAttribute.testSet",
+        "ibmMeta/assert.testSet",
+        "ibmMeta/assertion.testSet",
+        "ibmMeta/conditionalInclusion.testSet",
+        "ibmMeta/constraintsOnAttribute.testSet",
+        "ibmMeta/cyclicRedefineIncludeImportOverride.testSet",
+        "ibmMeta/date.testSet",
+        "ibmMeta/dateTimeStamp.testSet",
+        "ibmMeta/dayTimeDuration.testSet",
+        "ibmMeta/defaultAttributesApply.testSet",
+        "ibmMeta/defaultFixed.testSet",
+        "ibmMeta/double.testSet",
+        "ibmMeta/edcWildcard.testSet",
+        "ibmMeta/explicitTimezone.testSet",
+        "ibmMeta/float.testSet",
+        "ibmMeta/gYearMonth.testSet",
+        "ibmMeta/gYear.testSet",
+        "ibmMeta/gMonthDay.testSet",
+        "ibmMeta/gDay.testSet",
+        "ibmMeta/gMonth.testSet",
+        "ibmMeta/idIDREF.testSet",
+        "ibmMeta/identityConstraint.testSet",
+        "ibmMeta/list.testSet",
+        "ibmMeta/openContent.testSet",
+        "ibmMeta/regularExpression.testSet",
+        "ibmMeta/restrictionOfComplexTypes.testSet",
+        "ibmMeta/rf_whiteSpace.testSet",
+        "ibmMeta/substitutionGroup.testSet",
+        "ibmMeta/targetNamespace.testSet",
+        "ibmMeta/time.testSet",
+        "ibmMeta/typeAlternatives.testSet",
+        "ibmMeta/typeAlternativesMixed.testSet",
+        "ibmMeta/union.testSet",
+        "ibmMeta/unitsLength.testSet",
+        "ibmMeta/unsignedInteger.testSet",
+        "ibmMeta/vc.testSet",
+        "ibmMeta/wildcard.testSet",
+        "ibmMeta/xml11Support.testSet",
+        "ibmMeta/xpathDefaultNSonKeyKeyRefUnique.testSet",
+        "ibmMeta/xsImportReference.testSet",
+        "ibmMeta/yearMonthDuration.testSet"
+      ],
+      "total": 2320,
+      "groups": 1028,
+      "schema_tests": 1028,
+      "instance_tests": 1292,
+      "skipped_groups": 7,
+      "skipped_group_ids": [
+        "saxonMeta/Missing.testSet:missing001",
+        "saxonMeta/Missing.testSet:missing002",
+        "saxonMeta/Missing.testSet:missing003",
+        "saxonMeta/Missing.testSet:missing004",
+        "saxonMeta/Missing.testSet:missing005",
+        "saxonMeta/Missing.testSet:missing006",
+        "saxonMeta/VC.testSet:vc902"
+      ],
+      "missing_files": 0,
+      "schema_version": "1.1"
+    },
     "toml": {
       "title": "TOML 1.0 conformance test suite (toml-test)",
       "version": "toml-test@v2.2.0",
@@ -226,24 +309,147 @@
         "invalid": 238
       },
       "missing": 0
+    },
+    "schematron": {
+      "title": "ISO Schematron conformance fixtures (Schematron/schematron-test XSpec expectations)",
+      "version": "schematron-test@efde643458073aa681b2dc4c3836b323af1da2ae",
+      "source_url": "https://github.com/Schematron/schematron-test/archive/efde643458073aa681b2dc4c3836b323af1da2ae.tar.gz",
+      "sha256": "e58d887de8505a0875144b1c0b6ed7bd87ad2f2ba77c51a5bee99b0994c09945",
+      "status": "wired",
+      "total": 20,
+      "categories": {
+        "universalTests-xslt2": 10,
+        "universalTests": 10
+      },
+      "expectations": {
+        "not-assert": 6,
+        "report": 4,
+        "not-report": 6,
+        "assert": 4
+      },
+      "missing": 0
+    },
+    "xpath-qt3": {
+      "title": "W3C QT3 XPath 3.1 test suite (function-library subset)",
+      "version": "qt3tests@201a6e466940cdfc727f4babfedcde5332b9f578",
+      "source_url": "https://github.com/w3c/qt3tests/archive/201a6e466940cdfc727f4babfedcde5332b9f578.tar.gz",
+      "sha256": "1b65f66069224fec92445f9d68f85df1f6cde3b75452f26bd4797d9006bd7b65",
+      "status": "wired",
+      "total": 280,
+      "categories": {
+        "abs": 1,
+        "boolean": 20,
+        "concat": 20,
+        "contains": 20,
+        "count": 20,
+        "false": 20,
+        "lower-case": 20,
+        "normalize-space": 19,
+        "not": 20,
+        "round": 20,
+        "string-join": 20,
+        "string-length": 20,
+        "sum": 20,
+        "true": 20,
+        "upper-case": 20
+      },
+      "expectations": {
+        "assert-string-value": 90,
+        "assert-true": 65,
+        "assert-false": 46,
+        "assert-eq": 79
+      },
+      "selection": "first 20 self-contained direct-assertion cases per selected fn file; no environment/dependency"
+    },
+    "xslt": {
+      "title": "W3C XSLT 3.0 test suite (insn choose/element assert-xml subset)",
+      "version": "xslt30-test@fddf1cf920087e791f13315d68dfbe874d97dc56",
+      "source_url": "https://github.com/w3c/xslt30-test",
+      "sha256": null,
+      "status": "wired",
+      "total": 64,
+      "categories": {
+        "choose": 43,
+        "element": 21
+      },
+      "selection": "all single-stylesheet assert-xml cases in tests/insn/choose and tests/insn/element"
+    },
+    "html5lib-encoding": {
+      "title": "html5lib HTML encoding-sniffing suite (encoding/*.dat)",
+      "version": "html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9",
+      "source_url": "https://github.com/html5lib/html5lib-tests/archive/9329e64694e7835d0dcff9811e22856ef6ad16f9.tar.gz",
+      "sha256": "37d2a0619856234e0631cfb08cf77f32420cba07ad4f3b3871ea991126cc5b57",
+      "role": "primary",
+      "note": "Pinned html5lib-tests encoding vectors, wired against moxml-ruby's byte-oriented Moxml::HtmlEncoding.sniff and moxml-rs's moxml::html_encoding::sniff (BOM > transport > 1024-byte meta prescan > windows-1252 default). Seven legacy vectors expect detection of a meta tag past the 1024-byte prescan limit; WHATWG and html5lib 1.1 return the default there and are recorded as known failures.",
+      "status": "wired",
+      "total": 82,
+      "files": 3,
+      "categories": {
+        "encoding-sniff": 82
+      }
+    },
+    "html5lib-serializer": {
+      "title": "html5lib HTML token-stream serializer suite (serializer/*.test)",
+      "version": "html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9",
+      "source_url": "https://github.com/html5lib/html5lib-tests/archive/9329e64694e7835d0dcff9811e22856ef6ad16f9.tar.gz",
+      "sha256": "37d2a0619856234e0631cfb08cf77f32420cba07ad4f3b3871ea991126cc5b57",
+      "role": "primary",
+      "note": "Pinned html5lib-tests serializer vectors (core, options, whitespace, injectmeta, optionaltags) wired against moxml-ruby's Moxml::HtmlSerializer and moxml-rs's moxml::html_serializer token-stream APIs. The secondary xhtml expected variants in the vectors are not scored.",
+      "status": "wired",
+      "total": 230,
+      "files": 5,
+      "categories": {
+        "core": 23,
+        "injectmeta": 9,
+        "optionaltags": 181,
+        "options": 9,
+        "whitespace": 8
+      }
+    },
+    "html5lib-tokenizer": {
+      "title": "html5lib HTML tokenizer suite (tokenizer/*.test)",
+      "version": "html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9",
+      "source_url": "https://github.com/html5lib/html5lib-tests/archive/9329e64694e7835d0dcff9811e22856ef6ad16f9.tar.gz",
+      "sha256": "37d2a0619856234e0631cfb08cf77f32420cba07ad4f3b3871ea991126cc5b57",
+      "role": "primary",
+      "note": "Pinned html5lib-tests tokenizer vectors (contentModelFlags, domjs, entities, escapeFlag, namedEntities, numericEntities, pendingSpecChanges, test1-4, unicodeChars, unicodeCharsProblematic, xmlViolation) wired against moxml-ruby's Moxml::HtmlTokenizer and moxml-rs's moxml::html_tokenizer event APIs; xmlViolation vectors run with the spec's optional XML infoset coercion option.",
+      "status": "wired",
+      "total": 7036,
+      "files": 14,
+      "categories": {
+        "contentModelFlags": 24,
+        "domjs": 59,
+        "entities": 80,
+        "escapeFlag": 9,
+        "namedEntities": 4210,
+        "numericEntities": 336,
+        "pendingSpecChanges": 1,
+        "test1": 69,
+        "test2": 45,
+        "test3": 1786,
+        "test4": 85,
+        "unicodeChars": 323,
+        "unicodeCharsProblematic": 5,
+        "xmlViolation": 4
+      }
     }
   },
   "implementations": {
     "moxml-ruby": {
-      "pin": "0.6.95",
+      "pin": "0.6.98",
       "language": "ruby",
       "suites": {
         "xmlts": {
           "metrics": {
             "total": 2585,
             "scored": 1904,
-            "passed": 1902,
-            "failed": 2,
+            "passed": 1904,
+            "failed": 0,
             "skipped": 681,
             "not_scored": 238,
             "not_applicable": 434,
             "missing": 9,
-            "pass_rate": 0.99895,
+            "pass_rate": 1.0,
             "exclusions": {
               "DTD validity not evaluated": 238,
               "NAMESPACE=no (namespace-unaware test)": 14,
@@ -252,9 +458,7 @@
               "legacy XML 1.0 edition (1-4)": 313,
               "missing file": 9
             },
-            "failure_buckets": {
-              "not-wf accepted": 2
-            },
+            "failure_buckets": {},
             "categories": {
               "valid": {
                 "total": 812,
@@ -275,12 +479,12 @@
               },
               "not-wf": {
                 "total": 1498,
-                "accepted": 394,
-                "rejected": 1097,
+                "accepted": 392,
+                "rejected": 1099,
                 "missing": 7,
                 "scored": 1072,
-                "passed": 1070,
-                "failed": 2,
+                "passed": 1072,
+                "failed": 0,
                 "not_scored": 0,
                 "not_applicable": 419,
                 "skipped": 426,
@@ -291,7 +495,7 @@
                   "missing file": 7
                 },
                 "expectation": "rejected",
-                "pass_rate": 0.998134
+                "pass_rate": 1.0
               },
               "error": {
                 "total": 33,
@@ -349,64 +553,50 @@
             }
           },
           "known_failures": {
-            "count": 2,
-            "sample": [
-              {
-                "id": "not-wf-sa-072",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "not-wf-sa-076",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              }
-            ]
+            "count": 0,
+            "sample": []
           }
         },
         "html5lib-tree-construction": {
           "metrics": {
             "total": 1792,
             "scored": 1792,
-            "passed": 1737,
-            "failed": 55,
+            "passed": 1788,
+            "failed": 4,
             "unsupported": 0,
             "missing": 0,
             "skipped": 0,
-            "pass_rate": 0.969308,
+            "pass_rate": 0.997768,
             "failure_buckets": {
-              "DOCTYPE mismatch": 3,
-              "tree mismatch": 52
+              "tree mismatch": 4
             },
             "unsupported_buckets": {},
             "categories": {
               "tree-construction": {
                 "total": 1792,
-                "passed": 1737,
-                "failed": 55,
+                "passed": 1788,
+                "failed": 4,
                 "unsupported": 0,
                 "missing": 0,
                 "scored": 1792,
                 "skipped": 0,
-                "pass_rate": 0.969308
+                "pass_rate": 0.997768
               }
             },
             "by_kind": {
               "document": {
                 "scored": 1600,
-                "passed": 1567,
-                "failed": 33,
+                "passed": 1596,
+                "failed": 4,
                 "unsupported": 0,
-                "pass_rate": 0.979375
+                "pass_rate": 0.9975
               },
               "fragment": {
                 "scored": 192,
-                "passed": 170,
-                "failed": 22,
+                "passed": 192,
+                "failed": 0,
                 "unsupported": 0,
-                "pass_rate": 0.885417
+                "pass_rate": 1.0
               }
             },
             "scoring": {
@@ -415,247 +605,31 @@
             }
           },
           "known_failures": {
-            "count": 55,
+            "count": 4,
             "sample": [
               {
-                "id": "doctype01.dat#0017",
-                "category": "tree-construction",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected \"<!DOCTYPE potato>\", got \"<!DOCTYPE potato \\\"\\\" \\\"ddd\\\">\""
-              },
-              {
-                "id": "adoption02.dat#0003",
+                "id": "html5test-com.dat#0012",
                 "category": "tree-construction",
                 "bucket": "tree mismatch",
-                "reason": "line 6: expected \"      <table>\", got \"        <nobr>\""
+                "reason": "line 1: expected \"<!-- ?import namespace=\\\"foo\\\" implementation=\\\"#bar\\\" -->\", got \"<?import namespace=\\\"foo\\\" implementation=\\\"#bar\\\"?>\""
               },
               {
-                "id": "doctype01.dat#0024",
-                "category": "tree-construction",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected \"<!DOCTYPE potato \\\"go\\\" \\\"\\\">\", got \"<!DOCTYPE potato \\\"go\\\" \\\">Hello\\\">\""
-              },
-              {
-                "id": "foreign-fragment.dat#0004",
+                "id": "tests1.dat#0040",
                 "category": "tree-construction",
                 "bucket": "tree mismatch",
-                "reason": "line 2: expected \"  \\\"X\\\"\", got \"\\\"X\\\"\""
+                "reason": "line 1: expected \"<!-- ? -->\", got \"<html>\""
               },
               {
-                "id": "doctype01.dat#0031",
-                "category": "tree-construction",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected \"<!DOCTYPE root-element>\", got \"<!DOCTYPE root-element \\\"uri\\\" \\\"\\\">\""
-              },
-              {
-                "id": "foreign-fragment.dat#0052",
+                "id": "tests1.dat#0044",
                 "category": "tree-construction",
                 "bucket": "tree mismatch",
-                "reason": "line 1: expected \"\\\"X\\\"\", got nil"
+                "reason": "line 1: expected \"<!-- ?COMMENT? -->\", got \"<?COMMENT ?>\""
               },
               {
-                "id": "foreign-fragment.dat#0062",
+                "id": "tests1.dat#0047",
                 "category": "tree-construction",
                 "bucket": "tree mismatch",
-                "reason": "line 2: expected \"<svg foo>\", got \"<foo>\""
-              },
-              {
-                "id": "foreign-fragment.dat#0063",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 2: expected \"<svg foo>\", got \"<foo>\""
-              },
-              {
-                "id": "foreign-fragment.dat#0066",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 2: expected \"<svg foo>\", got \"<foo>\""
-              },
-              {
-                "id": "menuitem-element.dat#0014",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"      <menuitem>\", got nil"
-              },
-              {
-                "id": "plain-text-unsafe.dat#0001",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    \\\"FOO\\rZOO\\\"\", got \"    \\\"FOO\""
-              },
-              {
-                "id": "quirks01.dat#0001",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"    <table>\", got \"      <table>\""
-              },
-              {
-                "id": "tests1.dat#0030",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 5: expected \"      <b>\", got \"      <option>\""
-              },
-              {
-                "id": "tests1.dat#0100",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 5: expected \"      <b>\", got \"      <option>\""
-              },
-              {
-                "id": "tests10.dat#0004",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"      <svg svg>\", got nil"
-              },
-              {
-                "id": "tests10.dat#0005",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 7: expected \"        <svg svg>\", got nil"
-              },
-              {
-                "id": "tests10.dat#0017",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 10: expected \"              <svg svg>\", got \"              \\\"foobarbaz\\\"\""
-              },
-              {
-                "id": "tests10.dat#0018",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"      <svg svg>\", got \"      \\\"foobarbaz\\\"\""
-              },
-              {
-                "id": "tests18.dat#0014",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"      <plaintext>\", got \"      \\\"X\\\"\""
-              },
-              {
-                "id": "tests18.dat#0015",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"      <plaintext>\", got \"      \\\"a\\\"\""
-              },
-              {
-                "id": "tests4.dat#0009",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"\\\"<!-- inside </script> -->\\\"\", got \"\\\"<!-- inside \\\"\""
-              },
-              {
-                "id": "tests6.dat#0027",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<col>\", got \"\\\"foo\\\"\""
-              },
-              {
-                "id": "tests6.dat#0030",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<frame>\", got nil"
-              },
-              {
-                "id": "tests6.dat#0037",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<tr>\", got nil"
-              },
-              {
-                "id": "tests6.dat#0039",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<tr>\", got nil"
-              },
-              {
-                "id": "tests6.dat#0044",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<tbody>\", got nil"
-              },
-              {
-                "id": "tests7.dat#0034",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 5: expected \"      <keygen>\", got \"    <keygen>\""
-              },
-              {
-                "id": "tests9.dat#0005",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"      <math math>\", got nil"
-              },
-              {
-                "id": "tests9.dat#0006",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 7: expected \"        <math math>\", got nil"
-              },
-              {
-                "id": "tests9.dat#0018",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 10: expected \"              <math math>\", got \"              \\\"foobarbaz\\\"\""
-              },
-              {
-                "id": "tests9.dat#0019",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"      <math math>\", got \"      \\\"foobarbaz\\\"\""
-              },
-              {
-                "id": "tests_innerHTML_1.dat#0009",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<tbody>\", got \"<table>\""
-              },
-              {
-                "id": "tests_innerHTML_1.dat#0010",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<tbody>\", got nil"
-              },
-              {
-                "id": "tests_innerHTML_1.dat#0028",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 2: expected \"  <span>\", got \"  <html>\""
-              },
-              {
-                "id": "tests_innerHTML_1.dat#0036",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<col>\", got nil"
-              },
-              {
-                "id": "tests_innerHTML_1.dat#0037",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<col>\", got \"<a>\""
-              },
-              {
-                "id": "tests_innerHTML_1.dat#0045",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 2: expected \"<tr>\", got nil"
-              },
-              {
-                "id": "tests_innerHTML_1.dat#0046",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 2: expected \"<tr>\", got nil"
-              },
-              {
-                "id": "tests_innerHTML_1.dat#0047",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<tr>\", got \"<a>\""
-              },
-              {
-                "id": "tests_innerHTML_1.dat#0057",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<td>\", got nil"
+                "reason": "line 1: expected \"<!-- ?COM--MENT? -->\", got \"<?COM--MENT ?>\""
               }
             ]
           },
@@ -668,24 +642,21 @@
           "metrics": {
             "total": 1973,
             "scored": 1967,
-            "passed": 1806,
-            "failed": 161,
+            "passed": 1967,
+            "failed": 0,
             "unsupported": 6,
             "missing": 0,
             "skipped": 6,
-            "pass_rate": 0.918149,
-            "failure_buckets": {
-              "DOCTYPE mismatch": 3,
-              "tree mismatch": 158
-            },
+            "pass_rate": 1.0,
+            "failure_buckets": {},
             "unsupported_buckets": {
               "script-on (no scripting flag)": 6
             },
             "categories": {
               "tree-construction": {
                 "total": 1973,
-                "passed": 1806,
-                "failed": 161,
+                "passed": 1967,
+                "failed": 0,
                 "unsupported": 6,
                 "missing": 0,
                 "exclusions": {
@@ -693,23 +664,23 @@
                 },
                 "scored": 1967,
                 "skipped": 6,
-                "pass_rate": 0.918149
+                "pass_rate": 1.0
               }
             },
             "by_kind": {
               "document": {
                 "scored": 1761,
-                "passed": 1624,
-                "failed": 137,
+                "passed": 1761,
+                "failed": 0,
                 "unsupported": 6,
-                "pass_rate": 0.922203
+                "pass_rate": 1.0
               },
               "fragment": {
                 "scored": 206,
-                "passed": 182,
-                "failed": 24,
+                "passed": 206,
+                "failed": 0,
                 "unsupported": 0,
-                "pass_rate": 0.883495
+                "pass_rate": 1.0
               }
             },
             "scoring": {
@@ -718,249 +689,8 @@
             }
           },
           "known_failures": {
-            "count": 161,
-            "sample": [
-              {
-                "id": "wpt/doctype01.dat#0017",
-                "category": "tree-construction",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected \"<!DOCTYPE potato>\", got \"<!DOCTYPE potato \\\"\\\" \\\"ddd\\\">\""
-              },
-              {
-                "id": "wpt/adoption02.dat#0003",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"      <table>\", got \"        <nobr>\""
-              },
-              {
-                "id": "wpt/doctype01.dat#0024",
-                "category": "tree-construction",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected \"<!DOCTYPE potato \\\"go\\\" \\\"\\\">\", got \"<!DOCTYPE potato \\\"go\\\" \\\">Hello\\\">\""
-              },
-              {
-                "id": "wpt/adoption02.dat#0004",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"      <table>\", got \"        <a>\""
-              },
-              {
-                "id": "wpt/doctype01.dat#0031",
-                "category": "tree-construction",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected \"<!DOCTYPE root-element>\", got \"<!DOCTYPE root-element \\\"uri\\\" \\\"\\\">\""
-              },
-              {
-                "id": "wpt/foreign-fragment.dat#0004",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 2: expected \"  \\\"X\\\"\", got \"\\\"X\\\"\""
-              },
-              {
-                "id": "wpt/foreign-fragment.dat#0052",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"\\\"X\\\"\", got nil"
-              },
-              {
-                "id": "wpt/foreign-fragment.dat#0062",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 2: expected \"<svg foo>\", got \"<foo>\""
-              },
-              {
-                "id": "wpt/foreign-fragment.dat#0063",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 2: expected \"<svg foo>\", got \"<foo>\""
-              },
-              {
-                "id": "wpt/foreign-fragment.dat#0066",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 2: expected \"<svg foo>\", got \"<foo>\""
-              },
-              {
-                "id": "wpt/html5test-com.dat#0012",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected \"<?import namespace=\\\"foo\\\" implementation=\\\"#bar\\\"?>\", got \"<!-- ?import namespace=\\\"foo\\\" implementation=\\\"#bar\\\" -->\""
-              },
-              {
-                "id": "wpt/html5test-com.dat#0014",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"        \\\"x\\\"\", got \"        <!-- [CDATA[x]] -->\""
-              },
-              {
-                "id": "wpt/html5test-com.dat#0015",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"        \\\"x\\\"\", got \"        <!-- [CDATA[x]] -->\""
-              },
-              {
-                "id": "wpt/html5test-com.dat#0018",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"        \\\"x\\\"\", got \"        <!-- [CDATA[x]] -->\""
-              },
-              {
-                "id": "wpt/menuitem-element.dat#0014",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"      <menuitem>\", got nil"
-              },
-              {
-                "id": "wpt/plain-text-unsafe.dat#0001",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    \\\"FOO\\rZOO\\\"\", got \"    \\\"FOO\""
-              },
-              {
-                "id": "wpt/plain-text-unsafe.dat#0024",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 3: expected \"  <body>\", got \"  <frameset>\""
-              },
-              {
-                "id": "wpt/plain-text-unsafe.dat#0026",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"        \\\"ab\\\"\", got \"        <!-- [CDATA[a�b]] -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0001",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?something ?>\", got \"    <!-- ?something -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0002",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?something ?>\", got \"    <!-- ?something -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0003",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?something good?>\", got \"    <!-- ?something good -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0004",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?something else is good?>\", got \"    <!-- ?something else is good -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0005",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?one ?>\", got \"    <!-- ?one -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0006",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 6: expected \"    <?good ?>\", got \"    <!-- ?good? -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0007",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?hey there?>\", got \"    <!-- ?hey there? -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0008",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?hey there?>\", got \"    <!-- ?hey   there? -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0009",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?hey ?there?>\", got \"    <!-- ?hey?there -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0010",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?hey there=1?>\", got \"    <!-- ?hey\\tthere=1? -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0011",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?hey there=1?>\", got \"    <!-- ?hey\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0012",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?hey there=1?>\", got \"    <!-- ?hey\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0013",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?hey there=1?>\", got \"    <!-- ?hey\\fthere=1? -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0014",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?something ? ?>\", got \"    <!-- ?something ?  -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0015",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?something x ?>\", got \"    <!-- ?something x  -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0016",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?something ?\\\\t   ??>\", got \"    <!-- ?something ?\\\\t   ?? -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0017",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?t d ?>\", got \"    <!-- ?t d  -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0018",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?module-handler ?>\", got \"    <!-- ?module-handler -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0019",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?module-handler data?>\", got \"    <!-- ?module-handler data -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0020",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?view-port ?>\", got \"    <!-- ?view-port -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0021",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?view-port data?>\", got \"    <!-- ?view-port data -->\""
-              },
-              {
-                "id": "wpt/processing-instructions.dat#0022",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 4: expected \"    <?config-v2 ?>\", got \"    <!-- ?config-v2 -->\""
-              }
-            ]
+            "count": 0,
+            "sample": []
           },
           "unsupported": {
             "count": 6,
@@ -1002,28 +732,28 @@
           "metrics": {
             "total": 39387,
             "scored": 39268,
-            "passed": 38411,
-            "failed": 857,
+            "passed": 38454,
+            "failed": 814,
             "not_scored": 82,
             "not_applicable": 37,
             "missing": 0,
-            "pass_rate": 0.978176,
+            "pass_rate": 0.979271,
             "failure_buckets": {
               "instance: invalid accepted": 330,
               "instance: other": 3,
               "instance: valid rejected": 138,
-              "schema: invalid accepted": 386
+              "schema: invalid accepted": 343
             },
             "breakdown": {
               "schema": {
                 "total": 14342,
                 "scored": 14330,
-                "passed": 13944,
-                "failed": 386,
+                "passed": 13987,
+                "failed": 343,
                 "not_scored": 12,
                 "not_applicable": 0,
                 "missing": 0,
-                "pass_rate": 0.973064
+                "pass_rate": 0.976064
               },
               "instance": {
                 "total": 25045,
@@ -1042,7 +772,7 @@
             }
           },
           "known_failures": {
-            "count": 857,
+            "count": 814,
             "sample": [
               {
                 "id": "nistMeta/NISTXMLSchemaDatatypes.testSet:atomic-decimal-fractionDigits-5:NISTXML-SV-II-atomic-decimal-fractionDigits-1-1",
@@ -1287,6 +1017,49 @@
             ]
           }
         },
+        "xsd-1.1": {
+          "metrics": {
+            "total": 2320,
+            "scored": 2319,
+            "passed": 2319,
+            "failed": 0,
+            "not_scored": 0,
+            "not_applicable": 1,
+            "missing": 0,
+            "pass_rate": 1.0,
+            "failure_buckets": {},
+            "breakdown": {
+              "schema": {
+                "total": 1028,
+                "scored": 1028,
+                "passed": 1028,
+                "failed": 0,
+                "not_scored": 0,
+                "not_applicable": 0,
+                "missing": 0,
+                "pass_rate": 1.0
+              },
+              "instance": {
+                "total": 1292,
+                "scored": 1291,
+                "passed": 1291,
+                "failed": 0,
+                "not_scored": 0,
+                "not_applicable": 1,
+                "missing": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "schema compile validity + instance validation validity",
+              "notes": "schemaTest passes when compile accepts a valid schema or rejects an invalid one; instanceTest passes when validate's valid/invalid verdict matches the catalog."
+            }
+          },
+          "known_failures": {
+            "count": 0,
+            "sample": []
+          }
+        },
         "toml": {
           "metrics": {
             "total": 679,
@@ -1473,55 +1246,54 @@
           "metrics": {
             "total": 76,
             "scored": 76,
-            "passed": 24,
-            "failed": 52,
-            "pass_rate": 0.315789,
+            "passed": 73,
+            "failed": 3,
+            "pass_rate": 0.960526,
             "failure_buckets": {
-              "canonical form mismatch": 46,
-              "subset evaluation error": 6
+              "canonical form mismatch": 3
             },
             "breakdown": {
               "1-1-without-comments": {
                 "total": 28,
                 "scored": 28,
-                "passed": 4,
-                "failed": 24,
-                "pass_rate": 0.142857
+                "passed": 27,
+                "failed": 1,
+                "pass_rate": 0.964286
               },
               "full": {
                 "total": 18,
                 "scored": 18,
-                "passed": 13,
-                "failed": 5,
-                "pass_rate": 0.722222
+                "passed": 15,
+                "failed": 3,
+                "pass_rate": 0.833333
               },
               "subset": {
                 "total": 58,
                 "scored": 58,
-                "passed": 11,
-                "failed": 47,
-                "pass_rate": 0.189655
+                "passed": 58,
+                "failed": 0,
+                "pass_rate": 1.0
               },
               "exc-without-comments": {
                 "total": 21,
                 "scored": 21,
-                "passed": 8,
-                "failed": 13,
-                "pass_rate": 0.380952
+                "passed": 21,
+                "failed": 0,
+                "pass_rate": 1.0
               },
               "with-comments": {
                 "total": 7,
                 "scored": 7,
-                "passed": 4,
-                "failed": 3,
-                "pass_rate": 0.571429
+                "passed": 6,
+                "failed": 1,
+                "pass_rate": 0.857143
               },
               "without-comments": {
                 "total": 20,
                 "scored": 20,
-                "passed": 8,
-                "failed": 12,
-                "pass_rate": 0.4
+                "passed": 19,
+                "failed": 1,
+                "pass_rate": 0.95
               }
             },
             "scoring": {
@@ -1530,20 +1302,8 @@
             }
           },
           "known_failures": {
-            "count": 52,
+            "count": 3,
             "sample": [
-              {
-                "id": "1-1-without-comments/example-3",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 268: expected \":a=\\\"http://www.w3.org\\\">\\n       <e7 xmlns\", got \"=\\\"\\\" xmlns:a=\\\"http://www.w3.org\\\">\\n       \""
-              },
-              {
-                "id": "1-1-without-comments/example-7",
-                "kind": "1-1-without-comments",
-                "bucket": "subset evaluation error",
-                "reason": "NoMethodError: undefined method 'type' for nil"
-              },
               {
                 "id": "1-1-without-comments/example-4",
                 "kind": "1-1-without-comments",
@@ -1551,226 +1311,16 @@
                 "reason": "byte 340: expected \"' &#xD;&#xA;&#x9; '\\\"></normId>\\n</doc>\", got \" '    &#xD;&#xA;&#x9;   ' \\\"></normId>\\n</\""
               },
               {
-                "id": "1-1-without-comments/example-8",
-                "kind": "1-1-without-comments",
-                "bucket": "subset evaluation error",
-                "reason": "NoMethodError: undefined method 'type' for nil"
-              },
-              {
-                "id": "1-1-without-comments/xmlbase-c14n11spec3-102",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 58 byte(s), got 0 byte(s); expected \"<a xml:base=\\\"foo/bar\\\"><d xml:base=\\\"../..\", got \"\""
-              },
-              {
-                "id": "1-1-without-comments/xmlbase-c14n11spec-102",
-                "kind": "1-1-without-comments",
-                "bucket": "subset evaluation error",
-                "reason": "NoMethodError: undefined method 'type' for nil"
-              },
-              {
-                "id": "1-1-without-comments/xmlbase-prop-1",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 493 byte(s), got 0 byte(s); expected \"<ietf:c14n11XmlBaseDoc1 xmlns:ietf=\\\"http\", got \"\""
-              },
-              {
-                "id": "1-1-without-comments/xmlbase-c14n11spec2-102",
-                "kind": "1-1-without-comments",
-                "bucket": "subset evaluation error",
-                "reason": "NoMethodError: undefined method 'type' for nil"
-              },
-              {
-                "id": "1-1-without-comments/xmlbase-prop-2",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 347 byte(s), got 0 byte(s); expected \"<ietf:e1 xmlns:ietf=\\\"http://www.ietf.org\", got \"\""
-              },
-              {
-                "id": "with-comments/example-7",
+                "id": "with-comments/example-4",
                 "kind": "with-comments",
-                "bucket": "subset evaluation error",
-                "reason": "NoMethodError: undefined method 'type' for nil"
-              },
-              {
-                "id": "1-1-without-comments/xmlbase-prop-3",
-                "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 196 byte(s), got 0 byte(s); expected \"<ietf:e11 xmlns:ietf=\\\"http://www.ietf.or\", got \"\""
+                "reason": "byte 340: expected \"' &#xD;&#xA;&#x9; '\\\"></normId>\\n</doc>\", got \" '    &#xD;&#xA;&#x9;   ' \\\"></normId>\\n</\""
               },
               {
-                "id": "without-comments/example-7",
+                "id": "without-comments/example-4",
                 "kind": "without-comments",
-                "bucket": "subset evaluation error",
-                "reason": "NoMethodError: undefined method 'type' for nil"
-              },
-              {
-                "id": "1-1-without-comments/xmlbase-prop-4",
-                "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 136 byte(s), got 0 byte(s); expected \"<ietf:e111 xmlns:ietf=\\\"http://www.ietf.o\", got \"\""
-              },
-              {
-                "id": "1-1-without-comments/xmlbase-prop-5",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 133 byte(s), got 0 byte(s); expected \"<ietf:e21 xmlns:ietf=\\\"http://www.ietf.or\", got \"\""
-              },
-              {
-                "id": "1-1-without-comments/xmlbase-prop-6",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 170 byte(s), got 0 byte(s); expected \"<ietf:e3 xmlns:ietf=\\\"http://www.ietf.org\", got \"\""
-              },
-              {
-                "id": "1-1-without-comments/xmlbase-prop-7",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 235 byte(s), got 0 byte(s); expected \"<ietf:c14n11XmlBaseDoc1 xmlns:ietf=\\\"http\", got \"\""
-              },
-              {
-                "id": "1-1-without-comments/xmlid-prop-1",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 262 byte(s), got 0 byte(s); expected \"<ietf:e1 xmlns:ietf=\\\"http://www.ietf.org\", got \"\""
-              },
-              {
-                "id": "1-1-without-comments/xmlid-prop-2",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 263 byte(s), got 0 byte(s); expected \"<ietf:e11 xmlns:ietf=\\\"http://www.ietf.or\", got \"\""
-              },
-              {
-                "id": "1-1-without-comments/xmllang-prop-1",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 257 byte(s), got 0 byte(s); expected \"<ietf:e1 xmlns:ietf=\\\"http://www.ietf.org\", got \"\""
-              },
-              {
-                "id": "1-1-without-comments/xmllang-prop-2",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 118 byte(s), got 0 byte(s); expected \"<ietf:e2 xmlns:ietf=\\\"http://www.ietf.org\", got \"\""
-              },
-              {
-                "id": "1-1-without-comments/xmllang-prop-3",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 142 byte(s), got 0 byte(s); expected \"<ietf:e11 xmlns:ietf=\\\"http://www.ietf.or\", got \"\""
-              },
-              {
-                "id": "1-1-without-comments/xmllang-prop-4",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 291 byte(s), got 0 byte(s); expected \"<ietf:e11 xmlns:ietf=\\\"http://www.ietf.or\", got \"\""
-              },
-              {
-                "id": "1-1-without-comments/xmlspace-prop-1",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 260 byte(s), got 0 byte(s); expected \"<ietf:e1 xmlns:ietf=\\\"http://www.ietf.org\", got \"\""
-              },
-              {
-                "id": "1-1-without-comments/xmlspace-prop-2",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 118 byte(s), got 0 byte(s); expected \"<ietf:e2 xmlns:ietf=\\\"http://www.ietf.org\", got \"\""
-              },
-              {
-                "id": "1-1-without-comments/xmlspace-prop-3",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 145 byte(s), got 0 byte(s); expected \"<ietf:e11 xmlns:ietf=\\\"http://www.ietf.or\", got \"\""
-              },
-              {
-                "id": "1-1-without-comments/xmlspace-prop-4",
-                "kind": "1-1-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 297 byte(s), got 0 byte(s); expected \"<ietf:e11 xmlns:ietf=\\\"http://www.ietf.or\", got \"\""
-              },
-              {
-                "id": "exc-without-comments/merlin-c14n-two-09",
-                "kind": "exc-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     <foo:Something>\\n        <bar:Some\""
-              },
-              {
-                "id": "exc-without-comments/merlin-c14n-two-10",
-                "kind": "exc-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     <foo:Something>\\n        <bar:Some\""
-              },
-              {
-                "id": "exc-without-comments/merlin-c14n-two-11",
-                "kind": "exc-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     <foo:Something>\\n        <bar:Some\""
-              },
-              {
-                "id": "exc-without-comments/merlin-c14n-two-12",
-                "kind": "exc-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     \\n        <bar:Something>\\n        \""
-              },
-              {
-                "id": "exc-without-comments/merlin-c14n-two-18",
-                "kind": "exc-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 14: expected \" xmlns=\\\"http://example.org/\\\" xmlns:bar=\\\"\", got \">\\n     <foo:Something>\\n        <bar:Some\""
-              },
-              {
-                "id": "exc-without-comments/merlin-c14n-two-19",
-                "kind": "exc-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     <foo:Something>\\n        <bar:Some\""
-              },
-              {
-                "id": "exc-without-comments/merlin-c14n-two-20",
-                "kind": "exc-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     <foo:Something>\\n        <bar:Some\""
-              },
-              {
-                "id": "exc-without-comments/merlin-c14n-two-21",
-                "kind": "exc-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 14: expected \" xmlns:bar=\\\"http://example.org/bar\\\">\\n   \", got \">\\n     \\n        <bar:Something>\\n        \""
-              },
-              {
-                "id": "exc-without-comments/merlin-c14n-two-24",
-                "kind": "exc-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "length differs: expected 140 byte(s), got 0 byte(s); expected \" xmlns=\\\"http://example.org/\\\" xmlns=\\\"http\", got \"\""
-              },
-              {
-                "id": "exc-without-comments/merlin-c14n-two-26",
-                "kind": "exc-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 35: expected \" xmlns=\\\"http://example.org/\\\">\\n        <b\", got \">\\n        <bar:Something>\\n           <fo\""
-              },
-              {
-                "id": "exc-without-comments/test-0",
-                "kind": "exc-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 29: expected \" xmlns=\\\"http://www.ietf.org\\\">\\n          \", got \">\\n           <e8 a:foo=\\\"bar\\\">\\n          \""
-              },
-              {
-                "id": "exc-without-comments/test-1",
-                "kind": "exc-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 4: expected \"xmlns:a=\\\"http://www.w3.org\\\" test=\\\"../baz\", got \"test=\\\"../baz\\\">\\n       <e7>\\n           <e\""
-              },
-              {
-                "id": "exc-without-comments/test-2",
-                "kind": "exc-without-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 11: expected \" xmlns=\\\"http://www.w3.org/2000/09/xmldsi\", got \">\\n    <ds:CanonicalizationMethod Algorit\""
-              },
-              {
-                "id": "with-comments/example-3",
-                "kind": "with-comments",
-                "bucket": "canonical form mismatch",
-                "reason": "byte 268: expected \":a=\\\"http://www.w3.org\\\">\\n       <e7 xmlns\", got \"=\\\"\\\" xmlns:a=\\\"http://www.w3.org\\\">\\n       \""
+                "reason": "byte 340: expected \"' &#xD;&#xA;&#x9; '\\\"></normId>\\n</doc>\", got \" '    &#xD;&#xA;&#x9;   ' \\\"></normId>\\n</\""
               }
             ]
           }
@@ -1779,36 +1329,33 @@
           "metrics": {
             "total": 159,
             "scored": 159,
-            "passed": 142,
-            "failed": 17,
-            "pass_rate": 0.893082,
+            "passed": 156,
+            "failed": 3,
+            "pass_rate": 0.981132,
             "failure_buckets": {
-              "expected invalid, accepted": 5,
-              "expected valid, rejected": 3,
-              "schema compile failed": 5,
-              "schema unexpectedly compiled": 4
+              "expected invalid, accepted": 3
             },
             "breakdown": {
               "valid": {
                 "total": 112,
                 "scored": 112,
-                "passed": 104,
-                "failed": 8,
-                "pass_rate": 0.928571
+                "passed": 112,
+                "failed": 0,
+                "pass_rate": 1.0
               },
               "invalid": {
                 "total": 42,
                 "scored": 42,
-                "passed": 37,
-                "failed": 5,
-                "pass_rate": 0.880952
+                "passed": 39,
+                "failed": 3,
+                "pass_rate": 0.928571
               },
               "schema_error": {
                 "total": 5,
                 "scored": 5,
-                "passed": 1,
-                "failed": 4,
-                "pass_rate": 0.2
+                "passed": 5,
+                "failed": 0,
+                "pass_rate": 1.0
               }
             },
             "scoring": {
@@ -1817,7 +1364,7 @@
             }
           },
           "known_failures": {
-            "count": 17,
+            "count": 3,
             "sample": [
               {
                 "id": "307377/307377_0",
@@ -1826,100 +1373,16 @@
                 "reason": "accepted invalid instance"
               },
               {
-                "id": "pattern3/pattern3_1",
-                "kind": "valid",
-                "bucket": "expected valid, rejected",
-                "reason": "1:19: error: character content of element \"test\" invalid; must be a token"
-              },
-              {
-                "id": "include0/include0_0",
-                "kind": "valid",
-                "bucket": "schema compile failed",
-                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: include include0.inc: unexpected <div>"
-              },
-              {
-                "id": "tutor11_3/tutor11_3_1",
-                "kind": "schema_error",
-                "bucket": "schema unexpectedly compiled",
-                "reason": "schema compiled although the corpus expects rejection"
-              },
-              {
                 "id": "307377/307377_1",
                 "kind": "invalid",
                 "bucket": "expected invalid, accepted",
                 "reason": "accepted invalid instance"
               },
               {
-                "id": "tutor6_1/tutor6_1_4",
-                "kind": "valid",
-                "bucket": "expected valid, rejected",
-                "reason": "1:76: error: value of attribute \"preferredFormat\" is invalid; must be equal to \"html\" or \"text\""
-              },
-              {
-                "id": "spec/spec_0",
-                "kind": "valid",
-                "bucket": "schema compile failed",
-                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: unknown pattern element: grammar"
-              },
-              {
-                "id": "tutor3_7/tutor3_7_1",
-                "kind": "schema_error",
-                "bucket": "schema unexpectedly compiled",
-                "reason": "schema compiled although the corpus expects rejection"
-              },
-              {
                 "id": "list/list_1",
                 "kind": "invalid",
                 "bucket": "expected invalid, accepted",
                 "reason": "accepted invalid instance"
-              },
-              {
-                "id": "tutor6_2/tutor6_2_3",
-                "kind": "valid",
-                "bucket": "expected valid, rejected",
-                "reason": "4:46: error: character content of element \"preferredFormat\" invalid"
-              },
-              {
-                "id": "tutor13_1/tutor13_1_1",
-                "kind": "valid",
-                "bucket": "schema compile failed",
-                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: unknown pattern element: grammar"
-              },
-              {
-                "id": "tutor4_4/tutor4_4_1",
-                "kind": "schema_error",
-                "bucket": "schema unexpectedly compiled",
-                "reason": "schema compiled although the corpus expects rejection"
-              },
-              {
-                "id": "tutor7_3/tutor7_3_4",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
-                "id": "tutor9_2/tutor9_2_1",
-                "kind": "valid",
-                "bucket": "schema compile failed",
-                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: externalRef pattern1.rng: root element is not in the RELAX NG namespace"
-              },
-              {
-                "id": "tutor5_3/tutor5_3_1",
-                "kind": "schema_error",
-                "bucket": "schema unexpectedly compiled",
-                "reason": "schema compiled although the corpus expects rejection"
-              },
-              {
-                "id": "tutor7_3/tutor7_3_5",
-                "kind": "invalid",
-                "bucket": "expected invalid, accepted",
-                "reason": "accepted invalid instance"
-              },
-              {
-                "id": "tutor9_2/tutor9_2_2",
-                "kind": "valid",
-                "bucket": "schema compile failed",
-                "reason": "Moxml::ValidationError: RELAX NG schema parse failed: schema parse failed: externalRef pattern1.rng: root element is not in the RELAX NG namespace"
               }
             ]
           }
@@ -2008,23 +1471,660 @@
               }
             ]
           }
+        },
+        "schematron": {
+          "metrics": {
+            "total": 20,
+            "scored": 20,
+            "passed": 20,
+            "failed": 0,
+            "pass_rate": 1.0,
+            "failure_buckets": {},
+            "breakdown": {
+              "universalTests-xslt2": {
+                "total": 10,
+                "scored": 10,
+                "passed": 10,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "not-assert": {
+                "total": 6,
+                "scored": 6,
+                "passed": 6,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "report": {
+                "total": 4,
+                "scored": 4,
+                "passed": 4,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "not-report": {
+                "total": 6,
+                "scored": 6,
+                "passed": 6,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "assert": {
+                "total": 4,
+                "scored": 4,
+                "passed": 4,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "universalTests": {
+                "total": 10,
+                "scored": 10,
+                "passed": 10,
+                "failed": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "ISO Schematron assertion/report expectation",
+              "notes": "each case is one XSpec expectation from the pinned Schematron/schematron-test fixtures: assert/report must appear as a failed-assert/successful-report finding with the expected id; not-assert/not-report must not appear."
+            }
+          },
+          "known_failures": {
+            "count": 0,
+            "sample": []
+          }
+        },
+        "xpath-qt3": {
+          "metrics": {
+            "total": 280,
+            "scored": 280,
+            "passed": 275,
+            "failed": 5,
+            "pass_rate": 0.982143,
+            "failure_buckets": {
+              "assert-string-value mismatch": 5
+            },
+            "breakdown": {
+              "abs": {
+                "total": 1,
+                "scored": 1,
+                "passed": 1,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "assert-string-value": {
+                "total": 90,
+                "scored": 90,
+                "passed": 85,
+                "failed": 5,
+                "pass_rate": 0.944444
+              },
+              "boolean": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "assert-true": {
+                "total": 65,
+                "scored": 65,
+                "passed": 65,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "assert-false": {
+                "total": 46,
+                "scored": 46,
+                "passed": 46,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "concat": {
+                "total": 20,
+                "scored": 20,
+                "passed": 15,
+                "failed": 5,
+                "pass_rate": 0.75
+              },
+              "contains": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "count": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "assert-eq": {
+                "total": 79,
+                "scored": 79,
+                "passed": 79,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "false": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "lower-case": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "normalize-space": {
+                "total": 19,
+                "scored": 19,
+                "passed": 19,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "not": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "round": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "string-join": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "string-length": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "sum": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "true": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "upper-case": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "XPath 3.1 expression evaluation value equality",
+              "notes": "each case evaluates a self-contained QT3 fn-file expression through the XPath 2.0/3.1 lane and compares the result with the catalog's direct assertion (assert-eq/assert-true/assert-false/assert-string-value). Cases with environments, dependencies or complex result assertions are outside this subset."
+            }
+          },
+          "known_failures": {
+            "count": 5,
+            "sample": [
+              {
+                "id": "concat.xml:fn-concatdbl2args-1",
+                "kind": "concat",
+                "bucket": "assert-string-value mismatch",
+                "reason": "expected assert-string-value \"-1.7976931348623157E308-1.7976931348623157E308\"; got \"-1.7976931348623157E+308-1.7976931348623157E+308\" (String)"
+              },
+              {
+                "id": "concat.xml:fn-concatdbl2args-2",
+                "kind": "concat",
+                "bucket": "assert-string-value mismatch",
+                "reason": "expected assert-string-value \"0-1.7976931348623157E308\"; got \"0-1.7976931348623157E+308\" (String)"
+              },
+              {
+                "id": "concat.xml:fn-concatdbl2args-3",
+                "kind": "concat",
+                "bucket": "assert-string-value mismatch",
+                "reason": "expected assert-string-value \"1.7976931348623157E308-1.7976931348623157E308\"; got \"1.7976931348623157E+308-1.7976931348623157E+308\" (String)"
+              },
+              {
+                "id": "concat.xml:fn-concatdbl2args-4",
+                "kind": "concat",
+                "bucket": "assert-string-value mismatch",
+                "reason": "expected assert-string-value \"-1.7976931348623157E3080\"; got \"-1.7976931348623157E+3080\" (String)"
+              },
+              {
+                "id": "concat.xml:fn-concatdbl2args-5",
+                "kind": "concat",
+                "bucket": "assert-string-value mismatch",
+                "reason": "expected assert-string-value \"-1.7976931348623157E3081.7976931348623157E308\"; got \"-1.7976931348623157E+3081.7976931348623157E+308\" (String)"
+              }
+            ]
+          }
+        },
+        "xslt": {
+          "metrics": {
+            "total": 64,
+            "scored": 64,
+            "passed": 50,
+            "failed": 14,
+            "pass_rate": 0.78125,
+            "failure_buckets": {
+              "assert-xml mismatch": 8,
+              "transform/compile error": 6
+            },
+            "breakdown": {
+              "choose": {
+                "total": 43,
+                "scored": 43,
+                "passed": 42,
+                "failed": 1,
+                "pass_rate": 0.976744
+              },
+              "element": {
+                "total": 21,
+                "scored": 21,
+                "passed": 8,
+                "failed": 13,
+                "pass_rate": 0.380952
+              }
+            },
+            "scoring": {
+              "method": "XSLT assert-xml equivalence",
+              "notes": "each case compiles and applies the catalog stylesheet to its source document and compares the serialized result with the assert-xml expectation (canonical XML equality). Single-stylesheet, single-source assert-xml cases from the pinned test-set subset only."
+            }
+          },
+          "known_failures": {
+            "count": 14,
+            "sample": [
+              {
+                "id": "choose:choose-1502",
+                "kind": "choose",
+                "bucket": "assert-xml mismatch",
+                "reason": "assert-xml mismatch: got \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n<out>11</out>\""
+              },
+              {
+                "id": "element:element-0104",
+                "kind": "element",
+                "bucket": "transform/compile error",
+                "reason": "Moxml::XsltError: stylesheet compile failed: unknown XSLT instruction xsl:where-populated"
+              },
+              {
+                "id": "element:element-0302",
+                "kind": "element",
+                "bucket": "assert-xml mismatch",
+                "reason": "assert-xml mismatch: got \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n<out><e1>/tmp/wt-sota27-pin-cache/xslt/tests/insn/element/002.xml</e1><e2>http://www.example.com/ns/xsl/test</e2></out>\""
+              },
+              {
+                "id": "element:element-0105",
+                "kind": "element",
+                "bucket": "transform/compile error",
+                "reason": "Moxml::XsltError: stylesheet compile failed: unknown XSLT instruction xsl:where-populated"
+              },
+              {
+                "id": "element:element-0303",
+                "kind": "element",
+                "bucket": "assert-xml mismatch",
+                "reason": "assert-xml mismatch: got \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n\\nfound element node: <doc>Document\\n  <prefix type=\\\"text\\\">randomprefix:random</prefix>\\n  <namespace type=\\\"address\\\">http://www.example.com/ns/xsl/test</namespace>\\n ..."
+              },
+              {
+                "id": "element:element-0106",
+                "kind": "element",
+                "bucket": "transform/compile error",
+                "reason": "Moxml::XsltError: stylesheet compile failed: unknown XSLT instruction xsl:where-populated"
+              },
+              {
+                "id": "element:element-0304",
+                "kind": "element",
+                "bucket": "assert-xml mismatch",
+                "reason": "assert-xml mismatch: got \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n\\nNumber of element node: 2\""
+              },
+              {
+                "id": "element:element-0107",
+                "kind": "element",
+                "bucket": "transform/compile error",
+                "reason": "Moxml::XsltError: stylesheet compile failed: unknown XSLT instruction xsl:where-populated"
+              },
+              {
+                "id": "element:element-0305",
+                "kind": "element",
+                "bucket": "assert-xml mismatch",
+                "reason": "assert-xml mismatch: got \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n<out xmlns:fun=\\\"http://www.funJobs.com\\\" xmlns:easy=\\\"http://www.easyJobs.com\\\"><profession xmlns=\\\"http://www.dummy_ns.com\\\"><IT_architect xmlns=\\\"\\\"/>\\n<IT_Specialist ..."
+              },
+              {
+                "id": "element:element-0108",
+                "kind": "element",
+                "bucket": "transform/compile error",
+                "reason": "Moxml::XsltError: stylesheet compile failed: unknown XSLT instruction xsl:where-populated"
+              },
+              {
+                "id": "element:element-0307",
+                "kind": "element",
+                "bucket": "assert-xml mismatch",
+                "reason": "assert-xml mismatch: got \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n<out>\\n<ns:e1 xmlns:ns=\\\"http://www.examples.com/actualNS\\\" a1=\\\"1\\\"/>\\n<ns:e2 xmlns:ns=\\\"http://www.examples.com/fakeNS\\\"/>\\n<ns:e3 xmlns:ns=\\\"http://www.examples.com/e3..."
+              },
+              {
+                "id": "element:element-0301",
+                "kind": "element",
+                "bucket": "transform/compile error",
+                "reason": "Moxml::XsltError: transform failed: value does not match declared type document-node()"
+              },
+              {
+                "id": "element:element-0310",
+                "kind": "element",
+                "bucket": "assert-xml mismatch",
+                "reason": "assert-xml mismatch: got \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n<out xmlns:fun=\\\"http://www.funJobs.com\\\" xmlns:easy=\\\"http://www.easyJobs.com\\\"><profession xmlns=\\\"http://www.dummy_ns.com\\\"><IT_architect xmlns=\\\"\\\"/>\\n<IT_Specialist ..."
+              },
+              {
+                "id": "element:element-0311",
+                "kind": "element",
+                "bucket": "assert-xml mismatch",
+                "reason": "assert-xml mismatch: got \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n<out xmlns:fun=\\\"http://www.funJobs.com\\\" xmlns:easy=\\\"http://www.easyJobs.com\\\"><profession xmlns=\\\"http://www.dummy_ns.com\\\"><IT_architect xmlns=\\\"\\\"/>\\n<IT_Specialist ..."
+              }
+            ]
+          }
+        },
+        "html5lib-encoding": {
+          "metrics": {
+            "total": 82,
+            "scored": 82,
+            "passed": 75,
+            "failed": 7,
+            "unsupported": 0,
+            "missing": 0,
+            "not_scored": 0,
+            "pass_rate": 0.914634,
+            "failure_buckets": {
+              "iso-8859-2 mismatch": 7
+            },
+            "breakdown": {
+              "encoding-sniff": {
+                "total": 82,
+                "scored": 82,
+                "passed": 75,
+                "failed": 7,
+                "not_scored": 0,
+                "pass_rate": 0.914634
+              }
+            },
+            "scoring": {
+              "method": "exact canonical HTML encoding label match",
+              "notes": "html5lib-tests encoding/*.dat: BOM > transport > first-1024-byte meta prescan > windows-1252 default. Seven legacy vectors place a meta declaration after the 1024-byte prescan limit and expect the pre-limit behavior; WHATWG and html5lib 1.1 return the default."
+            }
+          },
+          "known_failures": {
+            "count": 7,
+            "sample": [
+              {
+                "id": "tests1.dat#0048",
+                "bucket": "iso-8859-2 mismatch",
+                "reason": "expected iso-8859-2, got windows-1252"
+              },
+              {
+                "id": "tests1.dat#0049",
+                "bucket": "iso-8859-2 mismatch",
+                "reason": "expected iso-8859-2, got windows-1252"
+              },
+              {
+                "id": "tests1.dat#0050",
+                "bucket": "iso-8859-2 mismatch",
+                "reason": "expected iso-8859-2, got windows-1252"
+              },
+              {
+                "id": "tests1.dat#0051",
+                "bucket": "iso-8859-2 mismatch",
+                "reason": "expected iso-8859-2, got windows-1252"
+              },
+              {
+                "id": "tests1.dat#0052",
+                "bucket": "iso-8859-2 mismatch",
+                "reason": "expected iso-8859-2, got windows-1252"
+              },
+              {
+                "id": "tests1.dat#0053",
+                "bucket": "iso-8859-2 mismatch",
+                "reason": "expected iso-8859-2, got windows-1252"
+              },
+              {
+                "id": "tests1.dat#0054",
+                "bucket": "iso-8859-2 mismatch",
+                "reason": "expected iso-8859-2, got windows-1252"
+              }
+            ]
+          }
+        },
+        "html5lib-serializer": {
+          "metrics": {
+            "total": 230,
+            "scored": 230,
+            "passed": 230,
+            "failed": 0,
+            "unsupported": 0,
+            "missing": 0,
+            "not_scored": 0,
+            "pass_rate": 1.0,
+            "failure_buckets": {},
+            "breakdown": {
+              "core": {
+                "total": 23,
+                "passed": 23,
+                "failed": 0,
+                "scored": 23,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "injectmeta": {
+                "total": 9,
+                "passed": 9,
+                "failed": 0,
+                "scored": 9,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "optionaltags": {
+                "total": 181,
+                "passed": 181,
+                "failed": 0,
+                "scored": 181,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "options": {
+                "total": 9,
+                "passed": 9,
+                "failed": 0,
+                "scored": 9,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "whitespace": {
+                "total": 8,
+                "passed": 8,
+                "failed": 0,
+                "scored": 8,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "exact serialized output match (accepting any listed expected alternative)",
+              "notes": "html5lib-tests serializer/*.test token streams: core, options, whitespace, injectmeta and optionaltags vectors. The secondary xhtml expected variants are not scored."
+            }
+          },
+          "known_failures": {
+            "count": 0,
+            "sample": []
+          }
+        },
+        "html5lib-tokenizer": {
+          "metrics": {
+            "total": 7036,
+            "scored": 7036,
+            "passed": 7036,
+            "failed": 0,
+            "unsupported": 0,
+            "missing": 0,
+            "not_scored": 0,
+            "pass_rate": 1.0,
+            "failure_buckets": {},
+            "breakdown": {
+              "contentModelFlags": {
+                "total": 24,
+                "passed": 24,
+                "failed": 0,
+                "scored": 24,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "domjs": {
+                "total": 59,
+                "passed": 59,
+                "failed": 0,
+                "scored": 59,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "entities": {
+                "total": 80,
+                "passed": 80,
+                "failed": 0,
+                "scored": 80,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "escapeFlag": {
+                "total": 9,
+                "passed": 9,
+                "failed": 0,
+                "scored": 9,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "namedEntities": {
+                "total": 4210,
+                "passed": 4210,
+                "failed": 0,
+                "scored": 4210,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "numericEntities": {
+                "total": 336,
+                "passed": 336,
+                "failed": 0,
+                "scored": 336,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "pendingSpecChanges": {
+                "total": 1,
+                "passed": 1,
+                "failed": 0,
+                "scored": 1,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "test1": {
+                "total": 69,
+                "passed": 69,
+                "failed": 0,
+                "scored": 69,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "test2": {
+                "total": 45,
+                "passed": 45,
+                "failed": 0,
+                "scored": 45,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "test3": {
+                "total": 1786,
+                "passed": 1786,
+                "failed": 0,
+                "scored": 1786,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "test4": {
+                "total": 85,
+                "passed": 85,
+                "failed": 0,
+                "scored": 85,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "unicodeChars": {
+                "total": 323,
+                "passed": 323,
+                "failed": 0,
+                "scored": 323,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "unicodeCharsProblematic": {
+                "total": 5,
+                "passed": 5,
+                "failed": 0,
+                "scored": 5,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "xmlViolation": {
+                "total": 4,
+                "passed": 4,
+                "failed": 0,
+                "scored": 4,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "exact token-stream match (one run per initial state)",
+              "notes": "html5lib-tests tokenizer/*.test: DOCTYPE/StartTag/EndTag/Comment/Character tokens with adjacent Character tokens coalesced; doubleEscaped strings unescaped; xmlViolation vectors run with the spec's optional XML infoset coercion tweaks."
+            }
+          },
+          "known_failures": {
+            "count": 0,
+            "sample": []
+          }
         }
       },
       "runtime": {
-        "ruby": "4.1.0",
+        "ruby": "4.0.7",
         "adapter": "leptris",
         "engines": {
-          "leptris": "1.10.31.0",
+          "leptris": "1.10.33.0",
           "yeptris": "0.6.124.0",
           "teptris": "0.3.42.0",
           "canon": "0.3.146"
         },
         "language": "ruby"
       },
-      "version": "0.6.95",
+      "version": "0.6.98",
       "pin_match": true,
       "engine_pins": {
-        "leptris": "1.10.31.0",
+        "leptris": "1.10.33.0",
         "yeptris": "0.6.124.0",
         "teptris": "0.3.42.0",
         "canon": "0.3.146"
@@ -2037,20 +2137,20 @@
       }
     },
     "moxml-rs": {
-      "pin": "0.1.23",
+      "pin": "0.1.27",
       "language": "rust",
       "suites": {
         "xmlts": {
           "metrics": {
             "total": 2585,
             "scored": 1904,
-            "passed": 1265,
-            "failed": 639,
+            "passed": 1904,
+            "failed": 0,
             "skipped": 681,
             "not_scored": 238,
             "not_applicable": 434,
             "missing": 9,
-            "pass_rate": 0.664391,
+            "pass_rate": 1.0,
             "exclusions": {
               "DTD validity not evaluated": 238,
               "NAMESPACE=no (namespace-unaware test)": 14,
@@ -2059,20 +2159,16 @@
               "legacy XML 1.0 edition (1-4)": 313,
               "missing file": 9
             },
-            "failure_buckets": {
-              "error rejected": 26,
-              "not-wf accepted": 402,
-              "valid rejected": 211
-            },
+            "failure_buckets": {},
             "categories": {
               "valid": {
                 "total": 812,
-                "accepted": 592,
-                "rejected": 220,
+                "accepted": 801,
+                "rejected": 11,
                 "missing": 0,
                 "scored": 800,
-                "passed": 589,
-                "failed": 211,
+                "passed": 800,
+                "failed": 0,
                 "not_scored": 0,
                 "not_applicable": 12,
                 "skipped": 12,
@@ -2080,16 +2176,16 @@
                   "NAMESPACE=no (namespace-unaware test)": 12
                 },
                 "expectation": "accepted",
-                "pass_rate": 0.73625
+                "pass_rate": 1.0
               },
               "not-wf": {
                 "total": 1498,
-                "accepted": 705,
-                "rejected": 786,
+                "accepted": 397,
+                "rejected": 1094,
                 "missing": 7,
                 "scored": 1072,
-                "passed": 670,
-                "failed": 402,
+                "passed": 1072,
+                "failed": 0,
                 "not_scored": 0,
                 "not_applicable": 419,
                 "skipped": 426,
@@ -2100,16 +2196,16 @@
                   "missing file": 7
                 },
                 "expectation": "rejected",
-                "pass_rate": 0.625
+                "pass_rate": 1.0
               },
               "error": {
                 "total": 33,
-                "accepted": 7,
-                "rejected": 26,
+                "accepted": 33,
+                "rejected": 0,
                 "missing": 0,
                 "scored": 32,
-                "passed": 6,
-                "failed": 26,
+                "passed": 32,
+                "failed": 0,
                 "not_scored": 0,
                 "not_applicable": 1,
                 "skipped": 1,
@@ -2117,12 +2213,12 @@
                   "legacy XML 1.0 edition (1-4)": 1
                 },
                 "expectation": "accepted",
-                "pass_rate": 0.1875
+                "pass_rate": 1.0
               },
               "invalid": {
                 "total": 242,
-                "accepted": 161,
-                "rejected": 79,
+                "accepted": 237,
+                "rejected": 3,
                 "missing": 2,
                 "scored": 0,
                 "passed": 0,
@@ -2136,8 +2232,8 @@
                   "missing file": 2
                 },
                 "dtd_validity": "not_evaluated",
-                "wf_accepted": 161,
-                "wf_rejected": 79,
+                "wf_accepted": 237,
+                "wf_rejected": 3,
                 "expectation": "not_scored",
                 "pass_rate": 0.0
               }
@@ -2158,292 +2254,51 @@
             }
           },
           "known_failures": {
-            "count": 639,
-            "sample": [
-              {
-                "id": "ibm-invalid-P68-ibm68i01.xml",
-                "category": "error",
-                "bucket": "error rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "attlist01",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "dtd01",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "ibm-invalid-P68-ibm68i02.xml",
-                "category": "error",
-                "bucket": "error rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "attlist02",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "ext01",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "ibm-invalid-P68-ibm68i03.xml",
-                "category": "error",
-                "bucket": "error rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "attlist03",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "ext02",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "ibm-invalid-P68-ibm68i04.xml",
-                "category": "error",
-                "bucket": "error rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "attlist04",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "ibm-1-1-valid-P02-ibm02v02.xml",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "malformed XML at byte 220: invalid character reference"
-              },
-              {
-                "id": "ibm-invalid-P69-ibm69i01.xml",
-                "category": "error",
-                "bucket": "error rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "attlist05",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "ibm-1-1-valid-P02-ibm02v05.xml",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "malformed XML at byte 168: invalid character reference"
-              },
-              {
-                "id": "ibm-invalid-P69-ibm69i02.xml",
-                "category": "error",
-                "bucket": "error rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "attlist06",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "ibm-1-1-valid-P02-ibm02v06.xml",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "ibm-invalid-P69-ibm69i03.xml",
-                "category": "error",
-                "bucket": "error rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "attlist07",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "ibm-1-1-valid-P03-ibm03v01.xml",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "ibm-invalid-P69-ibm69i04.xml",
-                "category": "error",
-                "bucket": "error rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "attlist08",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "ibm-1-1-valid-P03-ibm03v02.xml",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "ibm-not-wf-P69-ibm69n05.xml",
-                "category": "error",
-                "bucket": "error rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "attlist09",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "ibm-1-1-valid-P03-ibm03v03.xml",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "invalid-bo-7",
-                "category": "error",
-                "bucket": "error rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "content01",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "ibm-1-1-valid-P03-ibm03v04.xml",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "invalid-bo-8",
-                "category": "error",
-                "bucket": "error rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "content02",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "ibm-1-1-valid-P03-ibm03v09.xml",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "invalid-bo-9",
-                "category": "error",
-                "bucket": "error rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "content03",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "ibm-1-1-valid-P77-ibm77v01.xml",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "not-wf-not-sa-005",
-                "category": "error",
-                "bucket": "error rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "encoding01",
-                "category": "not-wf",
-                "bucket": "not-wf accepted",
-                "reason": "accepted malformed XML (expected rejection)"
-              },
-              {
-                "id": "ibm-1-1-valid-P77-ibm77v02.xml",
-                "category": "valid",
-                "bucket": "valid rejected",
-                "reason": "external entities are never resolved"
-              },
-              {
-                "id": "pr-xml-euc-jp",
-                "category": "error",
-                "bucket": "error rejected",
-                "reason": "input is not valid UTF-8"
-              }
-            ]
+            "count": 0,
+            "sample": []
           }
         },
         "html5lib-tree-construction": {
           "metrics": {
             "total": 1792,
             "scored": 1792,
-            "passed": 1732,
-            "failed": 60,
+            "passed": 1756,
+            "failed": 36,
             "unsupported": 0,
             "missing": 0,
             "skipped": 0,
-            "pass_rate": 0.966518,
+            "pass_rate": 0.979911,
             "failure_buckets": {
-              "DOCTYPE mismatch": 8,
-              "tree mismatch": 52
+              "DOCTYPE mismatch": 3,
+              "tree mismatch": 33
             },
             "unsupported_buckets": {},
             "categories": {
               "tree-construction": {
                 "total": 1792,
-                "passed": 1732,
-                "failed": 60,
+                "passed": 1756,
+                "failed": 36,
                 "unsupported": 0,
                 "missing": 0,
                 "scored": 1792,
                 "skipped": 0,
-                "pass_rate": 0.966518
+                "pass_rate": 0.979911
               }
             },
             "by_kind": {
               "document": {
                 "scored": 1600,
-                "passed": 1562,
-                "failed": 38,
+                "passed": 1568,
+                "failed": 32,
                 "unsupported": 0,
-                "pass_rate": 0.97625
+                "pass_rate": 0.98
               },
               "fragment": {
                 "scored": 192,
-                "passed": 170,
-                "failed": 22,
+                "passed": 188,
+                "failed": 4,
                 "unsupported": 0,
-                "pass_rate": 0.885417
+                "pass_rate": 0.979167
               }
             },
             "scoring": {
@@ -2452,7 +2307,7 @@
             }
           },
           "known_failures": {
-            "count": 60,
+            "count": 36,
             "sample": [
               {
                 "id": "doctype01.dat#0017",
@@ -2473,10 +2328,10 @@
                 "reason": "line 1: expected Some(\"<!DOCTYPE potato \\\"go\\\" \\\"\\\">\"), got Some(\"<!DOCTYPE potato \\\"go\\\" \\\">Hello\\\">\")"
               },
               {
-                "id": "foreign-fragment.dat#0004",
+                "id": "foreign-fragment.dat#0062",
                 "category": "tree-construction",
                 "bucket": "tree mismatch",
-                "reason": "line 2: expected Some(\"  \\\"X\\\"\"), got Some(\"\\\"X\\\"\")"
+                "reason": "line 2: expected Some(\"<svg foo>\"), got Some(\"<foo>\")"
               },
               {
                 "id": "doctype01.dat#0031",
@@ -2485,40 +2340,10 @@
                 "reason": "line 1: expected Some(\"<!DOCTYPE root-element>\"), got Some(\"<!DOCTYPE root-element \\\"uri\\\" \\\"\\\">\")"
               },
               {
-                "id": "foreign-fragment.dat#0052",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"\\\"X\\\"\"), got Some(\"\")"
-              },
-              {
-                "id": "tests2.dat#0035",
-                "category": "tree-construction",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  X -->\")"
-              },
-              {
-                "id": "foreign-fragment.dat#0062",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 2: expected Some(\"<svg foo>\"), got Some(\"<foo>\")"
-              },
-              {
-                "id": "tests2.dat#0042",
-                "category": "tree-construction",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  XXX - XXX  -->\")"
-              },
-              {
                 "id": "foreign-fragment.dat#0063",
                 "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 2: expected Some(\"<svg foo>\"), got Some(\"<foo>\")"
-              },
-              {
-                "id": "tests2.dat#0043",
-                "category": "tree-construction",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  XXX - XXX -->\")"
               },
               {
                 "id": "foreign-fragment.dat#0066",
@@ -2527,22 +2352,10 @@
                 "reason": "line 2: expected Some(\"<svg foo>\"), got Some(\"<foo>\")"
               },
               {
-                "id": "tests2.dat#0044",
-                "category": "tree-construction",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  XXX - XXX - XXX  -->\")"
-              },
-              {
                 "id": "menuitem-element.dat#0014",
                 "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 6: expected Some(\"      <menuitem>\"), got None"
-              },
-              {
-                "id": "tests2.dat#0060",
-                "category": "tree-construction",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!-- x -->\")"
               },
               {
                 "id": "plain-text-unsafe.dat#0001",
@@ -2605,42 +2418,6 @@
                 "reason": "line 6: expected Some(\"      <plaintext>\"), got Some(\"      \\\"a\\\"\")"
               },
               {
-                "id": "tests4.dat#0009",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"\\\"<!-- inside </script> -->\\\"\"), got Some(\"\\\"<!-- inside \\\"\")"
-              },
-              {
-                "id": "tests6.dat#0027",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"<col>\"), got Some(\"\\\"foo\\\"\")"
-              },
-              {
-                "id": "tests6.dat#0030",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"<frame>\"), got Some(\"\")"
-              },
-              {
-                "id": "tests6.dat#0037",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"<tr>\"), got Some(\"\")"
-              },
-              {
-                "id": "tests6.dat#0039",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"<tr>\"), got Some(\"\")"
-              },
-              {
-                "id": "tests6.dat#0044",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"<tbody>\"), got Some(\"\")"
-              },
-              {
                 "id": "tests7.dat#0034",
                 "category": "tree-construction",
                 "bucket": "tree mismatch",
@@ -2671,28 +2448,82 @@
                 "reason": "line 6: expected Some(\"      <math math>\"), got Some(\"      \\\"foobarbaz\\\"\")"
               },
               {
-                "id": "tests_innerHTML_1.dat#0009",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"<tbody>\"), got Some(\"<table>\")"
-              },
-              {
-                "id": "tests_innerHTML_1.dat#0010",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"<tbody>\"), got Some(\"\")"
-              },
-              {
                 "id": "tests_innerHTML_1.dat#0028",
                 "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 2: expected Some(\"  <span>\"), got Some(\"  <html>\")"
               },
               {
-                "id": "tests_innerHTML_1.dat#0036",
+                "id": "webkit02.dat#0036",
                 "category": "tree-construction",
                 "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"<col>\"), got Some(\"\")"
+                "reason": "line 5: expected Some(\"      <div>\"), got Some(\"      <option>\")"
+              },
+              {
+                "id": "webkit02.dat#0038",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 5: expected Some(\"      <div>\"), got Some(\"      \\\"div 1buttondiv 2\\\"\")"
+              },
+              {
+                "id": "webkit02.dat#0039",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 5: expected Some(\"      <button>\"), got Some(\"      \\\"button\\\"\")"
+              },
+              {
+                "id": "webkit02.dat#0040",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 5: expected Some(\"      <datalist>\"), got Some(\"      \\\"datalist\\\"\")"
+              },
+              {
+                "id": "webkit02.dat#0041",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 5: expected Some(\"      <button>\"), got None"
+              },
+              {
+                "id": "webkit02.dat#0042",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 5: expected Some(\"      <button>\"), got None"
+              },
+              {
+                "id": "webkit02.dat#0043",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 5: expected Some(\"      <div>\"), got Some(\"      <option>\")"
+              },
+              {
+                "id": "webkit02.dat#0045",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 5: expected Some(\"      <button>\"), got Some(\"      <option>\")"
+              },
+              {
+                "id": "webkit02.dat#0046",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 5: expected Some(\"      <button>\"), got Some(\"      <option>\")"
+              },
+              {
+                "id": "webkit02.dat#0047",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 5: expected Some(\"      <button>\"), got Some(\"      <option>\")"
+              },
+              {
+                "id": "webkit02.dat#0048",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 5: expected Some(\"      <button>\"), got Some(\"      <option>\")"
+              },
+              {
+                "id": "webkit02.dat#0049",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 5: expected Some(\"      <select>\"), got Some(\"    <select>\")"
               }
             ]
           },
@@ -2705,15 +2536,15 @@
           "metrics": {
             "total": 1973,
             "scored": 1967,
-            "passed": 1801,
-            "failed": 166,
+            "passed": 1825,
+            "failed": 142,
             "unsupported": 6,
             "missing": 0,
             "skipped": 6,
-            "pass_rate": 0.915608,
+            "pass_rate": 0.927809,
             "failure_buckets": {
-              "DOCTYPE mismatch": 8,
-              "tree mismatch": 158
+              "DOCTYPE mismatch": 3,
+              "tree mismatch": 139
             },
             "unsupported_buckets": {
               "script-on (no scripting flag)": 6
@@ -2721,8 +2552,8 @@
             "categories": {
               "tree-construction": {
                 "total": 1973,
-                "passed": 1801,
-                "failed": 166,
+                "passed": 1825,
+                "failed": 142,
                 "unsupported": 6,
                 "missing": 0,
                 "exclusions": {
@@ -2730,23 +2561,23 @@
                 },
                 "scored": 1967,
                 "skipped": 6,
-                "pass_rate": 0.915608
+                "pass_rate": 0.927809
               }
             },
             "by_kind": {
               "document": {
                 "scored": 1761,
-                "passed": 1619,
-                "failed": 142,
+                "passed": 1625,
+                "failed": 136,
                 "unsupported": 6,
-                "pass_rate": 0.919364
+                "pass_rate": 0.922771
               },
               "fragment": {
                 "scored": 206,
-                "passed": 182,
-                "failed": 24,
+                "passed": 200,
+                "failed": 6,
                 "unsupported": 0,
-                "pass_rate": 0.883495
+                "pass_rate": 0.970874
               }
             },
             "scoring": {
@@ -2755,7 +2586,7 @@
             }
           },
           "known_failures": {
-            "count": 166,
+            "count": 142,
             "sample": [
               {
                 "id": "wpt/doctype01.dat#0017",
@@ -2788,40 +2619,10 @@
                 "reason": "line 1: expected Some(\"<!DOCTYPE root-element>\"), got Some(\"<!DOCTYPE root-element \\\"uri\\\" \\\"\\\">\")"
               },
               {
-                "id": "wpt/foreign-fragment.dat#0004",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 2: expected Some(\"  \\\"X\\\"\"), got Some(\"\\\"X\\\"\")"
-              },
-              {
-                "id": "wpt/tests2.dat#0035",
-                "category": "tree-construction",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  X -->\")"
-              },
-              {
-                "id": "wpt/foreign-fragment.dat#0052",
-                "category": "tree-construction",
-                "bucket": "tree mismatch",
-                "reason": "line 1: expected Some(\"\\\"X\\\"\"), got Some(\"\")"
-              },
-              {
-                "id": "wpt/tests2.dat#0042",
-                "category": "tree-construction",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  XXX - XXX  -->\")"
-              },
-              {
                 "id": "wpt/foreign-fragment.dat#0062",
                 "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 2: expected Some(\"<svg foo>\"), got Some(\"<foo>\")"
-              },
-              {
-                "id": "wpt/tests2.dat#0043",
-                "category": "tree-construction",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  XXX - XXX -->\")"
               },
               {
                 "id": "wpt/foreign-fragment.dat#0063",
@@ -2830,22 +2631,10 @@
                 "reason": "line 2: expected Some(\"<svg foo>\"), got Some(\"<foo>\")"
               },
               {
-                "id": "wpt/tests2.dat#0044",
-                "category": "tree-construction",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!--  XXX - XXX - XXX  -->\")"
-              },
-              {
                 "id": "wpt/foreign-fragment.dat#0066",
                 "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 2: expected Some(\"<svg foo>\"), got Some(\"<foo>\")"
-              },
-              {
-                "id": "wpt/tests2.dat#0060",
-                "category": "tree-construction",
-                "bucket": "DOCTYPE mismatch",
-                "reason": "line 1: expected Some(\"<!DOCTYPE html>\"), got Some(\"<!-- x -->\")"
               },
               {
                 "id": "wpt/html5test-com.dat#0012",
@@ -2996,6 +2785,48 @@
                 "category": "tree-construction",
                 "bucket": "tree mismatch",
                 "reason": "line 4: expected Some(\"    <?t d ?>\"), got Some(\"    <!-- ?t d  -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0018",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?module-handler ?>\"), got Some(\"    <!-- ?module-handler -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0019",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?module-handler data?>\"), got Some(\"    <!-- ?module-handler data -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0020",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?view-port ?>\"), got Some(\"    <!-- ?view-port -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0021",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?view-port data?>\"), got Some(\"    <!-- ?view-port data -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0022",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?config-v2 ?>\"), got Some(\"    <!-- ?config-v2 -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0023",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?config-v2 data?>\"), got Some(\"    <!-- ?config-v2 data -->\")"
+              },
+              {
+                "id": "wpt/processing-instructions.dat#0024",
+                "category": "tree-construction",
+                "bucket": "tree mismatch",
+                "reason": "line 4: expected Some(\"    <?x ?>\"), got Some(\"    <!-- ?x -->\")"
               }
             ]
           },
@@ -3576,7 +3407,7 @@
                 "id": "1-1-without-comments/example-4",
                 "kind": "1-1-without-comments",
                 "bucket": "canonical form mismatch",
-                "reason": "byte 340: expected \"' &#xD;&#xA;&#x9; '\\\"></normId>\\n</doc>\", got \" '    &#xD;&#xA;&#x9;   ' \\\"></normId>\\n</\""
+                "reason": "byte 342: expected \"&#xD;&#xA;&#x9; '\\\"></normId>\\n</doc>\", got \"'\\\"></normId>\\n</doc>\""
               },
               {
                 "id": "1-1-without-comments/example-5",
@@ -3894,7 +3725,7 @@
                 "id": "tutor11_1/tutor11_1_3",
                 "kind": "valid",
                 "bucket": "instance parse error",
-                "reason": "input is not valid UTF-8"
+                "reason": "external entities are never resolved"
               },
               {
                 "id": "spec/spec_0",
@@ -3970,6 +3801,273 @@
               }
             ]
           }
+        },
+        "html5lib-encoding": {
+          "metrics": {
+            "total": 82,
+            "scored": 82,
+            "passed": 75,
+            "failed": 7,
+            "unsupported": 0,
+            "missing": 0,
+            "not_scored": 0,
+            "pass_rate": 0.914634,
+            "failure_buckets": {
+              "iso-8859-2 mismatch": 7
+            },
+            "breakdown": {
+              "encoding-sniff": {
+                "total": 82,
+                "scored": 82,
+                "passed": 75,
+                "failed": 7,
+                "not_scored": 0,
+                "pass_rate": 0.914634
+              }
+            },
+            "scoring": {
+              "method": "exact canonical HTML encoding label match",
+              "notes": "html5lib-tests encoding/*.dat: BOM > transport > first-1024-byte meta prescan > windows-1252 default. Seven legacy vectors place a meta declaration after the 1024-byte prescan limit and expect the pre-limit behavior; WHATWG and html5lib 1.1 return the default."
+            }
+          },
+          "known_failures": {
+            "count": 7,
+            "sample": [
+              {
+                "id": "tests1.dat#0048",
+                "bucket": "iso-8859-2 mismatch",
+                "reason": "expected iso-8859-2, got windows-1252"
+              },
+              {
+                "id": "tests1.dat#0049",
+                "bucket": "iso-8859-2 mismatch",
+                "reason": "expected iso-8859-2, got windows-1252"
+              },
+              {
+                "id": "tests1.dat#0050",
+                "bucket": "iso-8859-2 mismatch",
+                "reason": "expected iso-8859-2, got windows-1252"
+              },
+              {
+                "id": "tests1.dat#0051",
+                "bucket": "iso-8859-2 mismatch",
+                "reason": "expected iso-8859-2, got windows-1252"
+              },
+              {
+                "id": "tests1.dat#0052",
+                "bucket": "iso-8859-2 mismatch",
+                "reason": "expected iso-8859-2, got windows-1252"
+              },
+              {
+                "id": "tests1.dat#0053",
+                "bucket": "iso-8859-2 mismatch",
+                "reason": "expected iso-8859-2, got windows-1252"
+              },
+              {
+                "id": "tests1.dat#0054",
+                "bucket": "iso-8859-2 mismatch",
+                "reason": "expected iso-8859-2, got windows-1252"
+              }
+            ]
+          }
+        },
+        "html5lib-serializer": {
+          "metrics": {
+            "total": 230,
+            "scored": 230,
+            "passed": 230,
+            "failed": 0,
+            "unsupported": 0,
+            "missing": 0,
+            "not_scored": 0,
+            "pass_rate": 1.0,
+            "failure_buckets": {},
+            "breakdown": {
+              "core": {
+                "total": 23,
+                "passed": 23,
+                "failed": 0,
+                "scored": 23,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "injectmeta": {
+                "total": 9,
+                "passed": 9,
+                "failed": 0,
+                "scored": 9,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "optionaltags": {
+                "total": 181,
+                "passed": 181,
+                "failed": 0,
+                "scored": 181,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "options": {
+                "total": 9,
+                "passed": 9,
+                "failed": 0,
+                "scored": 9,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "whitespace": {
+                "total": 8,
+                "passed": 8,
+                "failed": 0,
+                "scored": 8,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "exact serialized output match (accepting any listed expected alternative)",
+              "notes": "html5lib-tests serializer/*.test token streams: core, options, whitespace, injectmeta and optionaltags vectors. The secondary xhtml expected variants are not scored."
+            }
+          },
+          "known_failures": {
+            "count": 0,
+            "sample": []
+          }
+        },
+        "html5lib-tokenizer": {
+          "metrics": {
+            "total": 7036,
+            "scored": 7036,
+            "passed": 7036,
+            "failed": 0,
+            "unsupported": 0,
+            "missing": 0,
+            "not_scored": 0,
+            "pass_rate": 1.0,
+            "failure_buckets": {},
+            "breakdown": {
+              "contentModelFlags": {
+                "total": 24,
+                "passed": 24,
+                "failed": 0,
+                "scored": 24,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "domjs": {
+                "total": 59,
+                "passed": 59,
+                "failed": 0,
+                "scored": 59,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "entities": {
+                "total": 80,
+                "passed": 80,
+                "failed": 0,
+                "scored": 80,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "escapeFlag": {
+                "total": 9,
+                "passed": 9,
+                "failed": 0,
+                "scored": 9,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "namedEntities": {
+                "total": 4210,
+                "passed": 4210,
+                "failed": 0,
+                "scored": 4210,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "numericEntities": {
+                "total": 336,
+                "passed": 336,
+                "failed": 0,
+                "scored": 336,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "pendingSpecChanges": {
+                "total": 1,
+                "passed": 1,
+                "failed": 0,
+                "scored": 1,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "test1": {
+                "total": 69,
+                "passed": 69,
+                "failed": 0,
+                "scored": 69,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "test2": {
+                "total": 45,
+                "passed": 45,
+                "failed": 0,
+                "scored": 45,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "test3": {
+                "total": 1786,
+                "passed": 1786,
+                "failed": 0,
+                "scored": 1786,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "test4": {
+                "total": 85,
+                "passed": 85,
+                "failed": 0,
+                "scored": 85,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "unicodeChars": {
+                "total": 323,
+                "passed": 323,
+                "failed": 0,
+                "scored": 323,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "unicodeCharsProblematic": {
+                "total": 5,
+                "passed": 5,
+                "failed": 0,
+                "scored": 5,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "xmlViolation": {
+                "total": 4,
+                "passed": 4,
+                "failed": 0,
+                "scored": 4,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "exact token-stream match (one run per initial state)",
+              "notes": "html5lib-tests tokenizer/*.test: DOCTYPE/StartTag/EndTag/Comment/Character tokens with adjacent Character tokens coalesced; doubleEscaped strings unescaped; xmlViolation vectors run with the spec's optional XML infoset coercion tweaks."
+            }
+          },
+          "known_failures": {
+            "count": 0,
+            "sample": []
+          }
         }
       },
       "runtime": {
@@ -3979,7 +4077,7 @@
         },
         "language": "rust"
       },
-      "version": "0.1.23",
+      "version": "0.1.27",
       "pin_match": true,
       "engine_pins": {
         "yeptris": "0.6.126",
@@ -4000,29 +4098,35 @@
   "thresholds": {
     "xmlts": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.99895,
-        "moxml-rs": 0.664391
+        "moxml-ruby": 1.0,
+        "moxml-rs": 1.0
       }
     },
     "html5lib-tree-construction": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.963728,
-        "moxml-rs": 0.960938
+        "moxml-ruby": 0.997768,
+        "moxml-rs": 0.979911
       },
       "target": 0.95
     },
     "wpt-html-parsing": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.918149,
-        "moxml-rs": 0.915608
+        "moxml-ruby": 1.0,
+        "moxml-rs": 0.927809
       },
       "target": 1.0
     },
     "xsd": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.902261,
-        "moxml-rs": 0.908042
+        "moxml-ruby": 0.979271,
+        "moxml-rs": 0.975858
       }
+    },
+    "xsd-1.1": {
+      "pass_rate_floor": {
+        "moxml-ruby": 1.0
+      },
+      "target": 1.0
     },
     "toml": {
       "pass_rate_floor": {
@@ -4052,47 +4156,62 @@
     },
     "c14n": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.315789,
-        "moxml-rs": 0.184211
+        "moxml-ruby": 0.960526,
+        "moxml-rs": 0.210526
       }
     },
     "relaxng": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.761006,
-        "moxml-rs": 0.754717
+        "moxml-ruby": 0.981132,
+        "moxml-rs": 0.874214
       }
     },
     "dtd-validation": {
       "pass_rate_floor": {
         "moxml-ruby": 0.962185
       }
+    },
+    "schematron": {
+      "pass_rate_floor": {
+        "moxml-ruby": 1.0
+      },
+      "target": 1.0
+    },
+    "xpath-qt3": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.982143
+      },
+      "target": 1.0
+    },
+    "xslt": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.78125
+      },
+      "target": 1.0
+    },
+    "html5lib-encoding": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.914634,
+        "moxml-rs": 0.914634
+      },
+      "target": 0.95
+    },
+    "html5lib-serializer": {
+      "pass_rate_floor": {
+        "moxml-ruby": 1.0,
+        "moxml-rs": 1.0
+      },
+      "target": 1.0
+    },
+    "html5lib-tokenizer": {
+      "pass_rate_floor": {
+        "moxml-ruby": 1.0,
+        "moxml-rs": 1.0
+      },
+      "target": 1.0
     }
   },
   "not_wired": [
-    {
-      "id": "xsd-1.1",
-      "title": "W3C XML Schema Test Suite — XSD 1.1 test sets (saxonMeta, ibmMeta, oracleMeta)",
-      "status": "not_yet_wired",
-      "reason": "XSD 1.1 features (assertions, CTA, conditional type assignment, 1.1 datatypes) are outside the XSD 1.0 processing model; the report covers the XSD 1.0 test sets only. XSD 1.1 feature work is tracked in moxml#916."
-    },
-    {
-      "id": "schematron",
-      "title": "ISO Schematron conformance suite (Schematron/schematron)",
-      "status": "not_yet_wired",
-      "reason": "A public conformance suite exists (Schematron/schematron conformance-xslt.txt), but the pinned moxml 0.6.95 / 0.1.23 releases ship no Schematron face; wire when the native Schematron validator lands."
-    },
-    {
-      "id": "xpath-qt3",
-      "title": "W3C XPath 3.1 / QT3 test suite",
-      "status": "not_yet_wired",
-      "reason": "The QT3 suite is large and targets XPath 3.1 with environment-dependent tests; the pinned runtimes expose XPath 1.0/2.0 subsets only. A pinned QT3 subset runner follows when full XPath 3.1 support lands."
-    },
-    {
-      "id": "xslt",
-      "title": "W3C XSLT test suite",
-      "status": "not_yet_wired",
-      "reason": "The W3C XSLT 2.0/3.0 test suite is not pinned and the pinned moxml 0.6.95 / 0.1.23 runtimes do not ship XSLT 2.0; wire when the XSLT track (moxml#919) lands."
-    },
     {
       "id": "xml-catalogs-xinclude",
       "title": "OASIS XML Catalogs 1.1 and W3C XInclude 1.0 test suites",
@@ -4104,24 +4223,6 @@
       "title": "W3C XML Signature interoperability vectors",
       "status": "not_yet_wired",
       "reason": "No pinned external XML Signature suite runner is wired; wire when the XML Signature track (moxml#920) lands."
-    },
-    {
-      "id": "wpt-html-tokenizer",
-      "title": "HTML tokenizer test suite (html5lib-tests tokenizer/*.test)",
-      "status": "not_yet_wired",
-      "reason": "Investigated at the pinned WPT commit 2d0609126d9c957eb411405e1efe136d0d3fe338: web-platform-tests html/ has no tokenizer .dat/.test vector suite (html/syntax/parsing/resources is tree construction only). The tokenizer vectors remain in html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9 under tokenizer/*.test (13 files). The moxml runtimes expose no tokenizer event API yet; wire a pinned tokenizer runner when one lands."
-    },
-    {
-      "id": "wpt-html-encoding",
-      "title": "HTML encoding sniffing / decoding suite",
-      "status": "not_yet_wired",
-      "reason": "Investigated at the pinned WPT commit: WPT html/syntax/charset and html/syntax/parsing-html-fragments are browser DOM/JS tests (not standalone vector suites), and WPT encoding/ tests the Encoding Standard browser API. The only standalone HTML encoding vectors are html5lib-tests encoding/*.dat (pinned html5lib commit), which require an encoding-sniffing entry point; the moxml parse_html faces take decoded strings. Wire when byte-oriented encoding sniffing is exposed."
-    },
-    {
-      "id": "wpt-html-serializer",
-      "title": "HTML fragment serialization suite",
-      "status": "not_yet_wired",
-      "reason": "Investigated at the pinned WPT commit: WPT html/syntax/serializing-html-fragments contains browser DOM tests (JS harness + innerHTML/outerHTML expectations), not standalone vector fixtures. The standalone serializer vectors remain in html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9 under serializer/*.test (230 tests), but their inputs are token streams and moxml exposes no tokenizer-to-tree serializer input API. Wire a pinned serializer runner when the token-stream/serializer API lands."
     }
   ]
 }

@@ -14,7 +14,7 @@ use moxml::teptris::{Document, LoadOptions};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-const IMPLEMENTATION_VERSION: &str = "0.1.23";
+const IMPLEMENTATION_VERSION: &str = "0.1.27";
 
 #[derive(Deserialize)]
 struct Manifest {

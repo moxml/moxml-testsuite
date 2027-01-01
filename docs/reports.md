@@ -18,7 +18,7 @@ Both are written by `reports/harness.rb` — do not edit them by hand.
 | `reports/thresholds.json` | Per-suite regression-gate thresholds: pass-rate floors per implementation, targets, and the allowed max pass-rate drop. |
 | `reports/harness.rb` | Downloads/verifies suites, runs the wired runners, scores results, writes `latest.json` + summary + full failing-case sets, and appends a dated snapshot to `history.json`. |
 | `reports/lib/` | Suite catalog resolvers (`xmlts.rb`, `html5lib.rb`, `wpt_html_parsing.rb`, `html_encoding.rb`, `dtd.rb`, `xsd.rb`, `schematron.rb`, `qt3.rb`, `xslt.rb`, `toml.rb`, `yaml.rb`, `json_tests.rb`, `c14n.rb`, `relaxng.rb`), cache, scoring, summary renderer, history store. |
-| `reports/runners/` | Ruby runners (`ruby_*.rb`, including `ruby_dtd.rb`, `ruby_schematron.rb`, `ruby_qt3.rb`, `ruby_xslt.rb`, `ruby_html_encoding.rb`) and the Rust workspace (`rust-xmlts`, `rust-html5lib`, `rust-xsd`, `rust-toml`, `rust-yaml`, `rust-json`, `rust-json-jcs`, `rust-c14n`, `rust-relaxng`) depending on crates.io `moxml = "=0.1.23"` and `canon-rs = "=0.1.4"`. |
+| `reports/runners/` | Ruby runners (`ruby_*.rb`, including `ruby_dtd.rb`, `ruby_schematron.rb`, `ruby_qt3.rb`, `ruby_xslt.rb`, `ruby_html_encoding.rb`) and the Rust workspace (`rust-xmlts`, `rust-html5lib`, `rust-xsd`, `rust-toml`, `rust-yaml`, `rust-json`, `rust-json-jcs`, `rust-c14n`, `rust-relaxng`, `rust-html-encoding`, `rust-html-serializer`, `rust-tokenizer`) depending on crates.io `moxml = "=0.1.27"` and `canon-rs = "=0.1.4"`. |
 | `reports/latest.json` | Machine-readable report, schema version 1: suite metadata, per-implementation metrics, failure buckets, breakdown, scoring notes, embedded thresholds, bounded failure samples. |
 | `reports/baseline.json` | Committed regression baseline: pass counts, scored/total counts, and the full failing-case allowlist. |
 | `reports/history.json` | Dated report snapshots (commit, runtime/engine versions, per-suite pass counts and pass rates) for trend rendering. |
@@ -45,13 +45,13 @@ content digest over the checked-out files), and never committed.
 | `c14n` | W3C C14N / Exc-C14N / C14N 1.1 known-answer vectors | `libxml2@83ef3a465137a5cbddd9a41a3f426ffb105d6510`, sha256 `51e136be…341040` |
 | `relaxng` | RELAX NG validation test suite | `libxml2@83ef3a465137a5cbddd9a41a3f426ffb105d6510`, sha256 `51e136be…341040` |
 | `dtd-validation` | W3C XMLTS DTD validation corpus | `xmlts20130923.tar.gz`, sha256 `9b61db9f…cf6fc1f` |
-| `xsd-1.1` (optional) | W3C XML Schema Test Suite, XSD 1.1 sets (`ibmMeta`, `oracleMeta`, `saxonMeta`) | `xsdtests@7bc3365c652a322f3d762021b3879eb92dae7e30`, sha256 `2aeff935…b603ab` |
-| `schematron` (optional) | Schematron/schematron-test XSpec expectations | `schematron-test@efde643458073aa681b2dc4c3836b323af1da2ae`, sha256 `e58d887d…c09945` |
-| `xpath-qt3` (optional) | W3C QT3 XPath 3.1 function-library subset | `qt3tests@201a6e466940cdfc727f4babfedcde5332b9f578`, sha256 `1b65f660…bd7b65` |
-| `xslt` (optional) | W3C XSLT 3.0 `tests/insn/choose` + `tests/insn/element` assert-xml subset | `xslt30-test@fddf1cf920087e791f13315d68dfbe874d97dc56`, shallow sparse fetch |
-| `html5lib-encoding` (optional) | html5lib-tests HTML encoding sniffing (`encoding/*.dat`) via `Moxml::HtmlEncoding.sniff` (Ruby) and `moxml::html_encoding::sniff` (Rust) (BOM > transport > 1024-byte meta prescan > windows-1252) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
-| `html5lib-serializer` (optional) | html5lib-tests token-stream serializer (`serializer/*.test`: core, options, whitespace, injectmeta, optionaltags) via `Moxml::HtmlSerializer.serialize` (Ruby) and `moxml::html_serializer` (Rust) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
-| `html5lib-tokenizer` (optional) | html5lib-tests tokenizer (`tokenizer/*.test`: entities, numericEntities, test1-4, domjs, contentModelFlags, escapeFlag, unicodeChars, xmlViolation) via `Moxml::HtmlTokenizer.tokenize` | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
+| `xsd-1.1` | W3C XML Schema Test Suite, XSD 1.1 sets (`ibmMeta`, `oracleMeta`, `saxonMeta`) | `xsdtests@7bc3365c652a322f3d762021b3879eb92dae7e30`, sha256 `2aeff935…b603ab` |
+| `schematron`  | Schematron/schematron-test XSpec expectations | `schematron-test@efde643458073aa681b2dc4c3836b323af1da2ae`, sha256 `e58d887d…c09945` |
+| `xpath-qt3`  | W3C QT3 XPath 3.1 function-library subset | `qt3tests@201a6e466940cdfc727f4babfedcde5332b9f578`, sha256 `1b65f660…bd7b65` |
+| `xslt`  | W3C XSLT 3.0 `tests/insn/choose` + `tests/insn/element` assert-xml subset | `xslt30-test@fddf1cf920087e791f13315d68dfbe874d97dc56`, shallow sparse fetch |
+| `html5lib-encoding`  | html5lib-tests HTML encoding sniffing (`encoding/*.dat`) via `Moxml::HtmlEncoding.sniff` (Ruby) and `moxml::html_encoding::sniff` (Rust) (BOM > transport > 1024-byte meta prescan > windows-1252) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
+| `html5lib-serializer`  | html5lib-tests token-stream serializer (`serializer/*.test`: core, options, whitespace, injectmeta, optionaltags) via `Moxml::HtmlSerializer.serialize` (Ruby) and `moxml::html_serializer` (Rust) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
+| `html5lib-tokenizer`  | html5lib-tests tokenizer (`tokenizer/*.test`: entities, numericEntities, test1-4, domjs, contentModelFlags, escapeFlag, unicodeChars, xmlViolation) via `Moxml::HtmlTokenizer.tokenize` (Ruby) and `moxml::html_tokenizer::tokenize` (Rust) | `html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9`, sha256 `37d2a061…cc5b57` |
 
 Notes on the sources:
 
@@ -76,24 +76,23 @@ Notes on the sources:
   DOM/JS tests, and `encoding/` tests the Encoding Standard API rather than
   HTML parsing. The standalone encoding (`encoding/*.dat`) and serializer
   (`serializer/*.test`, 230 tests) vectors from the frozen html5lib-tests
-  repository are wired as optional suites against `Moxml::HtmlEncoding`,
-  `Moxml::HtmlSerializer`, and `Moxml::HtmlTokenizer`. The tokenizer vectors
-  (`tokenizer/*.test`, 14 files, 6810 vectors / 7036 state runs) are measured
-  at 7036/7036 (100%) against `Moxml::HtmlTokenizer.tokenize`; the
-  xmlViolation vectors run with the spec's optional XML infoset coercion and
-  doubleEscaped fixtures are unescaped per the suite README.
+  repository are wired into the default report against `Moxml::HtmlEncoding`,
+  `Moxml::HtmlSerializer`, and `Moxml::HtmlTokenizer` (Ruby and Rust). The
+  tokenizer vectors (`tokenizer/*.test`, 14 files, 6810 vectors / 7036 state
+  runs) are measured at 7036/7036 (100%) on both runtimes; encoding sniffing
+  at 75/82 on both (the 7 failures are legacy fixtures placing a meta charset
+  after the 1024-byte prescan limit, matching WHATWG and html5lib 1.1
+  behavior); token-stream serialization at 230/230 on both (secondary xhtml
+  expected variants not scored). The xmlViolation vectors run with the spec's
+  optional XML infoset coercion and doubleEscaped fixtures are unescaped per
+  the suite README.
 
-  First measured WPT run (pinned commit `2d060912`): `moxml-ruby` 1806/1967
-  scored (91.81%), `moxml-rs` 1801/1967 (91.56%), with 6 `#script-on` tests
-  excluded per runtime as requiring host JavaScript execution. The runner
-  tree-dump fixes also lifted the legacy html5lib snapshot from 1727/1792 to
-  1737/1792 (Ruby) and 1722/1792 to 1732/1792 (Rust). Remaining WPT failures
-  are engine gaps in the pinned libleptris HTML tokenizer/tree builder:
-  processing-instruction syntax (84 cases per runtime; old WHATWG bogus-
-  comment behavior), CDATA inside foreign content, script-context fragment
-  parsing, and newer HTML tree-builder rules (select customization, template
-  and form handling, table/fragment insertion modes). They belong to the
-  engine repo, not the testsuite runner.
+  Measured WPT result (pinned commit `2d060912`, moxml-ruby 0.6.98 + local
+  leptris 1.10.33.0 and moxml-rs 0.1.27): `moxml-ruby` 1967/1967 scored
+  (100%), `moxml-rs` 1825/1967 (92.78%), with 6 `#script-on` tests excluded
+  per runtime as requiring host JavaScript execution. The legacy html5lib
+  trend line measures 1788/1792 (Ruby) and 1756/1792 (Rust). Remaining Rust
+  WPT failures are engine gaps in the pinned moxml-rs HTML tree builder.
 - The XSD run covers the XSD 1.0 contributor sets (`common`, `nistMeta`,
   `sunMeta`, `msMeta`, `boeingMeta`, `wgMeta`); XSD 1.1-only contributor
   sets are listed as not yet wired.
@@ -120,23 +119,23 @@ Each implementation runs every suite through one lane:
 
 | Implementation | Lanes |
 | --- | --- |
-| `moxml-ruby` | XML/HTML/XSD/RELAX NG/C14N via the `moxml` gem (leptris adapter); YAML/JSON via `yeptris-ruby`; TOML via `teptris-ruby`; JCS via the `canon` gem. `moxml-ruby` 0.6.95 ships the YAML/JSON/TOML format faces over the same engines; the format lanes drive the engine family bindings directly. |
+| `moxml-ruby` | XML/HTML/XSD/RELAX NG/C14N via the `moxml` gem (leptris adapter); YAML/JSON via `yeptris-ruby`; TOML via `teptris-ruby`; JCS via the `canon` gem. `moxml-ruby` 0.6.98 ships the YAML/JSON/TOML format faces over the same engines; the format lanes drive the engine family bindings directly. |
 | `moxml-rs` | XML/HTML/XSD/RELAX NG/C14N via the `moxml` crate; YAML/JSON/TOML via `moxml`'s re-exported `yeptris`/`teptris` engines (`moxml::yaml`, `moxml::json`, `moxml::teptris`); JCS via `canon-rs`. |
 
 Implementation versions are recorded from the runtime itself (the Ruby lane
-reports `Moxml::VERSION`; the Rust runners pin `moxml = "=0.1.23"`).
+reports `Moxml::VERSION`; the Rust runners pin `moxml = "=0.1.27"`).
 `pin_match` in `latest.json` notes whether the measured moxml version
 matches the pin in `reports/suites.json`.
 
 Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
 `engine_pin_match` in `latest.json`):
 
-- Ruby gems: `moxml 0.6.95`, `leptris 1.10.31.0`, `yeptris 0.6.124.0`,
+- Ruby gems: `moxml 0.6.98`, `leptris 1.10.33.0`, `yeptris 0.6.124.0`,
   `teptris 0.3.42.0`, `canon 0.3.146`. The harness generates a prelude
   (`pins.rb`) and activates these exact gem versions in every Ruby runner
   process before the runner loads them, so local measurements match CI.
 - Rust crates (locked by the committed `reports/runners/Cargo.lock`):
-  `moxml 0.1.23`, `leptris 1.10.34`, `yeptris 0.6.126`, `teptris 0.4.9`,
+  `moxml 0.1.27`, `leptris 1.10.34`, `yeptris 0.6.126`, `teptris 0.4.9`,
   `canon-rs 0.1.4`. The runners report the vendored engine version strings
   they execute (`yeptris::version()`, `teptris::engine_version()`) under
   `runtime.engines`; Cargo.lock is the enforcement for the crate pins.
@@ -150,13 +149,13 @@ Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
 | html5lib tree-construction | yes (`Context#parse_html` / `parse_html_fragment`) | yes (`Document::parse_html` / `parse_html_fragment_with_options`) |
 | wpt-html-parsing tree-construction | yes (same runner as html5lib) | yes (same runner as html5lib) |
 | XSD 1.0 | yes (`Context#xsd_file` / `#xsd_set` + `Schema#validate`) | yes (`Schema::compile_file` / `compile_set` + `Schema::validate`) |
-| XSD 1.1 (optional) | yes (`Context#xsd_file`/`#xsd_set` with `schema_version: "1.1"`) | runner not wired yet (requires 0.1.24 `compile_file_with_version`) |
-| ISO Schematron (optional) | yes (`Context#schematron_file` + `Schema#validate`, main/next release) | runner not wired yet (native face exists; runner pending) |
-| XPath 3.1 QT3 subset (optional) | yes (`Moxml::XPath2`) | runner not wired yet |
-| XSLT 3.0 subset (optional) | yes (`Context#xslt_file` + `Stylesheet#apply_to_string`) | runner not wired yet |
-| HTML encoding sniffing (optional) | yes (`Moxml::HtmlEncoding.sniff` / `.decode`, byte-oriented BOM/meta prescan) | yes (`moxml::html_encoding::sniff` / `.decode`, byte-oriented BOM/meta prescan; 75/82 vectors, same 7 legacy >1024-byte meta fixtures) |
-| HTML token-stream serializer (optional) | yes (`Moxml::HtmlSerializer.serialize`, html5lib options + optional-tag/whitespace/meta filters) | yes (`moxml::html_serializer::serialize`, html5lib options + optional-tag/whitespace/meta filters; 230/230 vectors) |
-| HTML tokenizer events (optional) | yes (`Moxml::HtmlTokenizer.tokenize`, WHATWG states + html5lib token shapes; 7036/7036 vectors) | not yet exposed |
+| XSD 1.1  | yes (`Context#xsd_file`/`#xsd_set` with `schema_version: "1.1"`) | runner not wired yet (requires 0.1.24 `compile_file_with_version`) |
+| ISO Schematron  | yes (`Context#schematron_file` + `Schema#validate`, main/next release) | runner not wired yet (native face exists; runner pending) |
+| XPath 3.1 QT3 subset  | yes (`Moxml::XPath2`) | runner not wired yet |
+| XSLT 3.0 subset  | yes (`Context#xslt_file` + `Stylesheet#apply_to_string`) | runner not wired yet |
+| HTML encoding sniffing  | yes (`Moxml::HtmlEncoding.sniff` / `.decode`, byte-oriented BOM/meta prescan) | yes (`moxml::html_encoding::sniff` / `.decode`, byte-oriented BOM/meta prescan; 75/82 vectors, same 7 legacy >1024-byte meta fixtures) |
+| HTML token-stream serializer  | yes (`Moxml::HtmlSerializer.serialize`, html5lib options + optional-tag/whitespace/meta filters) | yes (`moxml::html_serializer::serialize`, html5lib options + optional-tag/whitespace/meta filters; 230/230 vectors) |
+| HTML tokenizer events  | yes (`Moxml::HtmlTokenizer.tokenize`, WHATWG states + html5lib token shapes; 7036/7036 vectors) | yes (`moxml::html_tokenizer::tokenize`, WHATWG states + html5lib token shapes; 7036/7036 vectors) |
 | TOML 1.0 | yes (`Teptris::TOML.load(..., strict: :toml_1_0)`) | yes (`teptris::Document::parse_with(..., LoadOptions::strict_toml_1_0(true))`) |
 | YAML 1.2 | yes (`Yeptris::Document.parse(..., schema: :core_12)`) | yes (`moxml::yeptris::parse_stream`) |
 | JSON (RFC 8259) | yes (`Yeptris::JSON.load`) | yes (`moxml::json::parse`) |
@@ -228,7 +227,7 @@ Every suite's rules live in `reports/lib/scoring.rb`:
   covered by the optional `xsd-1.1` suite (`version: "1.1"` manifest,
   expected validity selected by the group's version/profile token, including
   Saxon's `full-xpath-in-CTA` profile).
-- **XSD 1.1 (optional) — same schema/instance scoring as XSD 1.0.** Selected
+- **XSD 1.1 — same schema/instance scoring as XSD 1.0.** Selected
   by the catalog's `@version` metadata (nil, `1.1`, or `full-xpath-in-CTA`)
   and `@expected` version/profile; uses `schema_version: "1.1"`. The Ruby
   runner runs with GC enabled: the leptris/leptris#2630 double-free in
@@ -236,30 +235,24 @@ Every suite's rules live in `reports/lib/scoring.rb`:
   leptris PR #2640, and the full 2,320-row XSD 1.1 manifest completes
   without abort under GC (the former `GC.disable`/`exit!` workaround has
   been removed).
-  First measured baseline (moxml-ruby main 0.6.96 + leptris 1.10.31.0):
-  1714/2319 scored (73.91%) — schema 789/1028, instances 925/1291; failures
-  include facade XSD 1.0-only structural constraints rejecting valid XSD 1.1
-  constructs and XSD 1.1 engine gaps. Measured with the leptris PR #2640
-  engine and the XSD 1.1 facade acceptances on moxml-ruby main: 2198/2319
-  scored (94.78%) — schema 956/1028, instances 1242/1291. With the pass-2
-  fixes (leptris PR #2654 and moxml-ruby PR #999; facade PR #996 and engine
-  PR #2640 already on main): 2296/2319 scored (99.01%) — schema 1020/1028,
-  instances 1276/1291. With the final-pass fixes (leptris PR #2661 and
-  moxml-ruby PR #1000) and the runner parsing each instance with its file
+  Measured with moxml-ruby 0.6.98 (XSD facade fixes #999/#1000), leptris
+  1.10.33.0 (locally built from leptris-ruby main; the official gem was still
+  queued when recorded), and the runner parsing each instance with its file
   path as `base_uri` (so `base-uri(.)`-dependent CTA tests see the instance
   document URI): 2319/2319 scored (100%) — schema 1028/1028, instances
-  1291/1291. The Rust runner needs
-  `compile_file_with_version` (0.1.24) and is not wired yet.
-- **Schematron (optional) — XSpec expectation agreement.** The manifest is
+  1291/1291. XSD 1.0 measures 38454/39268 scored (97.93%, 814 failed);
+  moxml-rs 0.1.27 measures 38320/39268 (97.59%, 948 failed). The Rust XSD 1.1
+  runner is not wired: `rust-xsd` aborts on the XSD 1.1 manifest with
+  moxml-rs 0.1.27.
+- **Schematron  — XSpec expectation agreement.** The manifest is
   derived from the official `Schematron/schematron-test` XSpec files
   (`universalTests.xspec`, `universalTests-xslt2.xspec`): every
   `expect-assert`/`expect-report`/`expect-not-assert`/`expect-not-report`
   becomes a case with the expected finding id. The runner compiles the
   schema once, validates the context document, and checks failed-assert /
-  successful-report ids. First measured baseline (moxml-ruby main 0.6.96 +
-  leptris 1.10.31.0 native Schematron): 20/20 (100%) across both query
+  successful-report ids. Measured (moxml-ruby 0.6.98 + leptris 1.10.33.0 native Schematron): 20/20 (100%) across both query
   bindings (`xslt`, `xslt2`). Rust runner not wired yet.
-- **XPath QT3 subset (optional) — value equality against catalog assertions.**
+- **XPath QT3 subset  — value equality against catalog assertions.**
   Manifest selects the first 20 self-contained direct-assertion cases per
   selected `fn` test file (no environment, no dependency; assert-eq /
   assert-true / assert-false / assert-string-value only). For `assert-eq` the
@@ -269,11 +262,10 @@ Every suite's rules live in `reports/lib/scoring.rb`:
   xs:double-to-string formatting (`E+308` vs canonical `E308`) in
   `concat.xml`. Complex env/variable/error-code QT3 cases remain outside the
   subset.
-- **XSLT 3.0 subset (optional) — assert-xml equivalence.** Manifest selects
+- **XSLT 3.0 subset  — assert-xml equivalence.** Manifest selects
   single-stylesheet, single-source `assert-xml` cases from pinned
   `tests/insn/choose` and `tests/insn/element`; the result is parsed and
-  canonicalized against the expected XML. First measured baseline (moxml-ruby
-  main 0.6.96): 50/64 scored (78.12%) — choose 42/43, element 8/21; failures
+  canonicalized against the expected XML. Measured (moxml-ruby 0.6.98): 50/64 scored (78.12%) — choose 42/43, element 8/21; failures
   expose `xsl:where-populated` (XSLT 3.0) support, `xpath-default-namespace`
   on choose, non-`xsl:` instruction namespace prefix handling, base-URI
   resolution and element/namespace tests. Cases requiring packages, params,
@@ -444,65 +436,52 @@ for methodology, prerequisites, and limitations. Python `moxml-py` and
 TypeScript `@moxml/moxml` rows are not yet wired and are reported via
 `not_measured` when absent.
 
-## Optional suites
+## Promoted suites
 
-These suites are wired and selectable via `--suites` but are not part of the
-default report while `reports/suites.json` pins the released runtimes that do
-not yet expose the required faces (native Schematron and `schema_version:
-"1.1"` land in the next moxml-ruby release; XSD 1.1 Rust runner follows
-moxml-rs 0.1.24). They therefore have no committed `baseline.json` or
-`thresholds.json` entry yet; measured baselines on current reference main are
-recorded below and should be re-measured and wired into the default report
-when the pins advance.
+All seven suites previously held as optional measurements — `xsd-1.1`,
+`schematron`, `xpath-qt3`, `xslt`, `html5lib-encoding`, `html5lib-serializer`,
+and `html5lib-tokenizer` — are wired into the default report and the
+regression gate with committed baseline and threshold entries. The measured
+baselines at the current pins (`moxml-ruby 0.6.98`, `leptris 1.10.33.0`,
+`moxml-rs 0.1.27`) are:
 
-```bash
-MOXML_PATH=/path/to/moxml-ruby ruby reports/harness.rb \
-  --suites schematron,xpath-qt3,xslt,xsd-1.1,html5lib-encoding,html5lib-serializer,html5lib-tokenizer \
-  --cache /path/to/cache --out /tmp/optional-latest.json \
-  --summary /tmp/optional-README.md --full-out /tmp/optional-full.json --no-history
-```
+- **XSD 1.1** — Ruby 2319/2319 scored (100%; schema 1028/1028, instances
+  1291/1291). Rust XSD 1.1 is not wired (`rust-xsd` aborts on the XSD 1.1
+  manifest with moxml-rs 0.1.27).
+- **ISO Schematron** — Ruby 20/20 (100%) across both query bindings.
+- **XPath QT3 subset** — Ruby 275/280 (98.21%); remaining failures are
+  `xs:double`-to-string formatting in `concat.xml`.
+- **XSLT 3.0 subset** — Ruby 50/64 (78.12%); remaining failures expose
+  `xsl:where-populated`, `xpath-default-namespace` on choose, non-`xsl:`
+  instruction namespace prefix handling, base-URI resolution and
+  element/namespace tests.
+- **HTML encoding sniffing** — Ruby 75/82 and Rust 75/82 (91.46%); the 7
+  failures are legacy >1024-byte meta-prescan fixtures.
+- **HTML token-stream serializer** — Ruby 230/230 and Rust 230/230 (100%;
+  secondary xhtml expected variants not scored).
+- **HTML tokenizer** — Ruby 7036/7036 and Rust 7036/7036 (100%).
 
-Measured reference baseline (moxml-ruby main source 0.6.96, leptris
-1.10.31.0 pinned): Schematron 20/20 (100%); XPath QT3 subset 275/280
-(98.21%); XSLT 3.0 subset 50/64 (78.12%); XSD 1.1 1714/2319 (73.91%,
-schema 789/1028, instances 925/1291); html5lib encoding sniff 75/82
-(91.46%) — the 7 failures are legacy fixtures placing a meta charset after
-the 1024-byte prescan limit (WHATWG and html5lib 1.1 return the default);
-html5lib serializer 230/230 (100%, secondary xhtml expected variants not
-scored). Rust parity measured on moxml-rs source 0.1.26: html5lib encoding
-75/82 (same 7 legacy prescan-limit failures) and html5lib serializer
-230/230 (100%; secondary xhtml variants not scored). The XSD 1.1 runner now
-runs with GC enabled after the
-leptris/leptris#2630 fix (leptris PR #2640); the baseline above predates
-that engine fix and the XSD 1.1 facade acceptances. The same snapshot
-is stored machine-readably in `reports/optional-baseline.json` (with
-suggested floors and failing-id allowlists) so it can be merged into
-`baseline.json`/`thresholds.json` once the pinned release exposes the
-faces and the suites move into `WIRED_SUITES`.
+`reports/optional-baseline.json` is a historical snapshot from the initial
+optional measurement; the authoritative entries are in `reports/baseline.json`
+and `reports/thresholds.json`.
 
 ## Not yet wired
 
 These suites are deliberately listed in `latest.json` and the summary with
 `status: not_yet_wired` and a reason; no results are fabricated for them:
 
-- Full W3C XSD 1.1 suite in the default report / Rust XSD 1.1 lane — wired
-  as optional pending a pinned release containing the leptris#2640 GC fix
-  and the Rust `compile_file_with_version` face;
+- Rust XSD 1.1 lane — `rust-xsd` aborts on the XSD 1.1 manifest with
+  moxml-rs 0.1.27;
 - Full ISO Schematron conformance (`Schematron/schematron` conformance log) —
-  a pinned representative XSpec subset is wired as optional;
+  the pinned representative XSpec subset is wired;
 - Full W3C XPath 3.1 QT3 suite — a pinned self-contained function-library
-  subset is wired as optional; environments, schema/variable dependencies
-  and error-code assertions remain outside the subset;
+  subset is wired; environments, schema/variable dependencies and
+  error-code assertions remain outside the subset;
 - Full W3C XSLT 3.0 test suite — a pinned `choose`/`element` assert-xml
-  subset is wired as optional;
+  subset is wired;
 - OASIS XML Catalogs 1.1 and W3C XInclude 1.0 test suites — not implemented
   in the pinned runtimes;
-- W3C XML Signature interoperability vectors;
-- Encoding sniffing, token-stream serializer, and tokenizer event vectors
-  (`html5lib-tests` `encoding/*.dat`, `serializer/*.test`,
-  `tokenizer/*.test`) are wired as optional suites above; standalone
-  tokenizer event APIs remain Ruby-only (the fused leptris engine tokenizer
-  is still not exposed through the Rust/binding faces).
+- W3C XML Signature interoperability vectors.
 
 ## Reproduce
 
@@ -512,7 +491,7 @@ ruby reports/regression_gate.rb reports/latest.json reports/baseline.json
 ```
 
 Prerequisites: Ruby (the reference lane requires the pinned gems from
-`reports/suites.json`: `moxml 0.6.95`, `leptris 1.10.31.0`,
+`reports/suites.json`: `moxml 0.6.98`, `leptris 1.10.33.0`,
 `yeptris 0.6.124.0`, `teptris 0.3.42.0`, `canon 0.3.146`; or `MOXML_PATH`
 pointing at a moxml-ruby checkout), Rust/Cargo (the harness builds the
 runner workspace with `cargo build --release`), `curl`/`tar` for the pinned
