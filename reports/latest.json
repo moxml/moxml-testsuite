@@ -2113,7 +2113,7 @@
         "ruby": "4.0.7",
         "adapter": "leptris",
         "engines": {
-          "leptris": "1.10.33.0",
+          "leptris": "1.10.34.0",
           "yeptris": "0.6.124.0",
           "teptris": "0.3.42.0",
           "canon": "0.3.146"
@@ -2123,7 +2123,7 @@
       "version": "0.6.98",
       "pin_match": true,
       "engine_pins": {
-        "leptris": "1.10.33.0",
+        "leptris": "1.10.34.0",
         "yeptris": "0.6.124.0",
         "teptris": "0.3.42.0",
         "canon": "0.3.146"

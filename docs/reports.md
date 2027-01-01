@@ -88,7 +88,7 @@ Notes on the sources:
   the suite README.
 
   Measured WPT result (pinned commit `2d060912`, moxml-ruby 0.6.98 + local
-  leptris 1.10.33.0 and moxml-rs 0.1.27 + leptris-rs engine snapshot
+  leptris 1.10.34.0 and moxml-rs 0.1.27 + leptris-rs engine snapshot
   fe38b40a9945c422856103e1b0556d76a3890da6): `moxml-ruby` 1967/1967 scored
   (100%) and `moxml-rs` 1967/1967 (100%), with 6 `#script-on` tests excluded
   per runtime as requiring host JavaScript execution. The legacy html5lib
@@ -135,7 +135,7 @@ matches the pin in `reports/suites.json`.
 Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
 `engine_pin_match` in `latest.json`):
 
-- Ruby gems: `moxml 0.6.98`, `leptris 1.10.33.0`, `yeptris 0.6.124.0`,
+- Ruby gems: `moxml 0.6.98`, `leptris 1.10.34.0`, `yeptris 0.6.124.0`,
   `teptris 0.3.42.0`, `canon 0.3.146`. The harness generates a prelude
   (`pins.rb`) and activates these exact gem versions in every Ruby runner
   process before the runner loads them, so local measurements match CI.
@@ -245,8 +245,7 @@ Every suite's rules live in `reports/lib/scoring.rb`:
   without abort under GC (the former `GC.disable`/`exit!` workaround has
   been removed).
   Measured with moxml-ruby 0.6.98 (XSD facade fixes #999/#1000), leptris
-  1.10.33.0 (locally built from leptris-ruby main; the official gem was still
-  queued when recorded), and the runner parsing each instance with its file
+  1.10.34.0 (published on RubyGems), and the runner parsing each instance with its file
   path as `base_uri` (so `base-uri(.)`-dependent CTA tests see the instance
   document URI): 2319/2319 scored (100%) — schema 1028/1028, instances
   1291/1291. XSD 1.0 measures 38454/39268 scored (97.93%, 814 failed).
@@ -263,7 +262,7 @@ Every suite's rules live in `reports/lib/scoring.rb`:
   `expect-assert`/`expect-report`/`expect-not-assert`/`expect-not-report`
   becomes a case with the expected finding id. The runner compiles the
   schema once, validates the context document, and checks failed-assert /
-  successful-report ids. Measured (moxml-ruby 0.6.98 + leptris 1.10.33.0 native Schematron): 20/20 (100%) across both query
+  successful-report ids. Measured (moxml-ruby 0.6.98 + leptris 1.10.34.0 native Schematron): 20/20 (100%) across both query
   bindings (`xslt`, `xslt2`). Rust runner not wired yet.
 - **XPath QT3 subset  — value equality against catalog assertions.**
   Manifest selects the first 20 self-contained direct-assertion cases per
@@ -455,7 +454,7 @@ All seven suites previously held as optional measurements — `xsd-1.1`,
 `schematron`, `xpath-qt3`, `xslt`, `html5lib-encoding`, `html5lib-serializer`,
 and `html5lib-tokenizer` — are wired into the default report and the
 regression gate with committed baseline and threshold entries. The measured
-baselines at the current pins (`moxml-ruby 0.6.98`, `leptris 1.10.33.0`,
+baselines at the current pins (`moxml-ruby 0.6.98`, `leptris 1.10.34.0`,
 `moxml-rs 0.1.27`) are:
 
 - **XSD 1.1** — Ruby 2319/2319 scored (100%; schema 1028/1028, instances
@@ -502,7 +501,7 @@ ruby reports/regression_gate.rb reports/latest.json reports/baseline.json
 ```
 
 Prerequisites: Ruby (the reference lane requires the pinned gems from
-`reports/suites.json`: `moxml 0.6.98`, `leptris 1.10.33.0`,
+`reports/suites.json`: `moxml 0.6.98`, `leptris 1.10.34.0`,
 `yeptris 0.6.124.0`, `teptris 0.3.42.0`, `canon 0.3.146`; or `MOXML_PATH`
 pointing at a moxml-ruby checkout), Rust/Cargo (the harness builds the
 runner workspace with `cargo build --release`), `curl`/`tar` for the pinned
