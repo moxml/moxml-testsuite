@@ -18,7 +18,7 @@ Both are written by `reports/harness.rb` — do not edit them by hand.
 | `reports/thresholds.json` | Per-suite regression-gate thresholds: pass-rate floors per implementation, targets, and the allowed max pass-rate drop. |
 | `reports/harness.rb` | Downloads/verifies suites, runs the wired runners, scores results, writes `latest.json` + summary + full failing-case sets, and appends a dated snapshot to `history.json`. |
 | `reports/lib/` | Suite catalog resolvers (`xmlts.rb`, `html5lib.rb`, `wpt_html_parsing.rb`, `html_encoding.rb`, `dtd.rb`, `xsd.rb`, `schematron.rb`, `qt3.rb`, `xslt.rb`, `toml.rb`, `yaml.rb`, `json_tests.rb`, `c14n.rb`, `relaxng.rb`), cache, scoring, summary renderer, history store. |
-| `reports/runners/` | Ruby runners (`ruby_*.rb`, including `ruby_dtd.rb`, `ruby_schematron.rb`, `ruby_qt3.rb`, `ruby_xslt.rb`, `ruby_html_encoding.rb`) and the Rust workspace (`rust-xmlts`, `rust-html5lib`, `rust-xsd`, `rust-toml`, `rust-yaml`, `rust-json`, `rust-json-jcs`, `rust-c14n`, `rust-relaxng`, `rust-html-encoding`, `rust-html-serializer`, `rust-tokenizer`) depending on crates.io `moxml = "=0.1.27"` and `canon-rs = "=0.1.4"`. |
+| `reports/runners/` | Ruby runners (`ruby_*.rb`, including `ruby_dtd.rb`, `ruby_schematron.rb`, `ruby_qt3.rb`, `ruby_xslt.rb`, `ruby_html_encoding.rb`) and the Rust workspace (`rust-xmlts`, `rust-html5lib`, `rust-xsd`, `rust-toml`, `rust-yaml`, `rust-json`, `rust-json-jcs`, `rust-c14n`, `rust-relaxng`, `rust-html-encoding`, `rust-html-serializer`, `rust-tokenizer`) depending on crates.io `moxml = "=0.1.27"` and `canon-rs = "=0.1.4"`, with `leptris` patched to the `leptris-rs` snapshot `fe38b40a9945c422856103e1b0556d76a3890da6` (vendor `text_valid` loop fix). |
 | `reports/latest.json` | Machine-readable report, schema version 1: suite metadata, per-implementation metrics, failure buckets, breakdown, scoring notes, embedded thresholds, bounded failure samples. |
 | `reports/baseline.json` | Committed regression baseline: pass counts, scored/total counts, and the full failing-case allowlist. |
 | `reports/history.json` | Dated report snapshots (commit, runtime/engine versions, per-suite pass counts and pass rates) for trend rendering. |
@@ -88,11 +88,16 @@ Notes on the sources:
   the suite README.
 
   Measured WPT result (pinned commit `2d060912`, moxml-ruby 0.6.98 + local
-  leptris 1.10.33.0 and moxml-rs 0.1.27): `moxml-ruby` 1967/1967 scored
-  (100%), `moxml-rs` 1825/1967 (92.78%), with 6 `#script-on` tests excluded
+  leptris 1.10.33.0 and moxml-rs 0.1.27 + leptris-rs engine snapshot
+  fe38b40a9945c422856103e1b0556d76a3890da6): `moxml-ruby` 1967/1967 scored
+  (100%) and `moxml-rs` 1967/1967 (100%), with 6 `#script-on` tests excluded
   per runtime as requiring host JavaScript execution. The legacy html5lib
-  trend line measures 1788/1792 (Ruby) and 1756/1792 (Rust). Remaining Rust
-  WPT failures are engine gaps in the pinned moxml-rs HTML tree builder.
+  trend line measures 1788/1788 scored (100%) on both Ruby and Rust: the
+  four legacy snapshot cases that predate the WHATWG XML-processing-
+  instruction-in-HTML algorithm (html5test-com.dat#0012,
+  tests1.dat#0040/#0044/#0047) are recorded as documented exclusions in the
+  `legacy snapshot spec drift (WHATWG processing instructions)` bucket (and
+  are scored by wpt-html-parsing/processing-instructions.dat instead).
 - The XSD run covers the XSD 1.0 contributor sets (`common`, `nistMeta`,
   `sunMeta`, `msMeta`, `boeingMeta`, `wgMeta`); XSD 1.1-only contributor
   sets are listed as not yet wired.
@@ -135,7 +140,11 @@ Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
   (`pins.rb`) and activates these exact gem versions in every Ruby runner
   process before the runner loads them, so local measurements match CI.
 - Rust crates (locked by the committed `reports/runners/Cargo.lock`):
-  `moxml 0.1.27`, `leptris 1.10.34`, `yeptris 0.6.126`, `teptris 0.4.9`,
+  `moxml 0.1.27`, `leptris 1.10.36` (git snapshot
+  `leptris-rs@fe38b40a9945c422856103e1b0556d76a3890da6` via
+  `[patch.crates-io]`, vendoring the `text_valid` whitespace-collapse loop
+  fix from leptris #2662; the crates.io `leptris 1.10.34` dependency is
+  patched to that snapshot), `yeptris 0.6.126`, `teptris 0.4.9`,
   `canon-rs 0.1.4`. The runners report the vendored engine version strings
   they execute (`yeptris::version()`, `teptris::engine_version()`) under
   `runtime.engines`; Cargo.lock is the enforcement for the crate pins.
@@ -149,7 +158,7 @@ Runtime engine pins (`engines` in `suites.json`; `engine_pins` and
 | html5lib tree-construction | yes (`Context#parse_html` / `parse_html_fragment`) | yes (`Document::parse_html` / `parse_html_fragment_with_options`) |
 | wpt-html-parsing tree-construction | yes (same runner as html5lib) | yes (same runner as html5lib) |
 | XSD 1.0 | yes (`Context#xsd_file` / `#xsd_set` + `Schema#validate`) | yes (`Schema::compile_file` / `compile_set` + `Schema::validate`) |
-| XSD 1.1  | yes (`Context#xsd_file`/`#xsd_set` with `schema_version: "1.1"`) | runner not wired yet (requires 0.1.24 `compile_file_with_version`) |
+| XSD 1.1 | yes (`Context#xsd_file`/`#xsd_set` with `schema_version: "1.1"`) | yes (`rust-xsd` with `schema_version`; measured with moxml-rs 0.1.27 + leptris-rs snapshot fe38b40a) |
 | ISO Schematron  | yes (`Context#schematron_file` + `Schema#validate`, main/next release) | runner not wired yet (native face exists; runner pending) |
 | XPath 3.1 QT3 subset  | yes (`Moxml::XPath2`) | runner not wired yet |
 | XSLT 3.0 subset  | yes (`Context#xslt_file` + `Stylesheet#apply_to_string`) | runner not wired yet |
@@ -240,10 +249,14 @@ Every suite's rules live in `reports/lib/scoring.rb`:
   queued when recorded), and the runner parsing each instance with its file
   path as `base_uri` (so `base-uri(.)`-dependent CTA tests see the instance
   document URI): 2319/2319 scored (100%) — schema 1028/1028, instances
-  1291/1291. XSD 1.0 measures 38454/39268 scored (97.93%, 814 failed);
-  moxml-rs 0.1.27 measures 38320/39268 (97.59%, 948 failed). The Rust XSD 1.1
-  runner is not wired: `rust-xsd` aborts on the XSD 1.1 manifest with
-  moxml-rs 0.1.27.
+  1291/1291. XSD 1.0 measures 38454/39268 scored (97.93%, 814 failed).
+  Rust XSD 1.1 is instrumented through `rust-xsd` (schema_version-aware) and
+  the moxml-rs 0.1.27 + leptris-rs engine snapshot: 1684/2319 scored
+  (72.62%; schema 783/1028, instances 901/1291; 635 failed, buckets:
+  schema valid rejected 208, schema invalid accepted 37, instance blocked by
+  schema compile failure 356, instance valid rejected 12, instance other 22).
+  Rust XSD 1.0 with the same snapshot measures 38192/39268 (97.26%, 1076
+  failed).
 - **Schematron  — XSpec expectation agreement.** The manifest is
   derived from the official `Schematron/schematron-test` XSpec files
   (`universalTests.xspec`, `universalTests-xslt2.xspec`): every
@@ -446,8 +459,8 @@ baselines at the current pins (`moxml-ruby 0.6.98`, `leptris 1.10.33.0`,
 `moxml-rs 0.1.27`) are:
 
 - **XSD 1.1** — Ruby 2319/2319 scored (100%; schema 1028/1028, instances
-  1291/1291). Rust XSD 1.1 is not wired (`rust-xsd` aborts on the XSD 1.1
-  manifest with moxml-rs 0.1.27).
+  1291/1291); Rust 1684/2319 (72.62%; schema 783/1028, instances 901/1291)
+  with moxml-rs 0.1.27 + leptris-rs engine snapshot.
 - **ISO Schematron** — Ruby 20/20 (100%) across both query bindings.
 - **XPath QT3 subset** — Ruby 275/280 (98.21%); remaining failures are
   `xs:double`-to-string formatting in `concat.xml`.
@@ -470,8 +483,6 @@ and `reports/thresholds.json`.
 These suites are deliberately listed in `latest.json` and the summary with
 `status: not_yet_wired` and a reason; no results are fabricated for them:
 
-- Rust XSD 1.1 lane — `rust-xsd` aborts on the XSD 1.1 manifest with
-  moxml-rs 0.1.27;
 - Full ISO Schematron conformance (`Schematron/schematron` conformance log) —
   the pinned representative XSpec subset is wired;
 - Full W3C XPath 3.1 QT3 suite — a pinned self-contained function-library
