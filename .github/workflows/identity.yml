@@ -60,7 +60,7 @@ jobs:
           path: testsuite
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: "4.1"
       # Gem-free: the corpus structure gate must pass with plain ruby.
       - name: Identity corpus structure (validate_identity.rb)
         working-directory: testsuite
@@ -84,7 +84,7 @@ jobs:
           path: moxml-ruby
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: "4.1"
       - name: Bundle the reference implementation
         working-directory: moxml-ruby
         run: bundle install --jobs 4
@@ -239,7 +239,7 @@ jobs:
           merge-multiple: true
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: "4.1"
       - name: Certify the identity gate
         run: |
           ruby testsuite/tools/certify.rb \
